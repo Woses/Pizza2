@@ -24,7 +24,7 @@ mac_app="$build_root/Pizza2-macOS.xcarchive/Products/Applications/Pizza2-Mac.app
 mac_executable="$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$mac_app/Contents/Info.plist")"
 lipo "$mac_app/Contents/MacOS/$mac_executable" -verify_arch arm64 x86_64
 codesign --verify --deep --strict "$mac_app"
-ditto -c -k --sequesterRsrc --keepParent "$mac_app" "$dist/Pizza2-macOS-universal-$version.zip"
+bash "$repo_root/tools/package-macos.sh" "$mac_app" "$dist" "$version"
 
 echo 'Archiving unsigned iPhone app with embedded Watch app'
 xcodebuild "${common[@]}" -scheme Pizza2-iOS -destination 'generic/platform=iOS' \
@@ -38,5 +38,5 @@ xcodebuild "${common[@]}" -scheme Pizza2-Watch -destination 'generic/platform=wa
 ditto -c -k --sequesterRsrc --keepParent "$build_root/Pizza2-watchOS-unsigned.xcarchive" \
   "$dist/Pizza2-watchOS-unsigned-$version.xcarchive.zip"
 
-(cd "$dist" && shasum -a 256 ./*.zip > SHA256SUMS.txt)
+(cd "$dist" && shasum -a 256 ./*.zip ./*.dmg > SHA256SUMS.txt)
 echo "Release artifacts ready: $dist"

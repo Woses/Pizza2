@@ -77,9 +77,10 @@ jobs:
           Enthalten sind ein transparentes Pizza²-Logo, 14 klassische Sorten und 48 öffentliche Preisbeispiele mit neutralen Geschäftsnamen. Die Beispiele sind gespeicherte Menüpreise mit Abrufdatum, keine Live-Angebote.
 
           Downloads:
-          * macOS universal: App für Intel und Apple Silicon, lokal signiert und nicht notarisiert.
-          * iOS/Watch: unsignierte Xcode-Archive für Entwickler, keine direkt installierbaren Geräteversionen. Eigene Apple-Signierung erforderlich.
-          * SHA256SUMS.txt: Prüfsummen aller ZIP-Dateien.
+          * macOS DMG: öffnen und Pizza².app in Programme ziehen. Für Intel und Apple Silicon, ohne kostenpflichtiges Entwicklerkonto nutzbar. Lokal signiert und nicht notarisiert; macOS kann beim ersten Start eine ausdrückliche Freigabe verlangen. Anleitung liegt im DMG.
+          * macOS ZIP: dieselbe fertige Pizza².app zum Entpacken und Kopieren nach Programme.
+          * iOS/Watch: unsignierte Xcode-Archive für Entwickler, keine direkt installierbaren Geräteversionen. Für eigene Geräte ist eine kostenlose Personal-Team-Signierung in Xcode möglich; sie muss nach sieben Tagen erneuert werden. Anleitung im Repository unter INSTALLATION.md.
+          * SHA256SUMS.txt: Prüfsummen aller ZIP- und DMG-Dateien.
 
           Angebotslisten werden in dieser Version lokal gespeichert und noch nicht zwischen Geräten synchronisiert. Quellcode, Geschichte, Quellen und Anleitung stehen in der README.
           NOTES
@@ -93,5 +94,5 @@ jobs:
           else
             gh release create "$RELEASE_TAG" --verify-tag --draft --title "Pizza² $RELEASE_TAG" --notes-file notes.md
           fi
-          gh release upload "$RELEASE_TAG" dist/*.zip dist/SHA256SUMS.txt --clobber
+          gh release upload "$RELEASE_TAG" dist/*.zip dist/*.dmg dist/SHA256SUMS.txt --clobber
           gh release edit "$RELEASE_TAG" --title "Pizza² $RELEASE_TAG" --notes-file notes.md --prerelease="$prerelease" --draft=false
