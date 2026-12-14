@@ -3,7 +3,12 @@ import PizzaCore
 
 enum PizzaTheme {
     static let tomato = Color("Tomato")
-    static let basil = Color(red: 0.13, green: 0.40, blue: 0.27)
+    static let basil = Color(red: 0.07, green: 0.24, blue: 0.18)
+    static let canvas = Color("Canvas")
+    static let surface = Color("Surface")
+    static let ink = Color("Ink")
+    static let muted = Color("MutedInk")
+    static let border = Color("Border")
 }
 
 struct ComparisonView: View {
@@ -14,11 +19,17 @@ struct ComparisonView: View {
     @State private var editing: PizzaOffer?
     @State private var deleting: PizzaOffer?
     @State private var showMath = false
+    @State private var query = ""
+    @State private var favoritesOnly = false
+    @State private var scope: OfferScope = .all
+    @State private var budget = ""
+    @State private var asTemplate = false
 
     private var varieties: [String] { Array(Set(store.offers.map(\.variety))).sorted() }
     private var shops: [String] { Array(Set(store.offers.map(\.shop))).sorted() }
     private var ranked: [PizzaOffer] {
-        PizzaComparison.ranked(store.offers, variety: variety.isEmpty ? nil : variety, shop: shop.isEmpty ? nil : shop)
+        PizzaComparison.ranked(store.offers, variety: variety.isEmpty ? nil : variety, shop: shop.isEmpty ? nil : shop, query: query, favoritesOnly: favoritesOnly,
+                               scope: scope, maximumPriceCents: try? PizzaInput.cents(budget))
     }
 
     var body: some View {
@@ -34,7 +45,7 @@ struct ComparisonView: View {
                             HStack {
                                 Text("Dein Vergleich").font(.title2.bold())
                                 Spacer()
-                                Text("\(ranked.count) Angebote").foregroundStyle(.secondary)
+                                Text(ranked.count == 1 ? "1 Angebot" : "\(ranked.count) Angebote").foregroundStyle(PizzaTheme.muted)
                             }
                             LazyVStack(spacing: 12) {
                                 ForEach(Array(ranked.enumerated()), id: \.element.id) { index, offer in
@@ -43,13 +54,14 @@ struct ComparisonView: View {
                             }
                         } else {
                             ContentUnavailableView("Keine passenden Angebote", systemImage: "line.3.horizontal.decrease.circle",
-                                                   description: Text("Ändere die Sorte oder das Geschäft für deinen Vergleich."))
+                                                   description: Text("Ändere deine Filter oder füge ein passendes Angebot hinzu."))
+                            Button("Filter zurücksetzen") { resetFilters() }
                         }
                         if store.offers.contains(where: \.isExample) {
                             Label(store.offers.contains(where: { $0.isExample && $0.exampleSnapshot == nil })
                                   ? "Beispiele mit eigenen oder älteren fiktiven Werten. Aktualisiere sie auf öffentliche Preisbeispiele."
                                   : "Öffentliche Preisbeispiele, Abruf \(PizzaExamples.snapshotDate). Geschäftsnamen ersetzt, keine Live-Preise.", systemImage: "info.circle")
-                                .font(.footnote).foregroundStyle(.secondary)
+                                .font(.footnote).foregroundStyle(PizzaTheme.muted)
                             Button("Beispielangebote aktualisieren") { store.addExamples() }.font(.footnote)
                             Button("Beispielangebote entfernen", role: .destructive) { store.removeExamples() }
                                 .font(.footnote)
@@ -58,6 +70,7 @@ struct ComparisonView: View {
                                 .font(.footnote)
                         }
                     }
+                    Text("Die Sortenbilder sind symbolische Illustrationen, keine Produktfotos.").font(.caption).foregroundStyle(PizzaTheme.muted)
                     Button { showMath = true } label: { Label("Wie wird gerechnet?", systemImage: "function") }
                         .font(.subheadline)
                 }
@@ -65,15 +78,16 @@ struct ComparisonView: View {
                 .frame(maxWidth: 860)
                 .frame(maxWidth: .infinity)
             }
-            .background(PizzaTheme.tomato.opacity(0.035))
+            .foregroundStyle(PizzaTheme.ink)
+            .background(PizzaTheme.canvas)
             .navigationTitle("Pizza²")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Button { editing = nil; showEditor = true } label: { Label("Angebot hinzufügen", systemImage: "plus") }
+                    Button { editing = nil; asTemplate = false; showEditor = true } label: { Label("Angebot hinzufügen", systemImage: "plus") }
                         .keyboardShortcut("n", modifiers: .command)
                 }
             }
-            .sheet(isPresented: $showEditor) { OfferEditor(offer: editing).environmentObject(store) }
+            .sheet(isPresented: $showEditor) { OfferEditor(offer: editing, asTemplate: asTemplate).environmentObject(store) }
             .sheet(isPresented: $showMath) { CalculationView() }
             .alert("Das hat nicht geklappt", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
                 Button("OK") { store.errorMessage = nil }
@@ -94,7 +108,7 @@ struct ComparisonView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Mehr Pizza fürs Geld.").font(.largeTitle.bold())
                 Text("Rund oder Blech? Vergleich den Preis pro dm².")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(PizzaTheme.muted)
             }
         }
     }
@@ -104,18 +118,60 @@ struct ComparisonView: View {
             Image("PizzaLogo").resizable().scaledToFit().frame(width: 128, height: 128).accessibilityHidden(true)
             Text("Was kostet deine Lieblingspizza?").font(.title2.bold())
             Text("Trag Sorte, Geschäft, Größe und Preis ein. Pizza² zeigt dir, wo du die meiste Fläche für dein Geld bekommst.")
-                .multilineTextAlignment(.center).foregroundStyle(.secondary).frame(maxWidth: 420)
-            Button("Erstes Angebot hinzufügen") { editing = nil; showEditor = true }.buttonStyle(.borderedProminent)
+                .multilineTextAlignment(.center).foregroundStyle(PizzaTheme.muted).frame(maxWidth: 420)
+            Button("Erstes Angebot hinzufügen") { editing = nil; asTemplate = false; showEditor = true }.buttonStyle(.borderedProminent)
             Button("Mit öffentlichen Preisbeispielen ausprobieren") { store.addExamples() }
         }
         .padding(32).frame(maxWidth: .infinity)
-        .background(.background, in: RoundedRectangle(cornerRadius: 24))
+        .background(PizzaTheme.surface, in: RoundedRectangle(cornerRadius: 24))
+    }
+
+    private func resetFilters() {
+        variety = ""; shop = ""; query = ""; budget = ""; favoritesOnly = false; scope = .all
     }
 
     private var filters: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 16) { varietyPicker; shopPicker }
-            VStack(alignment: .leading, spacing: 12) { varietyPicker; shopPicker }
+        VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                Label("Finde deine Pizza", systemImage: "slider.horizontal.3").font(.headline)
+                Spacer()
+                Button("Zurücksetzen") { resetFilters() }.font(.caption)
+            }
+            TextField("Sorte oder Geschäft suchen", text: $query).textFieldStyle(.roundedBorder)
+                .accessibilityLabel("Sorte oder Geschäft suchen")
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 16) { varietyPicker; shopPicker }
+                VStack(alignment: .leading, spacing: 12) { varietyPicker; shopPicker }
+            }
+            Picker("Angebote", selection: $scope) {
+                ForEach(OfferScope.allCases) { Text($0.title).tag($0) }
+            }.pickerStyle(.segmented)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 20) { favoriteFilter; budgetField }
+                VStack(alignment: .leading, spacing: 12) { favoriteFilter; budgetField }
+            }
+            if !budget.isEmpty && (try? PizzaInput.cents(budget)) == nil {
+                Text("Preislimit bitte als Betrag eingeben, z. B. 12,50. Der Filter greift erst bei einem gültigen Betrag.")
+                    .font(.footnote).foregroundStyle(PizzaTheme.tomato)
+            }
+        }.padding(20)
+            .background(PizzaTheme.surface, in: RoundedRectangle(cornerRadius: 20))
+            .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(PizzaTheme.border))
+    }
+
+    private var favoriteFilter: some View {
+        Toggle(isOn: $favoritesOnly) { Label("Nur Favoriten", systemImage: "star.fill") }
+            .toggleStyle(.switch).fixedSize()
+    }
+    private var budgetField: some View {
+        HStack {
+            Text("Max. Gesamtpreis").font(.subheadline)
+            TextField("Ohne Limit", text: $budget).textFieldStyle(.roundedBorder).frame(maxWidth: 130)
+                .accessibilityLabel("Maximaler Gesamtpreis in Euro")
+                #if os(iOS)
+                .keyboardType(.decimalPad)
+                #endif
+            Text("€")
         }
     }
     private var varietyPicker: some View {
@@ -140,7 +196,7 @@ struct ComparisonView: View {
             Text("\(offer.variety) · \(offer.shop) · \(offer.size.label)")
             Text("Gesamtpreis \(PizzaFormat.money(offer.priceEUR)) für \(PizzaFormat.number(offer.size.areaDM2, digits: 2)) dm²")
                 .font(.subheadline)
-            if variety.isEmpty && varieties.count > 1 {
+            if Set(ranked.map(\.variety)).count > 1 {
                 Text("Du vergleichst gerade verschiedene Sorten. Wähle eine Sorte, um ähnliche Pizzen zu vergleichen.")
                     .font(.footnote)
             }
@@ -152,14 +208,23 @@ struct ComparisonView: View {
     private func offerCard(_ offer: PizzaOffer, rank: Int, best: PizzaOffer) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
-                Text(String(format: "%02d", rank)).font(.title3.monospaced().bold()).foregroundStyle(.secondary)
+                VStack(spacing: 4) {
+                    Image(PizzaCatalog.artwork(for: offer.variety)).resizable().scaledToFit().frame(width: 64, height: 64).accessibilityHidden(true)
+                    Text(String(format: "%02d", rank)).font(.caption.monospaced().bold()).foregroundStyle(PizzaTheme.muted)
+                }
                 VStack(alignment: .leading, spacing: 4) {
                     Text(offer.variety).font(.headline)
-                    Text(offer.shop).font(.subheadline).foregroundStyle(.secondary)
+                    Text(offer.shop).font(.subheadline).foregroundStyle(PizzaTheme.muted)
                 }
                 Spacer()
+                Button { store.toggleFavorite(offer) } label: {
+                    Image(systemName: offer.isFavorite ? "star.fill" : "star").font(.title3)
+                        .frame(width: 44, height: 44)
+                }.buttonStyle(.plain).foregroundStyle(PizzaTheme.tomato)
+                    .accessibilityLabel(offer.isFavorite ? "Aus Favoriten entfernen" : "Als Favorit merken")
                 Menu {
-                    Button("Bearbeiten", systemImage: "pencil") { editing = offer; showEditor = true }
+                    Button("Als Vorlage verwenden", systemImage: "doc.on.doc") { editing = offer; asTemplate = true; showEditor = true }
+                    Button("Bearbeiten", systemImage: "pencil") { editing = offer; asTemplate = false; showEditor = true }
                     Button("Entfernen", systemImage: "trash", role: .destructive) { deleting = offer }
                 } label: { Image(systemName: "ellipsis.circle").font(.title3) }
                     .accessibilityLabel("Aktionen für \(offer.variety), \(offer.shop)")
@@ -167,7 +232,7 @@ struct ComparisonView: View {
                     .menuStyle(.borderlessButton)
                     .menuIndicator(.hidden)
                     #endif
-                    .frame(width: 36, height: 36)
+                    .frame(width: 44, height: 44)
             }
             ViewThatFits(in: .horizontal) {
                 HStack { metrics(offer); Spacer(); unitPrice(offer) }
@@ -175,20 +240,20 @@ struct ComparisonView: View {
             }
             if offer.eurosPerDM2 > best.eurosPerDM2 {
                 Text("\(PizzaFormat.number((offer.eurosPerDM2 / best.eurosPerDM2 - 1) * 100)) % teurer pro dm² als das beste Angebot")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(PizzaTheme.muted)
             }
             if offer.isExample {
                 Text(offer.exampleSnapshot.map { "BEISPIEL · ABRUF \($0)" } ?? "BEISPIEL · EIGENE WERTE")
-                    .font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+                    .font(.caption2.weight(.bold)).foregroundStyle(PizzaTheme.muted)
             }
         }
-        .padding(18).background(.background, in: RoundedRectangle(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(.primary.opacity(0.08)))
+        .padding(18).background(PizzaTheme.surface, in: RoundedRectangle(cornerRadius: 18))
+        .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(PizzaTheme.border))
     }
     private func metrics(_ offer: PizzaOffer) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("\(offer.size.label) · \(PizzaFormat.number(offer.size.areaDM2, digits: 2)) dm²").font(.subheadline)
-            Text("Gesamt \(PizzaFormat.money(offer.priceEUR))").font(.caption).foregroundStyle(.secondary)
+            Text("Gesamt \(PizzaFormat.money(offer.priceEUR))").font(.caption).foregroundStyle(PizzaTheme.muted)
         }
     }
     private func unitPrice(_ offer: PizzaOffer) -> some View {
@@ -214,7 +279,7 @@ struct CalculationView: View {
                     }
                     Text("Beispiel: Eine Pizza mit 30 cm Durchmesser hat etwa 7,07 dm². Bei 9 € ergibt das etwa 1,27 €/dm². Ein Blech mit 40 × 60 cm hat 24 dm².")
                     Text("Für die Rangfolge rechnen wir mit ungerundeten Flächenpreisen. Die Anzeige wird auf zwei Nachkommastellen gerundet. Belag, Dicke, Rand, Lieferkosten und Qualität sind dabei nicht berücksichtigt.")
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).foregroundStyle(PizzaTheme.muted)
                 }.padding(24)
             }
             .navigationTitle("Die Rechnung")

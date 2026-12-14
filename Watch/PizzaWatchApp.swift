@@ -67,7 +67,10 @@ struct WatchComparisonView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(name).font(.headline)
             if let offer {
-                Text(offer.variety).font(.caption)
+                HStack {
+                    Image(PizzaCatalog.artwork(for: offer.variety)).resizable().scaledToFit().frame(width: 32, height: 32).accessibilityHidden(true)
+                    Text(offer.variety).font(.caption)
+                }
                 Text("\(offer.size.label) · \(PizzaFormat.money(offer.priceEUR))").font(.caption)
                 Text(PizzaFormat.unitPrice(offer.eurosPerDM2)).foregroundStyle(.orange)
             } else { Text("Preis einstellen").font(.caption) }

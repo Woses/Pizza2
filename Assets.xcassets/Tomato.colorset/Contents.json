@@ -1,20 +1,38 @@
 {
   "colors": [
     {
+      "idiom": "universal",
       "color": {
         "color-space": "srgb",
-        "components": { "alpha": "1.000", "red": "0.770", "green": "0.200", "blue": "0.120" }
-      },
-      "idiom": "universal"
+        "components": {
+          "red": "0.647059",
+          "green": "0.168627",
+          "blue": "0.094118",
+          "alpha": "1.000"
+        }
+      }
     },
     {
-      "appearances": [{ "appearance": "luminosity", "value": "dark" }],
+      "idiom": "universal",
       "color": {
         "color-space": "srgb",
-        "components": { "alpha": "1.000", "red": "0.980", "green": "0.440", "blue": "0.320" }
+        "components": {
+          "red": "1.000000",
+          "green": "0.678431",
+          "blue": "0.572549",
+          "alpha": "1.000"
+        }
       },
-      "idiom": "universal"
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
     }
   ],
-  "info": { "author": "xcode", "version": 1 }
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
 }

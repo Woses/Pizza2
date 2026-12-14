@@ -66,8 +66,8 @@ final class PizzaCoreTests: XCTestCase {
 
     func testRealMenuExamplesHaveNeutralNamesAndKnownSizes() throws {
         let offers = try PizzaExamples.makeOffers()
-        XCTAssertEqual(offers.count, 48)
-        XCTAssertEqual(Set(offers.map(\.shop)).count, 5)
+        XCTAssertEqual(offers.count, 51)
+        XCTAssertEqual(Set(offers.map(\.shop)).count, 6)
         XCTAssertTrue(offers.allSatisfy { $0.isExample && $0.exampleSnapshot == PizzaExamples.snapshotDate })
         XCTAssertTrue(offers.allSatisfy { $0.shop.hasPrefix("Beispiel Pizzeria ") && $0.eurosPerDM2.isFinite })
         XCTAssertTrue(offers.contains { $0.size.shape == .round && $0.size.widthCM == 24 })
@@ -80,9 +80,9 @@ final class PizzaCoreTests: XCTestCase {
         let own = try PizzaOffer(variety: "Eigene Pizza", shop: "Mein Laden", size: PizzaSize(shape: .round, widthCM: 34), priceCents: 1250)
         let first = try PizzaExamples.replacingExamples(in: [own])
         let refreshed = try PizzaExamples.replacingExamples(in: first)
-        XCTAssertEqual(refreshed.count, 49)
+        XCTAssertEqual(refreshed.count, 52)
         XCTAssertEqual(refreshed.first, own)
-        XCTAssertEqual(Set(refreshed.map(\.id)).count, 49)
+        XCTAssertEqual(Set(refreshed.map(\.id)).count, 52)
     }
 
     func testOlderSavedOffersStillLoadWithoutExampleSnapshot() throws {
@@ -90,8 +90,36 @@ final class PizzaCoreTests: XCTestCase {
         let encoded = try JSONEncoder().encode(old)
         var object = try XCTUnwrap(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
         object.removeValue(forKey: "exampleSnapshot")
+        object.removeValue(forKey: "isFavorite")
         let decoded = try JSONDecoder().decode(PizzaOffer.self, from: JSONSerialization.data(withJSONObject: object))
         XCTAssertEqual(decoded, old)
         XCTAssertNil(decoded.exampleSnapshot)
     }
+    func testCombinedSearchBudgetSourceAndFavoriteFilters() throws {
+        let size = try PizzaSize(shape: .round, widthCM: 30)
+        let own = try PizzaOffer(variety: PizzaCatalog.chicken, shop: "Café", size: size, priceCents: 1200, isFavorite: true)
+        let example = try PizzaOffer(variety: PizzaCatalog.chicken, shop: "Beispiel", size: size, priceCents: 900, isExample: true)
+        XCTAssertEqual(PizzaComparison.ranked([own, example], query: "cafe", favoritesOnly: true, scope: .own, maximumPriceCents: 1200), [own])
+        XCTAssertTrue(PizzaComparison.ranked([own], maximumPriceCents: 1199).isEmpty)
+        XCTAssertEqual(PizzaComparison.ranked([own, example], scope: .examples), [example])
+        XCTAssertTrue(PizzaComparison.ranked([example], favoritesOnly: true).isEmpty)
+        XCTAssertEqual(PizzaComparison.ranked([own], query: "HAHNCHEN"), [own])
+    }
+
+    func testFavoritesPersistAndSurviveExampleRefresh() throws {
+        var examples = try PizzaExamples.makeOffers()
+        let chickenIndex = try XCTUnwrap(examples.firstIndex { $0.variety == PizzaCatalog.chicken })
+        XCTAssertTrue(examples[chickenIndex].isFavorite)
+        examples[chickenIndex].isFavorite = false
+        examples[0].isFavorite = true
+        let decoded = try JSONDecoder().decode([PizzaOffer].self, from: JSONEncoder().encode(examples))
+        XCTAssertEqual(decoded, examples)
+        let refreshed = try PizzaExamples.replacingExamples(in: decoded)
+        XCTAssertTrue(refreshed[0].isFavorite)
+        XCTAssertFalse(refreshed[chickenIndex].isFavorite)
+        let chicken = refreshed.filter { $0.variety == PizzaCatalog.chicken }
+        XCTAssertEqual(chicken.map(\.priceCents), [690, 950, 1350])
+        XCTAssertEqual(chicken.map { $0.size.widthCM }, [28, 32, 40])
+    }
+
 }

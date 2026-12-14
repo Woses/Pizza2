@@ -18,12 +18,17 @@ Bei einer weiteren Pizzabestellung kam schließlich der Gedanke: Ich brauche wie
 
 - Runde Pizzen mit 24, 26, 28, 29, 30, 32, 34, 36, 40, 45 und 48 cm als Voreinstellung, frei eingebbare Durchmesser.
 - Rechteckige Bleche mit 33 × 46 oder 40 × 60 cm als Voreinstellung und frei eingebbaren Maßen.
-- 14 auswählbare klassische Pizzasorten, darunter Margherita, Salami, Prosciutto, Funghi, Tonno, Hawaii und Quattro Formaggi. Eigene Sorten und Geschäfte bleiben möglich.
+- 15 auswählbare Pizzasorten, darunter Margherita, Salami, Prosciutto, Funghi, Tonno, Hawaii und Quattro Formaggi sowie Hähnchen mit Brokkoli und Sauce Hollandaise. Eigene Sorten und Geschäfte bleiben möglich.
 - Angebote hinzufügen, bearbeiten, entfernen und nach Sorte oder Geschäft filtern.
 - Rangfolge nach ungerundetem Flächenpreis; Gesamtpreis und Fläche bleiben sichtbar.
 - Centgenaue Eingabe mit deutschem Komma oder Dezimalpunkt.
 - Lokale, atomare Speicherung als JSON, ohne Anmeldung, Werbung oder Tracking.
-- 48 optionale Preisbeispiele aus fünf öffentlichen Speisekarten, mit neutralen Geschäftsnamen und Abrufdatum. Quellen: [EXAMPLE_SOURCES.md](EXAMPLE_SOURCES.md).
+- Suche nach Sorte oder Geschäft, Favoriten mit Stern und Filter für eigene Angebote oder Beispiele.
+- Optionaler maximaler Gesamtpreis: Es werden nur Angebote bis zu diesem Betrag verglichen.
+- „Als Vorlage verwenden“ übernimmt Sorte, Größe und Preis in ein neues eigenes Angebot. Den tatsächlichen Geschäftsnamen trägst du selbst ein.
+- Eingabe in drei Schritten mit sofortigem Flächenpreis, auch bevor ein Geschäft eingegeben wurde.
+- Kontrastreiches helles und dunkles Design sowie 15 symbolische Sortenillustrationen im Stil des Logos.
+- 51 optionale Preisbeispiele aus sechs öffentlichen Speisekarten, mit neutralen Geschäftsnamen und Abrufdatum. Quellen: [EXAMPLE_SOURCES.md](EXAMPLE_SOURCES.md).
 - Eigenständiger Watch-Schnellvergleich für zwei Pizzen mit Rundgrößen von 10 bis 100 cm oder einem 40 × 60 cm großen Blech, mit centgenau einstellbaren Preisen.
 
 Die Watch arbeitet in dieser ersten Version unabhängig. Die Angebotsliste wird **noch nicht zwischen iPhone, Watch und Mac synchronisiert**. Auf iPhone und Mac werden die Angebote jeweils auf dem eigenen Gerät gespeichert. Auf der Watch werden die beiden Rechenwerte lokal gespeichert.
@@ -120,3 +125,5 @@ Die DMG-Gestaltung benötigt Python 3.11 oder neuer; das Beispiel verwendet 3.13
 - App-Store-Vorbereitung einschließlich Screenshots, Gerätesignierung und abschließender Datenschutzangaben.
 
 Das Repository verwendet den technischen Namen `Pizza2`, die App den Anzeigenamen **Pizza²**.
+
+Bei bereits gespeicherten Beispielen lädt „Beispielangebote aktualisieren“ die zusätzlichen Hähnchen-Angebote. Eigene Angebote und vorhandene Favoriten bleiben dabei erhalten. Neue Hähnchen-Beispiele sind anfangs als Favorit markiert, der Stern lässt sich jederzeit ändern.

@@ -13,14 +13,21 @@ struct OfferEditor: View {
     @State private var price: String
     @State private var validationMessage: String?
 
-    init(offer: PizzaOffer?) {
-        original = offer
+    init(offer: PizzaOffer?, asTemplate: Bool = false) {
+        original = asTemplate ? nil : offer
         _variety = State(initialValue: offer?.variety ?? "Margherita")
-        _shop = State(initialValue: offer?.shop ?? "")
+        _shop = State(initialValue: asTemplate ? "" : (offer?.shop ?? ""))
         _shape = State(initialValue: offer?.size.shape ?? .round)
         _width = State(initialValue: offer.map { String($0.size.widthCM) } ?? "30")
         _height = State(initialValue: offer.map { String($0.size.heightCM) } ?? "60")
         _price = State(initialValue: offer.map { String(format: "%.2f", $0.priceEUR).replacingOccurrences(of: ".", with: ",") } ?? "")
+    }
+
+    private var preview: (area: Double, unit: Double)? {
+        guard let size = try? PizzaSize(shape: shape, widthCM: PizzaInput.dimension(width),
+                                       heightCM: shape == .rectangle ? PizzaInput.dimension(height) : 0),
+              let cents = try? PizzaInput.cents(price) else { return nil }
+        return (size.areaDM2, Double(cents) / 100 / size.areaDM2)
     }
 
     private var draft: PizzaOffer? { try? makeOffer() }
@@ -35,7 +42,8 @@ struct OfferEditor: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Was kommt auf den Tisch?") {
+                Section("1 · Sorte und Geschäft") {
+                    Image(PizzaCatalog.artwork(for: variety)).resizable().scaledToFit().frame(height: 100).frame(maxWidth: .infinity).accessibilityHidden(true)
                     Menu("Klassische Pizzasorte auswählen") {
                         ForEach(PizzaCatalog.varieties, id: \.self) { name in
                             Button(name) { variety = name }
@@ -44,7 +52,7 @@ struct OfferEditor: View {
                     TextField("Sorte, z. B. Margherita oder Salami", text: $variety)
                     TextField("Geschäft", text: $shop)
                 }
-                Section("Größe in Zentimetern") {
+                Section("2 · Größe in Zentimetern") {
                     Picker("Form", selection: $shape) {
                         ForEach(PizzaShape.allCases) { Text($0.title).tag($0) }
                     }.pickerStyle(.segmented)
@@ -58,27 +66,30 @@ struct OfferEditor: View {
                         measurementField("Länge (cm)", text: $height)
                     }
                 }
-                Section("Was kostet die ganze Pizza?") {
+                Section("3 · Gesamtpreis und Ergebnis") {
                     measurementField("Gesamtpreis in €", text: $price)
-                    if let draft {
-                        LabeledContent("Fläche", value: "\(PizzaFormat.number(draft.size.areaDM2, digits: 2)) dm²")
-                        LabeledContent("Vergleichspreis", value: PizzaFormat.unitPrice(draft.eurosPerDM2))
+                    if let preview {
+                        LabeledContent("Fläche", value: "\(PizzaFormat.number(preview.area, digits: 2)) dm²")
+                        LabeledContent("Vergleichspreis", value: PizzaFormat.unitPrice(preview.unit))
                             .font(.headline).foregroundStyle(PizzaTheme.tomato)
                     } else if let inputError {
                         Text(inputError).font(.footnote).foregroundStyle(.red)
                     } else {
-                        Text("Mit Sorte, Geschäft, Maßen und Preis erscheint hier dein Flächenpreis.")
-                            .font(.footnote).foregroundStyle(.secondary)
+                        Text("Gib Maße und Gesamtpreis ein. Der Flächenpreis erscheint sofort, auch ohne Geschäft.")
+                            .font(.footnote).foregroundStyle(PizzaTheme.muted)
                     }
                 }
                 if original?.isExample == true {
                     Text("Dieses Angebot bleibt als Beispiel gekennzeichnet. Eigene Ladenpreise legst du als neues Angebot an.")
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).foregroundStyle(PizzaTheme.muted)
                 }
                 if let validationMessage { Text(validationMessage).foregroundStyle(.red) }
                 if let message = store.errorMessage { Text(message).foregroundStyle(.red) }
             }
             .formStyle(.grouped)
+            .foregroundStyle(PizzaTheme.ink)
+            .scrollContentBackground(.hidden)
+            .background(PizzaTheme.canvas)
             .onChange(of: shape) { _, value in
                 width = value == .round ? "30" : "40"
                 height = value == .round ? "0" : "60"
@@ -120,7 +131,7 @@ struct OfferEditor: View {
         let size = try PizzaSize(shape: shape, widthCM: PizzaInput.dimension(width),
                                  heightCM: shape == .rectangle ? PizzaInput.dimension(height) : 0)
         let offer = try PizzaOffer(id: original?.id ?? UUID(), variety: variety, shop: shop, size: size,
-                                   priceCents: PizzaInput.cents(price), isExample: original?.isExample ?? false)
+                                   priceCents: PizzaInput.cents(price), isExample: original?.isExample ?? false, isFavorite: original?.isFavorite ?? false)
         if let original, original.variety == offer.variety, original.shop == offer.shop,
            original.size == offer.size, original.priceCents == offer.priceCents {
             return original

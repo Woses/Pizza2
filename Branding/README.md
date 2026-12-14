@@ -15,3 +15,7 @@ Beide PNGs wurden mit dem integrierten Bildgenerierungswerkzeug erzeugt, ohne ex
 ### Deckende App-Icon-Variante, Bearbeitung des transparenten Logos
 
 > Edit target: this exact Pizza² logo. Create its iPhone and Apple Watch app icon variant. Change ONLY the transparent background to a perfectly flat, opaque warm cream (#FFF4DD) square canvas, and make any transparent slice gaps that same cream color. Preserve the exact cut pizza silhouette, all eight pizza wedges, toppings, large white 2 in the upper-right red badge, colors, layout, and proportions. No new elements, no rounded square border, no scene, no lettering, no shadow. The icon must be entirely opaque including corners, with comfortable margin, crisp edges suitable for a native Apple app. Square 1024x1024 output.
+
+## Sortenillustrationen, 14.12.2026
+
+15 einzelne transparente Illustrationen, erstellt mit dem eingebauten Imagegen-Tool. Stilreferenz: Pizza2-Logo-transparent.png. Prompt pro Sorte: „Single centered round pizza directly from above, flat warm outlined style matching reference, golden crust, cheese, eight clearly cut slices, toppings matching variety, transparent background, 85 percent canvas, no text, number, badge or plate.“ Beläge entsprechen den Katalogsorten, Chicken verwendet Hähnchen, Brokkoli und Hollandaise. Assets liegen in Assets.xcassets/Pizza*.imageset. Illustrationen sind symbolisch und kein Nachweis der genauen Restaurantbeläge.

@@ -43,6 +43,12 @@ final class OfferStore: ObservableObject {
         return persist(updated)
     }
 
+    func toggleFavorite(_ offer: PizzaOffer) {
+        var updated = offer
+        updated.isFavorite.toggle()
+        _ = save(updated)
+    }
+
     func remove(_ offer: PizzaOffer) { _ = persist(offers.filter { $0.id != offer.id }) }
     func removeExamples() { _ = persist(offers.filter { !$0.isExample }) }
 

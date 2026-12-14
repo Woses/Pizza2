@@ -3,11 +3,19 @@ import Foundation
 public enum PizzaCatalog {
     /// Common menu sizes, not a claim that restaurants follow a single size standard.
     public static let diameters = [24, 26, 28, 29, 30, 32, 34, 36, 40, 45, 48]
+    public static let chicken = "Hähnchen Brokkoli Hollandaise"
     public static let varieties = [
         "Margherita", "Salami", "Prosciutto", "Funghi", "Tonno", "Hawaii",
         "Vegetariana", "Quattro Formaggi", "Quattro Stagioni", "Diavola",
-        "Sucuk", "Spinaci", "Napoli", "Frutti di Mare"
+        "Sucuk", "Spinaci", "Napoli", "Frutti di Mare", chicken
     ]
+    public static func artwork(for variety: String) -> String {
+        let assets = ["Margherita", "Salami", "Prosciutto", "Funghi", "Tonno", "Hawaii",
+                      "Vegetariana", "QuattroFormaggi", "QuattroStagioni", "Diavola", "Sucuk",
+                      "Spinaci", "Napoli", "FruttiDiMare", "Chicken"]
+        guard let index = varieties.firstIndex(where: { $0.localizedCaseInsensitiveCompare(variety) == .orderedSame }) else { return "PizzaLogo" }
+        return "Pizza" + assets[index]
+    }
 }
 
 public enum PizzaExamples {
@@ -45,6 +53,9 @@ public enum PizzaExamples {
                 ("Margherita", [950, 1000]),
                 ("Salami", [1100, 1200]),
                 ("Funghi", [1100, 1200])
+            ]),
+            ("Beispiel Pizzeria F", [(28, 0), (32, 0), (40, 0)], [
+                (PizzaCatalog.chicken, [690, 950, 1350])
             ])
         ]
         var offers: [PizzaOffer] = []
@@ -55,7 +66,7 @@ public enum PizzaExamples {
                     let size = try PizzaSize(shape: dimensions.height == 0 ? .round : .rectangle,
                                              widthCM: dimensions.width, heightCM: dimensions.height)
                     offers.append(try PizzaOffer(variety: row.variety, shop: menu.shop, size: size,
-                                                 priceCents: price, isExample: true, exampleSnapshot: snapshotDate))
+                                                 priceCents: price, isExample: true, exampleSnapshot: snapshotDate, isFavorite: row.variety == PizzaCatalog.chicken))
                 }
             }
         }
@@ -63,6 +74,14 @@ public enum PizzaExamples {
     }
 
     public static func replacingExamples(in offers: [PizzaOffer]) throws -> [PizzaOffer] {
-        try offers.filter { !$0.isExample } + makeOffers()
+        let existing = offers.filter(\.isExample)
+        let fresh = try makeOffers().map { offer in
+            var offer = offer
+            if let previous = existing.first(where: { $0.shop == offer.shop && $0.variety == offer.variety && $0.size == offer.size }) {
+                offer.isFavorite = previous.isFavorite
+            }
+            return offer
+        }
+        return offers.filter { !$0.isExample } + fresh
     }
 }

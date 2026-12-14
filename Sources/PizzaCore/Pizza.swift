@@ -60,9 +60,10 @@ public struct PizzaOffer: Codable, Identifiable, Hashable, Sendable {
     public let priceCents: Int
     public let isExample: Bool
     public let exampleSnapshot: String?
+    public var isFavorite: Bool
 
     public init(id: UUID = UUID(), variety: String, shop: String, size: PizzaSize,
-                priceCents: Int, isExample: Bool = false, exampleSnapshot: String? = nil) throws {
+                priceCents: Int, isExample: Bool = false, exampleSnapshot: String? = nil, isFavorite: Bool = false) throws {
         let variety = variety.trimmingCharacters(in: .whitespacesAndNewlines)
         let shop = shop.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !variety.isEmpty, !shop.isEmpty else { throw PizzaError.missingName }
@@ -72,6 +73,7 @@ public struct PizzaOffer: Codable, Identifiable, Hashable, Sendable {
         self.shop = shop
         self.size = size
         self.priceCents = priceCents
+        self.isFavorite = isFavorite
         self.isExample = isExample
         self.exampleSnapshot = isExample ? exampleSnapshot : nil
     }
@@ -87,15 +89,28 @@ public struct PizzaOffer: Codable, Identifiable, Hashable, Sendable {
                       size: c.decode(PizzaSize.self, forKey: .size),
                       priceCents: c.decode(Int.self, forKey: .priceCents),
                       isExample: c.decode(Bool.self, forKey: .isExample),
-                      exampleSnapshot: c.decodeIfPresent(String.self, forKey: .exampleSnapshot))
+                      exampleSnapshot: c.decodeIfPresent(String.self, forKey: .exampleSnapshot),
+                      isFavorite: c.decodeIfPresent(Bool.self, forKey: .isFavorite) ?? false)
     }
 }
 
+public enum OfferScope: String, CaseIterable, Identifiable {
+    case all, own, examples
+    public var id: String { rawValue }
+    public var title: String { switch self { case .all: "Alle Angebote"; case .own: "Eigene Angebote"; case .examples: "Beispiele" } }
+}
+
 public enum PizzaComparison {
-    public static func ranked(_ offers: [PizzaOffer], variety: String? = nil, shop: String? = nil) -> [PizzaOffer] {
-        offers.filter {
+    public static func ranked(_ offers: [PizzaOffer], variety: String? = nil, shop: String? = nil, query: String = "", favoritesOnly: Bool = false,
+                              scope: OfferScope = .all, maximumPriceCents: Int? = nil) -> [PizzaOffer] {
+        let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        return offers.filter {
             (variety == nil || $0.variety.localizedCaseInsensitiveCompare(variety!) == .orderedSame)
                 && (shop == nil || $0.shop.localizedCaseInsensitiveCompare(shop!) == .orderedSame)
+                && (!favoritesOnly || $0.isFavorite)
+                && (scope == .all || (scope == .examples ? $0.isExample : !$0.isExample))
+                && (maximumPriceCents == nil || $0.priceCents <= maximumPriceCents!)
+                && (query.isEmpty || ($0.variety + " " + $0.shop).range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil)
         }.sorted {
             if $0.eurosPerDM2 != $1.eurosPerDM2 { return $0.eurosPerDM2 < $1.eurosPerDM2 }
             if $0.priceCents != $1.priceCents { return $0.priceCents < $1.priceCents }

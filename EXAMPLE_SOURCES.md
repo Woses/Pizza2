@@ -1,6 +1,6 @@
 # Öffentliche Preisbeispiele
 
-Abruf der Speisekarten: **14.12.2026**. Die App enthält einen kuratierten Ausschnitt mit 48 Größen-/Preis-Paaren für fünf neutral benannte Beispielgeschäfte.
+Abruf der Speisekarten: **14.12.2026**. Die App enthält einen kuratierten Ausschnitt mit 51 Größen-/Preis-Paaren für sechs neutral benannte Beispielgeschäfte.
 
 ## Darstellung in der App
 
@@ -22,3 +22,9 @@ Die folgenden öffentlichen Links dienen Entwicklern zur Nachprüfung. Die neutr
 Weitere Größen-Voreinstellungen 30 und 40 cm sind zum Beispiel in [dieser öffentlichen Speisekarte](https://cdn.website.dish.co/media/4b/a7/7114191/Speisekarte.pdf) aufgeführt. Voreinstellungen sind praktische, verbreitete Menügrößen, keine einheitliche Norm. Eigene Maße und Sorten bleiben möglich.
 
 Die App übernimmt keine Zutatenbeschreibungen. Gleich benannte Pizzen können unterschiedliche Beläge und Qualität haben. Die Rechnung vergleicht ausschließlich die angegebene Fläche und den Gesamtpreis.
+
+## Beispiel Pizzeria F, Hähnchen, Brokkoli und Hollandaise
+
+Quelle: [Öffentliche Speisekarte von Pizza Sky, PDF](https://cdn.website.dish.co/media/d3/a4/2820133/Pizza-Sky-Menu.pdf), Bereich A2 „Pizza Hähnchen“. Die Tabelle wurde am 14.12.2026 heruntergeladen und visuell geprüft. Übernommen: rund 28 cm für 6,90 €, 32 cm für 9,50 €, 40 cm für 13,50 €. Belag laut Karte: Hähnchen, Brokkoli und Hollandaise, mit der allgemeinen Tomatensaucen-/Käsebasis des Menüs. Die App führt die Sorte einheitlich als „Hähnchen Brokkoli Hollandaise“.
+
+Die öffentlich erreichbare PDF nennt kein verlässliches Gültigkeitsdatum. Das Abrufdatum ist deshalb keine Zusage, dass diese Preise heute im Geschäft gelten. Lieferkosten, Abholrabatte und Aktionen wurden nicht übernommen.

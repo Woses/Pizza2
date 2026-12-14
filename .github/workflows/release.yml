@@ -84,7 +84,9 @@ jobs:
 
           Die Idee entstand 2018/2019 beim Pizzaessen an der Berufsschule, zuerst als Java-Programm und 2019 als persönliche Android-App. Nach Jahren mit dem Taschenrechner folgt jetzt der neue Anlauf für iPhone, Apple Watch und Mac.
 
-          Enthalten sind ein transparentes Pizza²-Logo, 14 klassische Sorten und 48 öffentliche Preisbeispiele mit neutralen Geschäftsnamen. Die Beispiele sind gespeicherte Menüpreise mit Abrufdatum, keine Live-Angebote.
+          Enthalten sind ein transparentes Pizza²-Logo, 15 Sorten mit passenden Illustrationen und 51 öffentliche Preisbeispiele mit neutralen Geschäftsnamen. Die Beispiele sind gespeicherte Menüpreise mit Abrufdatum, keine Live-Angebote.
+
+          Neu: kontrastreiches helles und dunkles Design, Suche, Favoriten, Filter für eigene Angebote und Beispiele, optionales Preislimit und Angebote als Vorlage. Die Eingabe zeigt den Flächenpreis schon vor dem Speichern. Hähnchen, Brokkoli und Hollandaise ist als Sorte samt echten Menübeispielen enthalten.
 
           Downloads:
           * macOS DMG: öffnen und Pizza².app in Programme ziehen. Für Intel und Apple Silicon, ohne kostenpflichtiges Entwicklerkonto nutzbar. Lokal signiert und nicht notarisiert; macOS kann beim ersten Start eine ausdrückliche Freigabe verlangen. Anleitung liegt im DMG.
