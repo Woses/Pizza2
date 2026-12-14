@@ -97,12 +97,20 @@ public struct PizzaOffer: Codable, Identifiable, Hashable, Sendable {
 public enum OfferScope: String, CaseIterable, Identifiable {
     case all, own, examples
     public var id: String { rawValue }
-    public var title: String { switch self { case .all: "Alle Angebote"; case .own: "Eigene Angebote"; case .examples: "Beispiele" } }
+    public var title: String { switch self { case .all: "Alle"; case .own: "Eigene"; case .examples: "Beispiele" } }
+}
+
+public enum OfferSort: String, CaseIterable, Identifiable {
+    case unitPrice, totalPrice, area
+    public var id: String { rawValue }
+    public var title: String {
+        switch self { case .unitPrice: "Flächenpreis"; case .totalPrice: "Gesamtpreis"; case .area: "Größte Fläche" }
+    }
 }
 
 public enum PizzaComparison {
     public static func ranked(_ offers: [PizzaOffer], variety: String? = nil, shop: String? = nil, query: String = "", favoritesOnly: Bool = false,
-                              scope: OfferScope = .all, maximumPriceCents: Int? = nil) -> [PizzaOffer] {
+                              scope: OfferScope = .all, maximumPriceCents: Int? = nil, sort: OfferSort = .unitPrice) -> [PizzaOffer] {
         let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
         return offers.filter {
             (variety == nil || $0.variety.localizedCaseInsensitiveCompare(variety!) == .orderedSame)
@@ -112,6 +120,8 @@ public enum PizzaComparison {
                 && (maximumPriceCents == nil || $0.priceCents <= maximumPriceCents!)
                 && (query.isEmpty || ($0.variety + " " + $0.shop).range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil)
         }.sorted {
+            if sort == .totalPrice && $0.priceCents != $1.priceCents { return $0.priceCents < $1.priceCents }
+            if sort == .area && $0.size.areaDM2 != $1.size.areaDM2 { return $0.size.areaDM2 > $1.size.areaDM2 }
             if $0.eurosPerDM2 != $1.eurosPerDM2 { return $0.eurosPerDM2 < $1.eurosPerDM2 }
             if $0.priceCents != $1.priceCents { return $0.priceCents < $1.priceCents }
             return $0.id.uuidString < $1.id.uuidString
@@ -122,6 +132,11 @@ public enum PizzaComparison {
 public enum PizzaInput {
     /// Accept German decimal commas or decimal points, but no grouped or ambiguous prices.
     public static func cents(_ text: String) throws -> Int {
+        let cents = try nonnegativeCents(text)
+        guard cents > 0 else { throw PizzaError.invalidPrice }
+        return cents
+    }
+    public static func nonnegativeCents(_ text: String) throws -> Int {
         let normalized = text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
         guard normalized.range(of: #"^[0-9]{1,6}(\.[0-9]{1,2})?$"#, options: .regularExpression) != nil
         else { throw PizzaError.invalidPrice }
@@ -129,7 +144,7 @@ public enum PizzaInput {
         guard let euros = Int(parts[0]) else { throw PizzaError.invalidPrice }
         let fraction = parts.count == 2 ? String(parts[1]) : ""
         let cents = euros * 100 + (Int(fraction.padding(toLength: 2, withPad: "0", startingAt: 0)) ?? 0)
-        guard cents > 0, cents <= 10_000_000 else { throw PizzaError.invalidPrice }
+        guard cents <= 10_000_000 else { throw PizzaError.invalidPrice }
         return cents
     }
 
@@ -163,14 +178,45 @@ public enum PizzaFormat {
 public struct OfferFile {
     public let url: URL
     public init(url: URL) { self.url = url }
+    public var previousURL: URL { url.deletingPathExtension().appendingPathExtension("previous.json") }
     public func load() throws -> [PizzaOffer] {
         guard FileManager.default.fileExists(atPath: url.path) else { return [] }
-        return try JSONDecoder().decode([PizzaOffer].self, from: Data(contentsOf: url))
+        let offers = try JSONDecoder().decode([PizzaOffer].self, from: PizzaCollection.read(url))
+        try PizzaCollection.validate(offers)
+        return offers
+    }
+    public func restorePrevious() throws -> [PizzaOffer] {
+        guard FileManager.default.fileExists(atPath: previousURL.path) else { throw PizzaDataError.unknownFormat }
+        let offers = try OfferFile(url: previousURL).load()
+        try restore(offers)
+        return offers
+    }
+    public func restore(_ offers: [PizzaOffer]) throws {
+        try PizzaCollection.validate(offers)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        let data = try encoder.encode(offers)
+        guard data.count <= PizzaCollection.maximumBytes else { throw PizzaDataError.tooLarge }
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        if FileManager.default.fileExists(atPath: url.path) {
+            let recovery = url.deletingLastPathComponent().appendingPathComponent("offers.recovery-" + UUID().uuidString + ".json")
+            try FileManager.default.copyItem(at: url, to: recovery)
+        }
+        try data.write(to: url, options: .atomic)
     }
     public func save(_ offers: [PizzaOffer]) throws {
+        try PizzaCollection.validate(offers)
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        try encoder.encode(offers).write(to: url, options: .atomic)
+        let data = try encoder.encode(offers)
+        guard data.count <= PizzaCollection.maximumBytes else { throw PizzaDataError.tooLarge }
+        if FileManager.default.fileExists(atPath: url.path) {
+            _ = try load() // Never overwrite unreadable existing data.
+            let previous = try PizzaCollection.read(url)
+            if previous == data { return }
+            try previous.write(to: previousURL, options: .atomic)
+        }
+        try data.write(to: url, options: .atomic)
     }
 }

@@ -4,9 +4,12 @@ import PackageDescription
 let package = Package(
     name: "PizzaCore",
     platforms: [.iOS(.v17), .macOS(.v14), .watchOS(.v10)],
-    products: [.library(name: "PizzaCore", targets: ["PizzaCore"])],
+    products: [.library(name: "PizzaCore", targets: ["PizzaCore"]),
+               .library(name: "PizzaStorage", targets: ["PizzaStorage"])],
     targets: [
         .target(name: "PizzaCore"),
-        .testTarget(name: "PizzaCoreTests", dependencies: ["PizzaCore"])
+        .target(name: "PizzaStorage", dependencies: ["PizzaCore"]),
+        .testTarget(name: "PizzaCoreTests", dependencies: ["PizzaCore"]),
+        .testTarget(name: "PizzaStorageTests", dependencies: ["PizzaStorage", "PizzaCore"])
     ]
 )

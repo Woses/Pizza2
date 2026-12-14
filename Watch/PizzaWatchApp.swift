@@ -18,6 +18,11 @@ struct WatchComparisonView: View {
     @AppStorage("a.variety") private var varietyA = "Margherita"
     @AppStorage("b.variety") private var varietyB = "Margherita"
 
+    @AppStorage("a.quantity") private var quantityA = 1
+    @AppStorage("b.quantity") private var quantityB = 1
+    @AppStorage("a.delivery") private var deliveryA = 0
+    @AppStorage("b.delivery") private var deliveryB = 0
+
     private func offer(_ name: String, diameter: Int, tray: Bool, cents: Int) -> PizzaOffer? {
         try? PizzaOffer(variety: name, shop: "Schnellvergleich",
                         size: PizzaSize(shape: tray ? .rectangle : .round,
@@ -26,11 +31,14 @@ struct WatchComparisonView: View {
     private var a: PizzaOffer? { offer(varietyA, diameter: diameterA, tray: trayA, cents: centsA) }
     private var b: PizzaOffer? { offer(varietyB, diameter: diameterB, tray: trayB, cents: centsB) }
 
+    private var orderA: PizzaOrder? { a.flatMap { try? PizzaOrder(offer: $0, quantity: quantityA, deliveryCents: deliveryA) } }
+    private var orderB: PizzaOrder? { b.flatMap { try? PizzaOrder(offer: $0, quantity: quantityB, deliveryCents: deliveryB) } }
+
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    if let a, let b {
+                    if let a = orderA, let b = orderB {
                         if abs(a.eurosPerDM2 - b.eurosPerDM2) < 1e-10 {
                             Label("Gleicher Flächenpreis", systemImage: "equal.circle.fill").foregroundStyle(.green)
                         } else {
@@ -45,15 +53,15 @@ struct WatchComparisonView: View {
                 }
                 Section("Direkt vergleichen") {
                     NavigationLink {
-                        WatchOfferEditor(name: "Pizza A", variety: $varietyA, diameter: $diameterA, tray: $trayA, cents: $centsA)
-                    } label: { summary(a, name: "Pizza A") }
+                        WatchOfferEditor(name: "Pizza A", variety: $varietyA, diameter: $diameterA, tray: $trayA, cents: $centsA, quantity: $quantityA, delivery: $deliveryA)
+                    } label: { summary(orderA, name: "Pizza A") }
                     NavigationLink {
-                        WatchOfferEditor(name: "Pizza B", variety: $varietyB, diameter: $diameterB, tray: $trayB, cents: $centsB)
-                    } label: { summary(b, name: "Pizza B") }
+                        WatchOfferEditor(name: "Pizza B", variety: $varietyB, diameter: $diameterB, tray: $trayB, cents: $centsB, quantity: $quantityB, delivery: $deliveryB)
+                    } label: { summary(orderB, name: "Pizza B") }
                 }
-                Text("Startwerte zum Ausprobieren. Tippe auf eine Pizza und trag deinen Preis ein.")
+                Text("Tippe auf eine Pizza für Größe, Preis, Stückzahl und Lieferkosten. Die Werte bleiben auf dieser Watch gespeichert.")
                     .font(.footnote).foregroundStyle(.secondary)
-                Text("Verglichen wird die Fläche, ohne Lieferkosten und Belagmenge.")
+                Text("Lieferkosten zählen einmal pro Bestellung. Belagmenge und Qualität werden nicht bewertet.")
                     .font(.footnote).foregroundStyle(.secondary)
                 if varietyA != varietyB {
                     Text("Du vergleichst verschiedene Pizzasorten.").font(.footnote).foregroundStyle(.secondary)
@@ -63,16 +71,17 @@ struct WatchComparisonView: View {
         }
     }
 
-    private func summary(_ offer: PizzaOffer?, name: String) -> some View {
+    private func summary(_ order: PizzaOrder?, name: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(name).font(.headline)
-            if let offer {
+            if let order {
+                let offer = order.offer
                 HStack {
                     Image(PizzaCatalog.artwork(for: offer.variety)).resizable().scaledToFit().frame(width: 32, height: 32).accessibilityHidden(true)
                     Text(offer.variety).font(.caption)
                 }
-                Text("\(offer.size.label) · \(PizzaFormat.money(offer.priceEUR))").font(.caption)
-                Text(PizzaFormat.unitPrice(offer.eurosPerDM2)).foregroundStyle(.orange)
+                Text("\(order.quantity) × \(offer.size.label) · \(PizzaFormat.money(Double(order.totalCents) / 100)) gesamt").font(.caption)
+                Text(PizzaFormat.unitPrice(order.eurosPerDM2)).foregroundStyle(.orange)
             } else { Text("Preis einstellen").font(.caption) }
         }
     }
@@ -84,6 +93,8 @@ struct WatchOfferEditor: View {
     @Binding var diameter: Int
     @Binding var tray: Bool
     @Binding var cents: Int
+    @Binding var quantity: Int
+    @Binding var delivery: Int
 
     var body: some View {
         Form {
@@ -96,13 +107,21 @@ struct WatchOfferEditor: View {
                     ForEach(10...100, id: \.self) { Text("\($0) cm").tag($0) }
                 }
             }
-            Picker("Euro", selection: Binding(get: { cents / 100 }, set: { cents = $0 * 100 + cents % 100 })) {
+            Picker("Einzelpreis, Euro", selection: Binding(get: { cents / 100 }, set: { cents = $0 * 100 + cents % 100 })) {
                 ForEach(0...200, id: \.self) { Text("\($0) €").tag($0) }
             }
-            Picker("Cent", selection: Binding(get: { cents % 100 }, set: { cents = (cents / 100) * 100 + $0 })) {
+            Picker("Einzelpreis, Cent", selection: Binding(get: { cents % 100 }, set: { cents = (cents / 100) * 100 + $0 })) {
                 ForEach(0...99, id: \.self) { Text(String(format: "%02d ct", $0)).tag($0) }
             }
-            Text("Gesamtpreis: \(PizzaFormat.money(Double(cents) / 100))").font(.footnote)
+            Stepper("\(quantity) \(quantity == 1 ? "Pizza" : "Pizzen")", value: $quantity, in: 1...100)
+            Picker("Lieferkosten, Euro", selection: Binding(get: { delivery / 100 }, set: { delivery = $0 * 100 + delivery % 100 })) {
+                ForEach(0...100, id: \.self) { Text("\($0) €").tag($0) }
+            }
+            Picker("Lieferkosten, Cent", selection: Binding(get: { delivery % 100 }, set: { delivery = (delivery / 100) * 100 + $0 })) {
+                ForEach(0...99, id: \.self) { Text(String(format: "%02d ct", $0)).tag($0) }
+            }
+            Text("Lieferkosten einmalig: \(PizzaFormat.money(Double(delivery) / 100))").font(.footnote)
+            Text("Einzelpreis: \(PizzaFormat.money(Double(cents) / 100))").font(.footnote)
         }.navigationTitle(name)
     }
 }

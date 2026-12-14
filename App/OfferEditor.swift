@@ -1,4 +1,5 @@
 import SwiftUI
+import PizzaStorage
 import PizzaCore
 
 struct OfferEditor: View {
@@ -44,13 +45,13 @@ struct OfferEditor: View {
             Form {
                 Section("1 · Sorte und Geschäft") {
                     Image(PizzaCatalog.artwork(for: variety)).resizable().scaledToFit().frame(height: 100).frame(maxWidth: .infinity).accessibilityHidden(true)
-                    Menu("Klassische Pizzasorte auswählen") {
+                    Menu("Pizzasorte auswählen") {
                         ForEach(PizzaCatalog.varieties, id: \.self) { name in
                             Button(name) { variety = name }
                         }
                     }
                     TextField("Sorte, z. B. Margherita oder Salami", text: $variety)
-                    TextField("Geschäft", text: $shop)
+                    TextField("Geschäft (Pflichtfeld)", text: $shop)
                 }
                 Section("2 · Größe in Zentimetern") {
                     Picker("Form", selection: $shape) {
@@ -78,6 +79,9 @@ struct OfferEditor: View {
                         Text("Gib Maße und Gesamtpreis ein. Der Flächenpreis erscheint sofort, auch ohne Geschäft.")
                             .font(.footnote).foregroundStyle(PizzaTheme.muted)
                     }
+                }
+                if shop.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    Text("Zum Speichern fehlt noch das Geschäft.").font(.footnote).foregroundStyle(PizzaTheme.muted)
                 }
                 if original?.isExample == true {
                     Text("Dieses Angebot bleibt als Beispiel gekennzeichnet. Eigene Ladenpreise legst du als neues Angebot an.")
@@ -114,8 +118,11 @@ struct OfferEditor: View {
 
     private var presets: some View {
         ForEach(PizzaCatalog.diameters, id: \.self) { value in
-            Button("\(value) cm") { width = String(value) }
-                .buttonStyle(.bordered)
+            Button { width = String(value) } label: {
+                let selected = Double(width.replacingOccurrences(of: ",", with: ".")) == Double(value)
+                Text("\(selected ? "✓ " : "")\(value) cm")
+            }
+                .buttonStyle(.bordered).frame(minHeight: 44)
                 .tint((Double(width.replacingOccurrences(of: ",", with: ".")) == Double(value)) ? PizzaTheme.tomato : .secondary)
         }
     }

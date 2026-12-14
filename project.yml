@@ -9,7 +9,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.2.0"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
@@ -24,7 +24,7 @@ targets:
   Pizza2-iOS:
     type: application
     platform: iOS
-    sources: [App, Shared, Assets.xcassets, PrivacyInfo.xcprivacy]
+    sources: [App, Assets.xcassets, PrivacyInfo.xcprivacy]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.woses.pizza2
@@ -36,19 +36,24 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
     dependencies:
       - package: PizzaCore
+      - package: PizzaCore
+        product: PizzaStorage
       - target: Pizza2-Watch
         embed: true
   Pizza2-Mac:
     type: application
     platform: macOS
-    sources: [App, Shared, Assets.xcassets, PrivacyInfo.xcprivacy]
+    sources: [App, Assets.xcassets, PrivacyInfo.xcprivacy]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.woses.pizza2.mac
         ENABLE_APP_SANDBOX: YES
+        CODE_SIGN_ENTITLEMENTS: Mac.entitlements
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.lifestyle
     dependencies:
       - package: PizzaCore
+      - package: PizzaCore
+        product: PizzaStorage
   Pizza2-Watch:
     type: application
     platform: watchOS

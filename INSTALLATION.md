@@ -43,3 +43,9 @@ Wenn später eine reguläre Verteilung gewünscht ist, lassen sich Zertifikate i
 Eine selbst erzeugte Signatur ersetzt diese Apple-Identität und die Geräteprofile nicht. Der jetzige GitHub-Workflow bleibt bewusst ohne kostenpflichtige Apple-Dienste und ohne Apple-Signier-Secrets.
 
 Offizielle Grundlagen: [Mitgliedschaft](https://developer.apple.com/help/account/membership/program-enrollment/), [Zertifikate](https://developer.apple.com/help/account/certificates/certificates-overview/), [Notarisierung](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution), [Profile für registrierte Geräte](https://developer.apple.com/help/account/provisioning-profiles/create-an-ad-hoc-provisioning-profile/).
+
+## Angebote nach einem Update erhalten und übertragen
+
+Beim Ersetzen der Mac-App im Ordner Programme bleiben die Daten im App-Container erhalten. Vor einem Update kannst du unter **Daten & Hilfe → Sicherung exportieren** zusätzlich eine JSON-Datei speichern. Auf iPhone und Mac importierst du diese Datei über dieselbe Datenverwaltung. Die Importvorschau zeigt neue Angebote und Konflikte, bevor etwas gespeichert wird.
+
+Wenn eine Angebotsdatei nicht mehr lesbar ist, überschreibt die App sie nicht. Über **Daten & Hilfe** lässt sich der vorherige lokale Speicherstand wiederherstellen oder eine exportierte Sicherung importieren. Dabei bleibt die ursprüngliche Hauptdatei als zusätzliche Wiederherstellungskopie erhalten.

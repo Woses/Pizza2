@@ -1,15 +1,20 @@
-name: PizzaCore tests
+name: Tests and build checks
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
   test:
     runs-on: macos-15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Select Xcode 26.3
         run: echo 'DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer' >> "$GITHUB_ENV"
-      - name: Test comparison, validation and persistence
+      - name: Test comparison, backups, recovery and persistence
         run: swift test
+      - name: Compile native macOS app
+        run: xcodebuild -project Pizza2.xcodeproj -scheme Pizza2-Mac -destination 'generic/platform=macOS' -derivedDataPath build/ci CODE_SIGNING_ALLOWED=NO build
+      - name: Compile iPhone app with embedded Watch app
+        run: xcodebuild -project Pizza2.xcodeproj -scheme Pizza2-iOS -destination 'generic/platform=iOS' -derivedDataPath build/ci CODE_SIGNING_ALLOWED=NO build

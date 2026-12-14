@@ -35,7 +35,7 @@ jobs:
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
           [[ "$(git rev-parse HEAD)" == "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" ]]
           xcodebuild -version
-      - name: Test area, prices, examples and persistence
+      - name: Test comparison, backups, recovery and persistence
         run: swift test
       - uses: actions/setup-python@v7.1.0
         with:
@@ -86,7 +86,7 @@ jobs:
 
           Enthalten sind ein transparentes Pizza²-Logo, 15 Sorten mit passenden Illustrationen und 51 öffentliche Preisbeispiele mit neutralen Geschäftsnamen. Die Beispiele sind gespeicherte Menüpreise mit Abrufdatum, keine Live-Angebote.
 
-          Neu: kontrastreiches helles und dunkles Design, Suche, Favoriten, Filter für eigene Angebote und Beispiele, optionales Preislimit und Angebote als Vorlage. Die Eingabe zeigt den Flächenpreis schon vor dem Speichern. Hähnchen, Brokkoli und Hollandaise ist als Sorte samt echten Menübeispielen enthalten.
+          Version 1.0 ergänzt einen Direktvergleich für zwei Angebote mit Stückzahl, einmaligen Lieferkosten und Größenumrissen im selben Maßstab. JSON-Sicherungen lassen sich mit Vorschau übertragen; vorhandene Angebote bleiben geschützt. Rückgängig, automatische Vorsicherung und Wiederherstellung sichern die lokale Liste. Suche, einklappbare Filter, drei Sortierungen, Favoriten, Preislimit und einstellbares helles/dunkles Design erleichtern die Bedienung. Auch die Watch rechnet Stückzahlen und Lieferkosten ein.
 
           Downloads:
           * macOS DMG: öffnen und Pizza².app in Programme ziehen. Für Intel und Apple Silicon, ohne kostenpflichtiges Entwicklerkonto nutzbar. Lokal signiert und nicht notarisiert; macOS kann beim ersten Start eine ausdrückliche Freigabe verlangen. Anleitung liegt im DMG.
