@@ -1,0 +1,24 @@
+# Öffentliche Preisbeispiele
+
+Abruf der Speisekarten: **14.12.2026**. Die App enthält einen kuratierten Ausschnitt mit 48 Größen-/Preis-Paaren für fünf neutral benannte Beispielgeschäfte.
+
+## Darstellung in der App
+
+- Die Namen wurden durch „Beispiel Pizzeria A“ bis „Beispiel Pizzeria E“ ersetzt. Adressen, Telefonnummern und Restaurantlogos werden nicht übernommen.
+- Die Größen und Preise stammen unverändert aus öffentlich zugänglichen Speisekarten. Runde Durchmesser und rechteckige Bleche bleiben getrennt. 60 × 40 cm wird als 40 × 60 cm dargestellt; die Fläche bleibt gleich.
+- Das sind gespeicherte Preisbeispiele mit Abrufdatum, keine laufend aktualisierten Angebote. Karten können älter sein oder andere Preise für Abholung und Lieferung haben. Lieferkosten und Zutatenmengen werden nicht ergänzt oder geschätzt.
+- Eigene Angebote bleiben beim Laden oder Aktualisieren der Beispiele erhalten. Frühere Beispielangebote werden nur nach einem ausdrücklichen Klick ersetzt. Ändert man einen Quellenpreis selbst, verliert das Beispiel die Kennzeichnung als unveränderter Quellenwert.
+
+Die folgenden öffentlichen Links dienen Entwicklern zur Nachprüfung. Die neutralen Namen betreffen die Darstellung in der App; anhand der Quellen lassen sich die ursprünglichen Speisekarten wiedererkennen.
+
+## Quellen
+
+- [Öffentliche Pizza-Speisekarte, Größen 24 und 28 cm sowie Bleche 33 × 46 und 60 × 40 cm](https://www.pizzerialapadella.de/kategorie/Pizza.html). Übernommen: Margherita, Salami und Hawaii, jeweils vier Größen. Jeweilige Preise in Euro: 6,90 / 8,90 / 16,90 / 23,90; 7,50 / 9,50 / 18,90 / 25,90; 7,90 / 9,90 / 20,90 / 27,90.
+- [Öffentliche Pizza-Speisekarte, Größen 28, 32 und 45 cm](https://www.pizzeria-donpeppino.de/speisekarte). Die Karte nennt Preise ab 03.03.2026. Übernommen: Margherita 8,00 / 9,50 / 19,50; Salami und Funghi jeweils 9,00 / 11,40 / 22,00; Hawaii 9,20 / 11,80 / 22,50.
+- [Öffentliche Pizza-Speisekarte, Größen 34 und 48 cm](https://farinadinonna.pizza/speisekarte/). Übernommen: Margherita 11,90 / 20,90; Salami 14,90 / 26,10; Funghi 14,30 / 25,10.
+- [Öffentliche Pizza-Speisekarte, Größen 29 und 36 cm sowie Blech 60 × 40 cm](https://www.pizzeria-capriccio.de/speisekarte/). Die Seite nennt Stand November 2026. Übernommen: Margherita 7,50 / 12,00 / 24,00; Salami, Funghi und Tonno jeweils 9,00 / 13,00 / 29,00.
+- [Öffentliche Pizza-Speisekarte, Größen 26 und 32 cm](https://www.la-pizzetta.de/speisekarte/pasta.html). Übernommen: Margherita 9,50 / 10,00; Salami und Funghi jeweils 11,00 / 12,00.
+
+Weitere Größen-Voreinstellungen 30 und 40 cm sind zum Beispiel in [dieser öffentlichen Speisekarte](https://cdn.website.dish.co/media/4b/a7/7114191/Speisekarte.pdf) aufgeführt. Voreinstellungen sind praktische, verbreitete Menügrößen, keine einheitliche Norm. Eigene Maße und Sorten bleiben möglich.
+
+Die App übernimmt keine Zutatenbeschreibungen. Gleich benannte Pizzen können unterschiedliche Beläge und Qualität haben. Die Rechnung vergleicht ausschließlich die angegebene Fläche und den Gesamtpreis.

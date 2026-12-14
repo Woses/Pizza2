@@ -1,0 +1,639 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1EAAC8ED546A952C56C82165 /* PizzaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3580649CB43CC7FDF1C6A1C4 /* PizzaApp.swift */; };
+		21BD600B3AF31088D29727F5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B87E7EE7A926590676F42F2B /* Assets.xcassets */; };
+		2D74EB32D29E0CBB93CB6FB3 /* PizzaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0CCE9B0361CF8366DF0CBD0E /* PizzaCore */; };
+		31BBE0F46152B5B20942436C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A296596C169FFB878DE167AF /* PrivacyInfo.xcprivacy */; };
+		355C7890157FF6FBF2E5F399 /* PizzaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3580649CB43CC7FDF1C6A1C4 /* PizzaApp.swift */; };
+		49578EC1FF8D3F33E83A7151 /* Pizza2-Watch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 830774312BAA734077CDA393 /* Pizza2-Watch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		616F2B738BD5FCC899DD48CC /* OfferEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CC5FD4114CE78BE2CA0130C /* OfferEditor.swift */; };
+		650C4F8FE256A75B9E8DF42E /* PizzaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3A781D640E31F2827D4D1D06 /* PizzaCore */; };
+		71B1EDFFD18503F40DB5BFAB /* OfferStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F2E15F22B346D503AA0CC31 /* OfferStore.swift */; };
+		7F78A494C316010E30B0A0AB /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8DD1876B5C29D1B3B29FFBA /* ComparisonView.swift */; };
+		80B689981EA7E1A13743927A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A296596C169FFB878DE167AF /* PrivacyInfo.xcprivacy */; };
+		B27575923438415EB5385CA1 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A296596C169FFB878DE167AF /* PrivacyInfo.xcprivacy */; };
+		BC6B1B3E67D91468DCCE3E41 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B87E7EE7A926590676F42F2B /* Assets.xcassets */; };
+		C2F188C326580D889DF80212 /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8DD1876B5C29D1B3B29FFBA /* ComparisonView.swift */; };
+		C64125D994A5CBE37ABD8051 /* PizzaCore in Frameworks */ = {isa = PBXBuildFile; productRef = BC9D10AFF8B48573D543BBB8 /* PizzaCore */; };
+		D0A75BEBC270FE6670EE5E02 /* OfferEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CC5FD4114CE78BE2CA0130C /* OfferEditor.swift */; };
+		E73E1FF725516D6F1FD83D21 /* PizzaWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885E1BC1EBC603BDC723294A /* PizzaWatchApp.swift */; };
+		F8BA1FF928AB330DE1A54F5D /* OfferStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F2E15F22B346D503AA0CC31 /* OfferStore.swift */; };
+		FF0F7A6EFA77033C4F5604E2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B87E7EE7A926590676F42F2B /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FA52BE01546751FF6F5CB43B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C9C06E2D3789E2F60CADA387 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 45C65B696CD425F2A82FB53E;
+			remoteInfo = "Pizza2-Watch";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DDA34DAD3D55AA38FB1CC0E9 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				49578EC1FF8D3F33E83A7151 /* Pizza2-Watch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		04BAF6AD2B2A2CDA05C12EB7 /* Pizza2-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "Pizza2-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2175C7BB31FA424E8CCD87BC /* Pizza2 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Pizza2; path = .; sourceTree = SOURCE_ROOT; };
+		3580649CB43CC7FDF1C6A1C4 /* PizzaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PizzaApp.swift; sourceTree = "<group>"; };
+		3C2C8CB14991EEBD53F8FCB2 /* Pizza2-Mac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Pizza2-Mac.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3CC5FD4114CE78BE2CA0130C /* OfferEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfferEditor.swift; sourceTree = "<group>"; };
+		4F2E15F22B346D503AA0CC31 /* OfferStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfferStore.swift; sourceTree = "<group>"; };
+		830774312BAA734077CDA393 /* Pizza2-Watch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Pizza2-Watch.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		885E1BC1EBC603BDC723294A /* PizzaWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PizzaWatchApp.swift; sourceTree = "<group>"; };
+		A296596C169FFB878DE167AF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A8DD1876B5C29D1B3B29FFBA /* ComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComparisonView.swift; sourceTree = "<group>"; };
+		B87E7EE7A926590676F42F2B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		495F257EFBF1393CD5A435A8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				650C4F8FE256A75B9E8DF42E /* PizzaCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		76CEC43F2C162F2619917CB5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C64125D994A5CBE37ABD8051 /* PizzaCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F140EDC3FE1F0F760C0B26AD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D74EB32D29E0CBB93CB6FB3 /* PizzaCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		13C9E450D69CC55A5DCCF530 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				4F2E15F22B346D503AA0CC31 /* OfferStore.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		149D6A90EAFB1559A57C1FB2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				04BAF6AD2B2A2CDA05C12EB7 /* Pizza2-iOS.app */,
+				3C2C8CB14991EEBD53F8FCB2 /* Pizza2-Mac.app */,
+				830774312BAA734077CDA393 /* Pizza2-Watch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8943BD1A1C4D6C52A5B05B99 = {
+			isa = PBXGroup;
+			children = (
+				B87E7EE7A926590676F42F2B /* Assets.xcassets */,
+				A296596C169FFB878DE167AF /* PrivacyInfo.xcprivacy */,
+				F57E09BB55E25AAD46BAF9E8 /* App */,
+				8A35CDE08FAE42A3B09AE6EC /* Packages */,
+				13C9E450D69CC55A5DCCF530 /* Shared */,
+				CF50DE797B54408AACDB4986 /* Watch */,
+				149D6A90EAFB1559A57C1FB2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8A35CDE08FAE42A3B09AE6EC /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				2175C7BB31FA424E8CCD87BC /* Pizza2 */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		CF50DE797B54408AACDB4986 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				885E1BC1EBC603BDC723294A /* PizzaWatchApp.swift */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		F57E09BB55E25AAD46BAF9E8 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A8DD1876B5C29D1B3B29FFBA /* ComparisonView.swift */,
+				3CC5FD4114CE78BE2CA0130C /* OfferEditor.swift */,
+				3580649CB43CC7FDF1C6A1C4 /* PizzaApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		45C65B696CD425F2A82FB53E /* Pizza2-Watch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E01B1C8280BB3128D25371BB /* Build configuration list for PBXNativeTarget "Pizza2-Watch" */;
+			buildPhases = (
+				9E5CED5A22281FC7C4C8ACC6 /* Sources */,
+				894062826E0791AD6083F3D8 /* Resources */,
+				76CEC43F2C162F2619917CB5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Pizza2-Watch";
+			packageProductDependencies = (
+				BC9D10AFF8B48573D543BBB8 /* PizzaCore */,
+			);
+			productName = "Pizza2-Watch";
+			productReference = 830774312BAA734077CDA393 /* Pizza2-Watch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AAAA956B15804CB1592B4AB5 /* Pizza2-Mac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA37203745BE9B25E742C7C1 /* Build configuration list for PBXNativeTarget "Pizza2-Mac" */;
+			buildPhases = (
+				59AB8ED766A3855B3993559B /* Sources */,
+				55C93D7AD051DFF7DEE96B13 /* Resources */,
+				F140EDC3FE1F0F760C0B26AD /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Pizza2-Mac";
+			packageProductDependencies = (
+				0CCE9B0361CF8366DF0CBD0E /* PizzaCore */,
+			);
+			productName = "Pizza2-Mac";
+			productReference = 3C2C8CB14991EEBD53F8FCB2 /* Pizza2-Mac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C997EFFFECF8B0FC59919FA8 /* Pizza2-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 48E93313CE8A8CB493C9A2CA /* Build configuration list for PBXNativeTarget "Pizza2-iOS" */;
+			buildPhases = (
+				D7CBDDCD7DD873A67C4CDFCE /* Sources */,
+				B04FCE8C3289C8645F2B09D0 /* Resources */,
+				495F257EFBF1393CD5A435A8 /* Frameworks */,
+				DDA34DAD3D55AA38FB1CC0E9 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C8EA11EAC9B77CF10C0DF650 /* PBXTargetDependency */,
+			);
+			name = "Pizza2-iOS";
+			packageProductDependencies = (
+				3A781D640E31F2827D4D1D06 /* PizzaCore */,
+			);
+			productName = "Pizza2-iOS";
+			productReference = 04BAF6AD2B2A2CDA05C12EB7 /* Pizza2-iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C9C06E2D3789E2F60CADA387 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					45C65B696CD425F2A82FB53E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					AAAA956B15804CB1592B4AB5 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					C997EFFFECF8B0FC59919FA8 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = F3FC2919F7D06B0DCB501794 /* Build configuration list for PBXProject "Pizza2" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8943BD1A1C4D6C52A5B05B99;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4C128BC3445FB40EA056D653 /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 149D6A90EAFB1559A57C1FB2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C997EFFFECF8B0FC59919FA8 /* Pizza2-iOS */,
+				AAAA956B15804CB1592B4AB5 /* Pizza2-Mac */,
+				45C65B696CD425F2A82FB53E /* Pizza2-Watch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		55C93D7AD051DFF7DEE96B13 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21BD600B3AF31088D29727F5 /* Assets.xcassets in Resources */,
+				80B689981EA7E1A13743927A /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		894062826E0791AD6083F3D8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FF0F7A6EFA77033C4F5604E2 /* Assets.xcassets in Resources */,
+				B27575923438415EB5385CA1 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B04FCE8C3289C8645F2B09D0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC6B1B3E67D91468DCCE3E41 /* Assets.xcassets in Resources */,
+				31BBE0F46152B5B20942436C /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		59AB8ED766A3855B3993559B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7F78A494C316010E30B0A0AB /* ComparisonView.swift in Sources */,
+				616F2B738BD5FCC899DD48CC /* OfferEditor.swift in Sources */,
+				71B1EDFFD18503F40DB5BFAB /* OfferStore.swift in Sources */,
+				355C7890157FF6FBF2E5F399 /* PizzaApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E5CED5A22281FC7C4C8ACC6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E73E1FF725516D6F1FD83D21 /* PizzaWatchApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D7CBDDCD7DD873A67C4CDFCE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C2F188C326580D889DF80212 /* ComparisonView.swift in Sources */,
+				D0A75BEBC270FE6670EE5E02 /* OfferEditor.swift in Sources */,
+				F8BA1FF928AB330DE1A54F5D /* OfferStore.swift in Sources */,
+				1EAAC8ED546A952C56C82165 /* PizzaApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C8EA11EAC9B77CF10C0DF650 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 45C65B696CD425F2A82FB53E /* Pizza2-Watch */;
+			targetProxy = FA52BE01546751FF6F5CB43B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		067DACE61A16FFFDA5B3F918 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.woses.pizza2.mac;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		3493699FA1C96214558EBFB2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.woses.pizza2;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5C1EBFC09978F227164E8CA9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.woses.pizza2;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		73A37F7D3D5F8EB98E8FF3D4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.woses.pizza2.mac;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		795EA1A137A924AE0B9B2C95 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Pizza²";
+				INFOPLIST_KEY_CFBundleName = "Pizza²";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		A7AD7A3465E31660922F9239 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.woses.pizza2;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = de.woses.pizza2.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		CB3EB0C1BCB9CAD00FEA208A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Pizza²";
+				INFOPLIST_KEY_CFBundleName = "Pizza²";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		E30378C6DFAD3E10A1E6EC07 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.woses.pizza2;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = de.woses.pizza2.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		48E93313CE8A8CB493C9A2CA /* Build configuration list for PBXNativeTarget "Pizza2-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C1EBFC09978F227164E8CA9 /* Debug */,
+				3493699FA1C96214558EBFB2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DA37203745BE9B25E742C7C1 /* Build configuration list for PBXNativeTarget "Pizza2-Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				73A37F7D3D5F8EB98E8FF3D4 /* Debug */,
+				067DACE61A16FFFDA5B3F918 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E01B1C8280BB3128D25371BB /* Build configuration list for PBXNativeTarget "Pizza2-Watch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E30378C6DFAD3E10A1E6EC07 /* Debug */,
+				A7AD7A3465E31660922F9239 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F3FC2919F7D06B0DCB501794 /* Build configuration list for PBXProject "Pizza2" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				795EA1A137A924AE0B9B2C95 /* Debug */,
+				CB3EB0C1BCB9CAD00FEA208A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		4C128BC3445FB40EA056D653 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0CCE9B0361CF8366DF0CBD0E /* PizzaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PizzaCore;
+		};
+		3A781D640E31F2827D4D1D06 /* PizzaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PizzaCore;
+		};
+		BC9D10AFF8B48573D543BBB8 /* PizzaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PizzaCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C9C06E2D3789E2F60CADA387 /* Project object */;
+}

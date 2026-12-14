@@ -1,0 +1,17 @@
+# Pizza², Logo und App-Icons
+
+- `Pizza2-Logo-transparent.png`: Logo mit echtem Alphakanal, acht Pizzastücken und größerer weißer „²“ im roten Kreis. Wird in der App und für Mac-Icons verwendet.
+- `Pizza2-Icon-opaque.png`: Variante für iPhone und Watch mit deckendem cremefarbenem Hintergrund.
+- `../tools/GenerateIcon.swift`: exportiert nur die Apple-Icon-Größen und das Logo-Imageset aus diesen beiden Originaldateien. Es verändert die Gestaltung nicht.
+
+Beide PNGs wurden mit dem integrierten Bildgenerierungswerkzeug erzeugt, ohne externen CLI-/API-Aufruf. Die deckende Variante ist für Apples Icon-Anforderungen vorgesehen; das separate Logo bleibt transparent. Die finalen Originale liegen direkt im Repository.
+
+## Verwendete Prompts
+
+### Transparentes Logo, Bearbeitung des ersten Pizza²-Icons
+
+> Edit target: the attached existing Pizza² app logo. Preserve its warm, friendly, clean flat vector-like illustration, top-down circular pizza with dark-brown outline, golden crust, yellow cheese, red salami rounds and green basil, and the red circular badge at upper right. Requested changes only: remove the entire cream square background so the area outside the pizza and badge is genuinely transparent alpha, not a checkerboard drawing. Clearly cut the pizza into eight equal slices, with crisp fine dark-brown radial cuts through cheese and crust, slight transparent gaps between wedges, still forming a whole round pizza with no missing slice. Increase the white superscript numeral '²' within the upper-right red badge by about 35 percent so it is boldly legible, centered without clipping. Retain the identity and palette of the reference. Professional small-scale app logo, sharp edges, strong silhouette, square 1024x1024 composition with comfortable transparent margin around all edges. No words, no other digits, no mockup, no shadows, no watermark.
+
+### Deckende App-Icon-Variante, Bearbeitung des transparenten Logos
+
+> Edit target: this exact Pizza² logo. Create its iPhone and Apple Watch app icon variant. Change ONLY the transparent background to a perfectly flat, opaque warm cream (#FFF4DD) square canvas, and make any transparent slice gaps that same cream color. Preserve the exact cut pizza silhouette, all eight pizza wedges, toppings, large white 2 in the upper-right red badge, colors, layout, and proportions. No new elements, no rounded square border, no scene, no lettering, no shadow. The icon must be entirely opaque including corners, with comfortable margin, crisp edges suitable for a native Apple app. Square 1024x1024 output.

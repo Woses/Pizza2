@@ -1,0 +1,20 @@
+# Verifikation der ersten Version
+
+Stand: 14. Dezember 2026, Xcode 26.3, macOS Sequoia auf Intel.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `swift test` | 10 Tests, 0 Fehler |
+| Native Mac-App | Build erfolgreich, lokal signiert und gestartet |
+| iPhone-App einschließlich eingebetteter Watch-App | Device-Build ohne Signierung erfolgreich |
+| Eigenständiges Watch-Scheme | Device-Build ohne Signierung erfolgreich |
+| Mac-Eingabe, 30 cm, 9 € | 7,07 dm² und 1,27 €/dm² korrekt angezeigt |
+| Mac-Wechsel zum Blech | Voreinstellung 40 × 60 cm, 24 dm² korrekt angezeigt |
+| Mac-Preis 0 € | Speichern deaktiviert |
+
+Die Rechentests prüfen Kreis- und Rechteckflächen, den Faktor vier bei doppeltem Durchmesser, die Sortierung nach Flächenpreis, Sorten- und Geschäftsfilter, deutsche und englische Dezimaleingaben, ungültige Werte sowie die JSON-Speicherung einschließlich fehlerhafter Bestandsdaten.
+Zusätzlich prüfen sie den recherchierten Beispielsatz, das Erhalten eigener Angebote bei einer Beispiel-Aktualisierung und die Kompatibilität älterer gespeicherter Angebote ohne Quellenmarkierung.
+
+Verwendete Plattformpakete: iOS 26.2 und watchOS 26.2. Die Laufzeit-Mindestversionen bleiben iOS 17, watchOS 10 und macOS 14.
+
+Noch ausstehend sind Bedienungstests auf echten iPhones und Apple Watches, eine vollständige VoiceOver-Prüfung und die App-Store-Vorbereitung. Erfolgreiche Builds ohne Signierung ersetzen keine Geräte-Provisionierung. iPhone, Watch und Mac synchronisieren in dieser Version keine Angebotslisten.

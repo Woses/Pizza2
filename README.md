@@ -1,0 +1,114 @@
+# Pizza²
+
+<img src="Branding/Pizza2-Logo-transparent.png" width="160" alt="Pizza², eine in acht Stücke geschnittene Pizza mit hochgestellter Zwei">
+
+**Mehr Pizza fürs Geld.** Ein nativer Flächenpreisvergleich für iPhone, iPad, Apple Watch und Mac, geschrieben in Swift und SwiftUI.
+
+Vergleiche Pizzagrößen, Sorten und Geschäfte anhand von **Euro pro Quadratdezimeter (€/dm²)**. Eine günstige kleine Pizza ist nicht automatisch das beste Angebot.
+
+## Wie die Idee entstanden ist
+
+An meiner Berufsschule haben wir damals oft Pizza gegessen. Dabei wollte ich wissen, welche Größe sich bei welchem Laden eigentlich am meisten lohnt. 2018/2019 habe ich dafür ein simples Programm in Java geschrieben. 2019 wurde daraus eine Android-App, die ich für mich selbst entwickelt habe.
+
+Etwa 2021 führten Änderungen rund um Android Studio dazu, dass die App ohne zusätzliche Überarbeitung nicht mehr wie gewohnt funktionierte. Die Zeit dafür habe ich damals nicht mehr reingesteckt. Seitdem kam bei Pizzabestellungen immer wieder der Taschenrechner zum Einsatz. Das ging zwar, dauerte aber jedes Mal wieder zu lange.
+
+Bei einer weiteren Pizzabestellung kam schließlich der Gedanke: Ich brauche wieder eine App dafür. So bekommt **Pizza²** jetzt einen neuen Anlauf für iPhone, Apple Watch und Mac.
+
+## Erste Version
+
+- Runde Pizzen mit 24, 26, 28, 29, 30, 32, 34, 36, 40, 45 und 48 cm als Voreinstellung, frei eingebbare Durchmesser.
+- Rechteckige Bleche mit 33 × 46 oder 40 × 60 cm als Voreinstellung und frei eingebbaren Maßen.
+- 14 auswählbare klassische Pizzasorten, darunter Margherita, Salami, Prosciutto, Funghi, Tonno, Hawaii und Quattro Formaggi. Eigene Sorten und Geschäfte bleiben möglich.
+- Angebote hinzufügen, bearbeiten, entfernen und nach Sorte oder Geschäft filtern.
+- Rangfolge nach ungerundetem Flächenpreis; Gesamtpreis und Fläche bleiben sichtbar.
+- Centgenaue Eingabe mit deutschem Komma oder Dezimalpunkt.
+- Lokale, atomare Speicherung als JSON, ohne Anmeldung, Werbung oder Tracking.
+- 48 optionale Preisbeispiele aus fünf öffentlichen Speisekarten, mit neutralen Geschäftsnamen und Abrufdatum. Quellen: [EXAMPLE_SOURCES.md](EXAMPLE_SOURCES.md).
+- Eigenständiger Watch-Schnellvergleich für zwei Pizzen mit Rundgrößen von 10 bis 100 cm oder einem 40 × 60 cm großen Blech, mit centgenau einstellbaren Preisen.
+
+Die Watch arbeitet in dieser ersten Version unabhängig. Die Angebotsliste wird **noch nicht zwischen iPhone, Watch und Mac synchronisiert**. Auf iPhone und Mac werden die Angebote jeweils auf dem eigenen Gerät gespeichert. Auf der Watch werden die beiden Rechenwerte lokal gespeichert.
+
+## Mathematik
+
+Maße werden in Zentimetern eingegeben. **1 dm² = 100 cm².**
+
+```text
+Runde Pizza:   A = π × (Durchmesser / 2)² / 100
+Blech:         A = Breite × Länge / 100
+Flächenpreis:  Preis in Euro / A
+```
+
+30 cm Durchmesser ergeben etwa 7,0686 dm². Bei 9 € kostet die Pizza etwa **1,27 €/dm²**. Ein Blech mit 40 × 60 cm hat **24 dm²**.
+
+Die Anzeige rundet auf zwei Nachkommastellen, die Rangfolge verwendet ungerundete Werte. Bei gleichem Flächenpreis wird zuerst der kleinere Gesamtpreis einsortiert. Belag, Dicke, Rand, Geschmack und Lieferkosten werden nicht bewertet. Für vergleichbare Angebote am besten dieselbe Sorte auswählen.
+
+## In Xcode öffnen
+
+1. `Pizza2.xcodeproj` öffnen.
+2. Scheme `Pizza2-iOS`, `Pizza2-Mac` oder `Pizza2-Watch` auswählen.
+3. Für echte iPhones und Watches unter **Signing & Capabilities** dein Apple-Entwicklerteam einstellen. Bei Bedarf die Bundle-IDs gemeinsam auf eine eigene eindeutige Kennung ändern; die Watch-Companion-ID muss zur iOS-App passen.
+4. Zielgerät oder Simulator auswählen und starten.
+
+Entwicklungsumgebung: Xcode 26.3. Die Apps benötigen iOS 17+, watchOS 10+ beziehungsweise macOS 14+. Mac unterstützt Intel und Apple Silicon. Die erste Version ist ein neues Apple-Projekt auf Basis der früheren Android-Idee, keine Übernahme eines vorhandenen Android-Quellcodes.
+
+Das eingecheckte Xcode-Projekt kann ohne XcodeGen geöffnet werden. Nach Änderungen an `project.yml` lässt es sich mit [XcodeGen](https://github.com/yonaskolb/XcodeGen) neu erzeugen:
+
+```sh
+xcodegen generate
+```
+
+Das transparente Logo und die deckende iPhone-/Watch-Variante liegen in [Branding](Branding/README.md). Die Pizza ist in acht Stücke geschnitten. Das Exportscript erzeugt daraus die nötigen Icon-Größen ohne zusätzliche Grafikprogramme:
+
+```sh
+swift tools/GenerateIcon.swift
+```
+
+## Tests und Builds
+
+Der unabhängige Swift-Package-Kern testet Flächen, Einheitenumrechnung, Preisvalidierung, Rangfolge und Speicherung.
+Die Ergebnisse der ersten Prüfung stehen in [BUILD_STATUS.md](BUILD_STATUS.md).
+
+```sh
+swift test
+xcodebuild -project Pizza2.xcodeproj -scheme Pizza2-Mac -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project Pizza2.xcodeproj -scheme Pizza2-iOS -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project Pizza2.xcodeproj -scheme Pizza2-Watch -destination 'generic/platform=watchOS' CODE_SIGNING_ALLOWED=NO build
+```
+
+Wenn `xcode-select` auf die separaten Command Line Tools zeigt, vorher `export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` setzen. Die Buildbefehle ohne Signierung erzeugen keine auf echten iPhones oder Watches installierbaren Versionen. Dafür ist die eigene Signierung erforderlich.
+
+Falls Xcode fehlende Plattformen meldet, unter **Xcode → Settings → Components** die zum SDK passenden iOS- und watchOS-Pakete installieren. Das Icon-Werkzeug benötigt auch bei einem generischen Geräte-Build nutzbare Simulatorpakete. Geprüft wurde mit iOS 26.2 und watchOS 26.2.
+
+## Daten
+
+iPhone und Mac speichern `Pizza2/offers.json` im jeweiligen Application-Support-Verzeichnis innerhalb ihres App-Containers. Fehlerhafte vorhandene Dateien werden nicht mit einer leeren Liste überschrieben. Benutzerdaten und Signierdateien gehören nicht ins Git-Repository.
+
+Beim Laden oder Aktualisieren der Beispiele bleiben eigene Angebote erhalten. Bereits vorhandene Beispiele werden nur auf ausdrücklichen Klick ersetzt. Werden recherchierte Beispielpreise bearbeitet, entfällt ihre Kennzeichnung als unveränderter Quellenwert.
+
+## GitHub-Releases
+
+Der [Release-Workflow](.github/workflows/release.yml) testet und baut alle drei Plattformen mit Xcode 26.3. Ein gepushter Versions-Tag startet den Ablauf:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Tags wie `v0.1.0-beta.1` werden als Vorabversion veröffentlicht. Alternativ lässt sich der Workflow über **Actions → Build and release → Run workflow** mit einem bereits vorhandenen Versions-Tag starten. Veröffentlichung erfolgt erst, wenn Tests, Builds und Verpackung erfolgreich waren. Bereits veröffentlichte Releases werden nicht überschrieben; ein nach einem Fehler übrig gebliebener Entwurf kann erneut befüllt werden.
+
+Die Release enthält eine ZIP mit der universellen Mac-App für Intel und Apple Silicon, unsignierte Xcode-Archive für iPhone und Watch sowie SHA-256-Prüfsummen. Die Mac-App ist lokal signiert, aber ohne Apple-Developer-Zertifikat nicht notarisiert. iPhone- und Watch-Archive sind Entwicklerartefakte und benötigen für echte Geräte deine eigene Signierung. Es gibt keine automatische Veröffentlichung im App Store.
+
+Für lokale Release-Builds:
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer bash tools/build-release.sh 0.1.0
+```
+
+## Nächste Schritte
+
+- Echte Geräte und Bedienung mit VoiceOver prüfen.
+- Gemeinsame Angebote über WatchConnectivity und gegebenenfalls iCloud synchronisieren.
+- Angebote importieren und exportieren, Favoriten und größere Preisvergleiche ergänzen.
+- App-Store-Vorbereitung einschließlich Screenshots, Gerätesignierung und abschließender Datenschutzangaben.
+
+Das Repository verwendet den technischen Namen `Pizza2`, die App den Anzeigenamen **Pizza²**.
