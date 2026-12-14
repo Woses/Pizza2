@@ -11,6 +11,10 @@ Stand: 14. Dezember 2026, Xcode 26.3, macOS Sequoia auf Intel.
 | Mac-Eingabe, 30 cm, 9 € | 7,07 dm² und 1,27 €/dm² korrekt angezeigt |
 | Mac-Wechsel zum Blech | Voreinstellung 40 × 60 cm, 24 dm² korrekt angezeigt |
 | Mac-Preis 0 € | Speichern deaktiviert |
+| Release-Skript, Mac | Universelles Archiv für arm64 und x86_64, lokale Signatur geprüft |
+| Release-Skript, iPhone | Unsigniertes Xcode-Archiv mit eingebetteter Watch-App erfolgreich |
+| Release-Skript, Watch | Eigenständiges unsigniertes Xcode-Archiv erfolgreich |
+| Logo-Export | Transparenter Alphakanal für Logo/Mac, deckendes 1024-px-Icon für iPhone/Watch |
 
 Die Rechentests prüfen Kreis- und Rechteckflächen, den Faktor vier bei doppeltem Durchmesser, die Sortierung nach Flächenpreis, Sorten- und Geschäftsfilter, deutsche und englische Dezimaleingaben, ungültige Werte sowie die JSON-Speicherung einschließlich fehlerhafter Bestandsdaten.
 Zusätzlich prüfen sie den recherchierten Beispielsatz, das Erhalten eigener Angebote bei einer Beispiel-Aktualisierung und die Kompatibilität älterer gespeicherter Angebote ohne Quellenmarkierung.
