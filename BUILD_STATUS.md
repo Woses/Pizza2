@@ -17,6 +17,7 @@ Stand: 14. Dezember 2026, Xcode 26.3, macOS Sequoia auf Intel.
 | Logo-Export | Transparenter Alphakanal für Logo/Mac, deckendes 1024-px-Icon für iPhone/Watch |
 | Mac-DMG-Paketierung | Image-Prüfsumme gültig; schreibgeschützt eingehängt, Pizza².app, Programme-Verknüpfung und Installationshinweise geprüft |
 | App im DMG und ZIP | Signatur nach Paketierung geprüft; Mac-ZIP mit Apples `ditto` erfolgreich entpackt |
+| Gestaltetes Finder-Fenster | Hintergrund mit Retina-Auflösung, Fenstergrenzen, 144-Punkt-Symbole und feste Positionen geprüft; Vorschau im Finder geöffnet |
 
 Die Rechentests prüfen Kreis- und Rechteckflächen, den Faktor vier bei doppeltem Durchmesser, die Sortierung nach Flächenpreis, Sorten- und Geschäftsfilter, deutsche und englische Dezimaleingaben, ungültige Werte sowie die JSON-Speicherung einschließlich fehlerhafter Bestandsdaten.
 Zusätzlich prüfen sie den recherchierten Beispielsatz, das Erhalten eigener Angebote bei einer Beispiel-Aktualisierung und die Kompatibilität älterer gespeicherter Angebote ohne Quellenmarkierung.

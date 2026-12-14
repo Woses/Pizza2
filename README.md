@@ -98,13 +98,19 @@ Tags wie `v0.1.0-beta.1` werden als Vorabversion veröffentlicht. Alternativ lä
 
 Die Release enthält ein **DMG mit fertiger Pizza².app und Programme-Verknüpfung**, dieselbe universelle Mac-App als ZIP, unsignierte Xcode-Archive für iPhone und Watch sowie SHA-256-Prüfsummen. Die Mac-App ist lokal signiert, aber nicht notarisiert. iPhone- und Watch-Archive sind Entwicklerartefakte und benötigen für echte Geräte deine eigene Signierung. Es gibt keine automatische Veröffentlichung im App Store und keine kostenpflichtige Voraussetzung für die Nutzung am eigenen Mac.
 
+Das DMG öffnet ein gestaltetes Finder-Fenster mit großen Symbolen, einem Pfeil zum Programme-Ordner und den wichtigsten Installationshinweisen. Hintergrund und Fensterlayout werden im Workflow reproduzierbar erzeugt. Eine Layout-Prüfung verändert keine globalen Finder- oder Sicherheitseinstellungen.
+
 **[Installation und kostenlose Gerätesignierung](INSTALLATION.md)** erklärt den Mac-Installer, den ersten Start sowie Xcodes kostenloses Personal Team für eigene iPhones und Watches. Für diesen kostenlosen Weg werden keine Apple-Account-Zugangsdaten auf GitHub hinterlegt.
 
 Für lokale Release-Builds:
 
 ```sh
-DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer bash tools/build-release.sh 0.1.0
+python3.13 -m venv build/dmg-venv
+build/dmg-venv/bin/python -m pip install --require-hashes -r tools/dmg-requirements.txt
+PIZZA_DMG_PYTHON="$PWD/build/dmg-venv/bin/python" DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer bash tools/build-release.sh 0.1.0
 ```
+
+Die DMG-Gestaltung benötigt Python 3.11 oder neuer; das Beispiel verwendet 3.13. Der GitHub-Workflow richtet die isolierte Umgebung selbst ein. Die `.DS_Store`-Layoutdatei wird ausschließlich im erzeugten DMG geschrieben und gehört nicht ins Repository.
 
 ## Nächste Schritte
 

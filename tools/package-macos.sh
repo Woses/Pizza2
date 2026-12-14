@@ -8,8 +8,15 @@ fi
 app="$1"
 dist="$2"
 version="$3"
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+dmg_python="${PIZZA_DMG_PYTHON:-python3}"
 if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
   echo 'Invalid version' >&2
+  exit 2
+fi
+if ! "$dmg_python" -c 'import sys, dmgbuild; assert sys.version_info >= (3, 11)' >/dev/null 2>&1; then
+  echo 'DMG layout requires Python 3.11+ and tools/dmg-requirements.txt.' >&2
+  echo 'Set PIZZA_DMG_PYTHON to the prepared virtual environment interpreter.' >&2
   exit 2
 fi
 mkdir -p "$dist"
@@ -50,7 +57,8 @@ in INSTALLATION.md im Repository.
 INFO
 
 ditto -c -k --sequesterRsrc --keepParent "$stage/Pizza².app" "$dist/Pizza2-macOS-universal-$version.zip"
-hdiutil create -ov -volname "Pizza² $version" -srcfolder "$stage" -fs HFS+ -format UDZO \
-  "$dist/Pizza2-macOS-universal-$version.dmg"
+swift "$script_dir/RenderInstallerBackground.swift" "$stage/background.tiff" "$version"
+"$dmg_python" "$script_dir/build-dmg.py" "$stage" \
+  "$dist/Pizza2-macOS-universal-$version.dmg" "$stage/background.tiff" "$version"
 hdiutil verify "$dist/Pizza2-macOS-universal-$version.dmg"
 echo "Mac installer ready: $dist/Pizza2-macOS-universal-$version.dmg"

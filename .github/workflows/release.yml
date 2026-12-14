@@ -37,6 +37,16 @@ jobs:
           xcodebuild -version
       - name: Test area, prices, examples and persistence
         run: swift test
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Prepare reproducible DMG layout tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/pizza2-dmg-venv"
+          "$RUNNER_TEMP/pizza2-dmg-venv/bin/python" -m pip install --require-hashes -r tools/dmg-requirements.txt
+          echo "PIZZA_DMG_PYTHON=$RUNNER_TEMP/pizza2-dmg-venv/bin/python" >> "$GITHUB_ENV"
       - name: Build and package all platforms
         shell: bash
         run: bash tools/build-release.sh "${RELEASE_TAG#v}"

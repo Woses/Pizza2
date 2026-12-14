@@ -3,14 +3,14 @@
 ## Mac: fertige App im DMG
 
 1. Unter [Releases](https://github.com/Woses/Pizza2/releases) die Datei `Pizza2-macOS-universal-VERSION.dmg` herunterladen.
-2. Das DMG öffnen und **Pizza².app auf Applications / Programme ziehen**.
+2. Im gestalteten DMG-Fenster **Pizza² links auf Applications / Programme rechts ziehen**. Der Pfeil zeigt die Richtung.
 3. Das DMG auswerfen und Pizza² im Ordner Programme starten.
 
 Die App unterstützt Intel und Apple Silicon ab macOS 14. Alternativ lässt sich die Mac-ZIP entpacken und die darin enthaltene Pizza².app nach Programme kopieren.
 
 Diese Version hat eine lokale Ad-hoc-Signatur. Dafür ist weder ein Apple-Account noch ein kostenpflichtiges Zertifikat erforderlich. Sie ist nicht von Apple notarisiert. macOS kann deshalb den ersten Start nach einem Download blockieren. Wenn du der aus diesem Repository geladenen App vertraust, beschreibt [Apple die Freigabe einer einzelnen App unter Datenschutz & Sicherheit → Dennoch öffnen](https://support.apple.com/102445). Diese Bestätigung führst du selbst durch.
 
-Das DMG enthält dieselbe Anleitung als `Installation.txt`. Es verändert keine systemweiten Sicherheitseinstellungen. Ein DMG verpackt die fertige App; seine Erstellung verleiht ihr keine Apple-Entwickleridentität.
+Im Installer-Fenster stehen die wichtigsten Schritte und ein Hinweis zur Freigabe beim ersten Start. Die vollständige `Installation.txt` wird als versteckte Hilfsdatei mitgeliefert. Das DMG verändert keine systemweiten Sicherheitseinstellungen. Es verpackt die fertige App; seine Erstellung verleiht ihr keine Apple-Entwickleridentität.
 
 ## Eigenes iPhone oder iPad: kostenlos über Xcode
 
