@@ -1,6 +1,6 @@
 # Änderungen
 
-## Noch nicht veröffentlicht
+## 1.4.2
 
 - Mac-Installationsfenster mit dezent verteilten Zutatensymbolen dekoriert. README mit Pizza-Illustrationen, einer Zutatenleiste und kleinen Orientierungssymbolen ergänzt.
 - 29 eigene Zutatenmotive im warmen Illustrationsstil ergänzt, darunter Dönerfleisch, Lachs, Artischocken und Basilikum. Alle 47 vorgeschlagenen Zutaten haben eine passende Darstellung in App und Web.

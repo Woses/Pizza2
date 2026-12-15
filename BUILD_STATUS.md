@@ -1,6 +1,22 @@
-# Verifikation für Version 1.4.1
+# Verifikation für Version 1.4.2
 
 Stand: 15. Dezember 2026, Xcode 26.3, macOS Sequoia auf Intel.
+
+## Neu geprüft für 1.4.2
+
+| Prüfung | Nachweis |
+| --- | --- |
+| Swift-Paket | 35 Tests, 0 Fehler; vollständige Zutatenabdeckung, unterschiedliche Käsemotive und gültige Vektorpfade geprüft |
+| Web-Rechnung und Speicherung | 24 Node-Tests, 0 Fehler; Zutatenabdeckung, transparente Aussparungen und eindeutige SVG-Verläufe geprüft |
+| iPhone-App mit eingebetteter Watch-App | Simulator-Build erfolgreich |
+| Native Mac-App | Release-Build für Intel und Apple Silicon erfolgreich, lokale Signatur geprüft |
+| Zutatensymbole | 29 neue Motive mit dem tatsächlichen SwiftUI-Renderer in großer und kleiner Darstellung geprüft, Paprikamitte auf vier Hintergründen transparent |
+| Mac-Installer | Dekorierter Hintergrund in einfacher und Retina-Auflösung erzeugt; Test-DMG schreibgeschützt eingehängt, Hintergrund, Applications-Link, Symbolpositionen und App-Signatur geprüft, DMG-Prüfsumme gültig |
+| README | Alle sechs lokalen Bildreferenzen geprüft; eigenständige SVG-Zutatenleiste mit zwölf Motiven und gültigen Farbverläufen |
+
+Die neuen Motive wurden als gerenderte Vorschaugrafik geprüft. Eine erneute interaktive Sichtprüfung der gesamten App mit diesen Motiven steht noch aus. Pizza² 1.4.1 wurde auf dem angeschlossenen iPhone installiert; 1.4.2 ist dort noch nicht installiert. Die Veröffentlichungspakete für 1.4.2 baut und prüft der Release-Workflow separat.
+
+## Weitere Prüfungen aus 1.4.1
 
 | Prüfung | Nachweis |
 | --- | --- |
