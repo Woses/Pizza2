@@ -17,7 +17,8 @@ function sauceSVG(key){
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${path}" fill="none" stroke="${sauceColor(style.outlineRGB)}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="${sauceColor(style.rgb)}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 function ingredientSymbol(name) {
-  const key=ingredientKey(name),art=catalog.ingredientArtwork?.[['gorgonzola','mozzarella'].includes(key)?'cheese':key];
+  const key=ingredientKey(name),art=catalog.ingredientArtwork?.[key==='basil'?'spinach':['gorgonzola','mozzarella','feta','parmesan','cheddar'].includes(key)?'cheese':key];
+  if(['egg','friedEgg'].includes(key))return `<span class="ingredient-egg ${key==='friedEgg'?'fried':''}" aria-hidden="true"><i></i></span>`;
   if(catalog.sauceStyles?.[key])return `<span class="ingredient-drizzle" aria-hidden="true">${sauceSVG(key)}</span>`;
   if(!art)return key==='corn'?'<span class="ingredient-corn" aria-hidden="true"><i></i><i></i><i></i></span>':'<span class="ingredient-fallback" aria-hidden="true">✦</span>';
   const [x,y,w,h]=art.crop,points=art.outline.map(p=>p.join('% ')+'%').join(',');

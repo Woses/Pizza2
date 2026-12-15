@@ -1691,7 +1691,8 @@
         "pepper",
         "onion",
         "spinach",
-        "corn"
+        "corn",
+        "basil"
       ],
       "title" : "Gemüse & Obst",
       "words" : [
@@ -1711,7 +1712,9 @@
       "keys" : [
         "cheese",
         "gorgonzola",
-        "mozzarella"
+        "mozzarella",
+        "egg",
+        "friedEgg"
       ],
       "title" : "Käse & weitere tierische Produkte",
       "words" : [
@@ -1998,6 +2001,7 @@
     "Speck",
     "Sucuk",
     "Rinderhack",
+    "Dönerfleisch",
     "Parmaschinken",
     "Thunfisch",
     "Lachs",
@@ -2022,6 +2026,7 @@
     "Zucchini",
     "Aubergine",
     "Knoblauch",
+    "Basilikum",
     "Extra Käse",
     "Mozzarella",
     "Gorgonzola",
@@ -2029,6 +2034,7 @@
     "Parmesan",
     "Cheddar",
     "Ei",
+    "Spiegelei",
     "Sauce Hollandaise",
     "BBQ-Sauce",
     "Knoblauchsauce",

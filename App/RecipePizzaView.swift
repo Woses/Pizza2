@@ -42,7 +42,12 @@ struct IngredientSymbol: View {
         GeometryReader { proxy in
             if PizzaSauces.styles[PizzaIngredients.key(name)] != nil {
                 SauceDrizzle(key: PizzaIngredients.key(name)).background(Color(red: 1, green: 0.87, blue: 0.55), in: RoundedRectangle(cornerRadius: 5))
-            } else if let art = PizzaIngredientArt.items[["gorgonzola", "mozzarella"].contains(PizzaIngredients.key(name)) ? "cheese" : PizzaIngredients.key(name)] {
+            } else if ["egg", "friedEgg"].contains(PizzaIngredients.key(name)) {
+                ZStack {
+                    Ellipse().fill(Color(red: 1, green: 0.96, blue: 0.84)).overlay(Ellipse().stroke(Color.brown, lineWidth: 1))
+                    if PizzaIngredients.key(name) == "friedEgg" { Circle().fill(Color.orange).padding(7) }
+                }.padding(3)
+            } else if let art = PizzaIngredientArt.items[PizzaIngredients.key(name) == "basil" ? "spinach" : ["gorgonzola", "mozzarella", "feta", "parmesan", "cheddar"].contains(PizzaIngredients.key(name)) ? "cheese" : PizzaIngredients.key(name)] {
                 let c = art.crop, scale = min(proxy.size.width / c[2], proxy.size.height / c[3])
                 Image(art.asset).resizable().frame(width: 320 * scale, height: 320 * scale)
                     .offset(x: -c[0] * scale, y: -c[1] * scale)

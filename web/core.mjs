@@ -137,6 +137,7 @@ export class Library {
 export const ingredientFold = text => String(text).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim().replaceAll('hollandiase','hollandaise').replaceAll('brookoli','brokkoli');
 export function ingredientKey(name) {
   const n=ingredientFold(name);
+  if(n.includes('spiegelei'))return 'friedEgg';if(n==='ei'||n==='eier')return 'egg';if(n.includes('basilikum'))return 'basil';
   if(n.includes('tomatensauce'))return 'tomatoSauce';if(n.includes('chilisauce'))return 'chiliSauce';if(n.includes('joghurtsauce'))return 'yogurtSauce';if(n.includes('pesto'))return 'pesto';
   if(n.includes('bbq')||n.includes('barbecue'))return 'bbq';if(n.includes('knoblauchsauce')||n.includes('knoblauch sauce')||n.includes('aioli'))return 'garlic';
   if(n.includes('gorgonzola'))return 'gorgonzola';if(n.includes('mozzarella'))return 'mozzarella';

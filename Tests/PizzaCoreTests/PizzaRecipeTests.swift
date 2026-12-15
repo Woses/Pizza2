@@ -69,8 +69,10 @@ final class PizzaRecipeTests: XCTestCase {
 
     func testExpandedIngredientsHaveGroupsAndNoDuplicateNames() {
         let names = PizzaBuilderCatalog.suggestedToppings
-        XCTAssertEqual(names.count, 44)
+        XCTAssertEqual(names.count, 47)
         XCTAssertEqual(Set(names).count, names.count)
+        XCTAssertTrue(names.contains("Dönerfleisch")); XCTAssertTrue(names.contains("Spiegelei")); XCTAssertTrue(names.contains("Basilikum"))
+        XCTAssertNotEqual(PizzaIngredients.key("Ei"), PizzaIngredients.key("Spiegelei"))
         for name in names { XCTAssertNotEqual(PizzaIngredients.group(for: name), "other", name) }
         for name in ["Tomatensauce", "Chilisauce", "Joghurtsauce", "Pesto"] { XCTAssertNotNil(PizzaSauces.styles[PizzaIngredients.key(name)]) }
     }

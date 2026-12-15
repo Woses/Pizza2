@@ -17,6 +17,9 @@ public enum PizzaIngredients {
     }
     public static func key(_ name: String) -> String {
         let n = folded(name)
+        if n.contains("spiegelei") { return "friedEgg" }
+        if n == "ei" || n == "eier" { return "egg" }
+        if n.contains("basilikum") { return "basil" }
         if n.contains("tomatensauce") { return "tomatoSauce" }
         if n.contains("chilisauce") { return "chiliSauce" }
         if n.contains("joghurtsauce") { return "yogurtSauce" }
@@ -80,8 +83,8 @@ public extension PizzaIngredients {
     static var groups: [PizzaIngredientGroup] { [
         .init(id: "meat", title: "Fleisch", keys: ["chicken", "ham", "salami"], words: ["speck", "bacon", "rind", "schwein", "pute", "doner", "hack"]),
         .init(id: "seafood", title: "Fisch & Meeresfrüchte", keys: ["tuna", "shrimp"], words: ["lachs", "sardell", "muschel", "calamari", "meeresfruchte"]),
-        .init(id: "plants", title: "Gemüse & Obst", keys: ["mushroom", "broccoli", "pineapple", "pepper", "onion", "spinach", "corn"], words: ["tomate", "olive", "knoblauch", "rucola", "artischock", "jalapeno", "aubergine", "zucchini", "peperoni"]),
-        .init(id: "dairy", title: "Käse & weitere tierische Produkte", keys: ["cheese", "gorgonzola", "mozzarella"], words: ["feta", "parmesan", "sahne", "butter", "cheddar", "ei", "eier"]),
+        .init(id: "plants", title: "Gemüse & Obst", keys: ["mushroom", "broccoli", "pineapple", "pepper", "onion", "spinach", "corn", "basil"], words: ["tomate", "olive", "knoblauch", "rucola", "artischock", "jalapeno", "aubergine", "zucchini", "peperoni"]),
+        .init(id: "dairy", title: "Käse & weitere tierische Produkte", keys: ["cheese", "gorgonzola", "mozzarella", "egg", "friedEgg"], words: ["feta", "parmesan", "sahne", "butter", "cheddar", "ei", "eier"]),
         .init(id: "sauces", title: "Saucen", keys: ["hollandaise", "bbq", "garlic", "tomatoSauce", "chiliSauce", "yogurtSauce", "pesto"], words: ["sauce", "sosse", "soße", "dressing"]),
         .init(id: "other", title: "Weitere Zutaten", keys: [], words: [])
     ] }

@@ -43,7 +43,7 @@ public struct PizzaBuilderPreset: Identifiable, Encodable, Sendable {
 }
 public enum PizzaBuilderCatalog {
     public static let snapshotDate = "15.12.2026"
-    public static let suggestedToppings = ["Salami", "Schinken", "Hähnchenbrustfilet", "Speck", "Sucuk", "Rinderhack", "Parmaschinken", "Thunfisch", "Lachs", "Krabben", "Sardellen", "Muscheln", "Calamari", "Ananas", "Champignons", "Brokkoli", "Paprika", "Zwiebeln", "Mais", "Spinat", "Tomaten", "Cherrytomaten", "Oliven", "Artischocken", "Rucola", "Jalapeños", "Peperoni", "Zucchini", "Aubergine", "Knoblauch", "Extra Käse", "Mozzarella", "Gorgonzola", "Feta", "Parmesan", "Cheddar", "Ei", "Sauce Hollandaise", "BBQ-Sauce", "Knoblauchsauce", "Tomatensauce", "Chilisauce", "Pesto", "Joghurtsauce"]
+    public static let suggestedToppings = ["Salami", "Schinken", "Hähnchenbrustfilet", "Speck", "Sucuk", "Rinderhack", "Dönerfleisch", "Parmaschinken", "Thunfisch", "Lachs", "Krabben", "Sardellen", "Muscheln", "Calamari", "Ananas", "Champignons", "Brokkoli", "Paprika", "Zwiebeln", "Mais", "Spinat", "Tomaten", "Cherrytomaten", "Oliven", "Artischocken", "Rucola", "Jalapeños", "Peperoni", "Zucchini", "Aubergine", "Knoblauch", "Basilikum", "Extra Käse", "Mozzarella", "Gorgonzola", "Feta", "Parmesan", "Cheddar", "Ei", "Spiegelei", "Sauce Hollandaise", "BBQ-Sauce", "Knoblauchsauce", "Tomatensauce", "Chilisauce", "Pesto", "Joghurtsauce"]
     public static func presets() throws -> [PizzaBuilderPreset] {
         let regular = ["Brokkoli", "Champignons", "Paprika", "Zwiebeln", "Spinat", "Mais", "Putensalami", "Putenschinken", "Thunfisch"]
         let premium = ["Extra Käse", "Hähnchenbrustfilet", "Krabben"]

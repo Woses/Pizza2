@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.4.1
+
+- Dönerfleisch, Spiegelei und Basilikum ergänzt, jetzt 47 vorgeschlagene Zutaten. Lachs, Artischocken und die sechs Käseoptionen bleiben enthalten.
+- Ei und Spiegelei bleiben getrennt auswählbar und erhalten unterschiedliche Symbole; Basilikum nutzt das vorhandene Blattsymbol.
+- Gruppenzuordnung und gemeinsamer Katalog erneut mit 33 Swift-Tests und 22 Webtests geprüft.
+
 ## 1.4.0
 
 - Gemeinsamen Zutatenkatalog für App und Web von 16 auf 44 Einträge erweitert, darunter Speck, Rinderhack, Lachs, Sardellen, Oliven, Artischocken, Rucola, Jalapeños, Feta, Cheddar und Ei.

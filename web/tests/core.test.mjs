@@ -81,8 +81,10 @@ test('ingredient groups classify aliases, keep sauces out of vegetables and reta
 });
 
 test('expanded catalog is shared, unique and all ingredients have a category',()=>{
-  assert.equal(catalog.suggestedToppings.length,44);
-  assert.equal(new Set(catalog.suggestedToppings).size,44);
+  assert.equal(catalog.suggestedToppings.length,47);
+  assert.equal(new Set(catalog.suggestedToppings).size,47);
+  for(const name of ['Dönerfleisch','Spiegelei','Basilikum'])assert.ok(catalog.suggestedToppings.includes(name));
+  assert.notEqual(ingredientKey('Ei'),ingredientKey('Spiegelei'));
   for(const name of catalog.suggestedToppings)assert.notEqual(ingredientGroup(name,catalog.ingredientGroups),'other',name);
   for(const name of ['Tomatensauce','Chilisauce','Joghurtsauce','Pesto'])assert.ok(catalog.sauceStyles[ingredientKey(name)]);
 });

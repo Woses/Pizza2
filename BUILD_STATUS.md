@@ -1,4 +1,4 @@
-# Verifikation für Version 1.4
+# Verifikation für Version 1.4.1
 
 Stand: 15. Dezember 2026, Xcode 26.3, macOS Sequoia auf Intel.
 
@@ -7,7 +7,7 @@ Stand: 15. Dezember 2026, Xcode 26.3, macOS Sequoia auf Intel.
 | `swift test` | 33 Tests, 0 Fehler |
 | iPhone-Hilfe bei Tastatureingabe | Während der Eingabe „Hawaii“ Info geöffnet, Tastatur ausgeblendet und anschließend unveränderte Eingabe und Zutatenauswahl bestätigt |
 | Kompakte Web-Hilfe | Info-Symbole neben Feld- und Abschnittstiteln, separates Hilfefenster und unveränderte Formularposition in Safari geprüft |
-| Erweiterter Zutatenkatalog | 44 eindeutige Einträge, alle einer Gruppe zugeordnet; sieben Saucenstile; gemeinsamer Swift-Export für App und Web geprüft |
+| Erweiterter Zutatenkatalog | 47 eindeutige Einträge, alle einer Gruppe zugeordnet; sieben Saucenstile; gemeinsamer Swift-Export für App und Web geprüft |
 | Zutatengruppen | Gruppen und alphabetische Reihenfolge in Safari visuell geprüft; Klassifikation einschließlich unbekannter Zutaten und Saucen automatisiert geprüft |
 | Neue iPhone-Vorschau | Hawaii, Hähnchen/Brokkoli mit Saucenebene und automatische Namensauswahl visuell geprüft; zwei Zutatenspalten im Querformat bestätigt |
 | Neue Web-Vorschau | Hawaii mit Ananas und Schinken sowie Hähnchen/Brokkoli mit darüber verteilter Hollandaise visuell geprüft; zwei Zutatenspalten mit Symbolen und automatischer Auswahl bestätigt |
@@ -15,7 +15,7 @@ Stand: 15. Dezember 2026, Xcode 26.3, macOS Sequoia auf Intel.
 | Schmales Weblayout | Bei 390 CSS-Pixeln visuell geprüft, einspaltig und ohne seitlichen Inhaltsüberlauf |
 | Web-Rechnung und Speicherung | 22 Node-Tests, 0 Fehler |
 | Web-zu-Swift-Import | Beleger mit Basis und zwei Zutaten als JSON exportiert und vom nativen Decoder mit 990 Cent bestätigt |
-| Watch-Icon | Auf Watch SE 3, 40 mm, in der App-Liste sichtbar bestätigt; Version 1.4.0, Build 2 |
+| Watch-Icon | Auf Watch SE 3, 40 mm, in der App-Liste sichtbar bestätigt; Version 1.4.1.0, Build 2 |
 | iPhone-Beleger | Auf iPhone 16e, iOS 26.2, Einstieg, Preisvorlage, Größenwahl und zwei Zutaten bedient; Ergebnis 9,90 € und 1,61 €/dm² visuell bestätigt |
 | iPhone-Kontrast | Beschriftung der Akzentschaltflächen nach Korrektur des Alpha-Werts sichtbar geprüft |
 | Native Mac-App | Lokal signierter Build erfolgreich |
