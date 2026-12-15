@@ -26,6 +26,28 @@ public enum PizzaIngredients {
         if n.contains("pesto") { return "pesto" }
         if n.contains("bbq") || n.contains("barbecue") { return "bbq" }
         if n.contains("knoblauchsauce") || n.contains("knoblauch sauce") || n.contains("aioli") { return "garlic" }
+        if n.contains("speck") || n.contains("bacon") { return "bacon" }
+        if n.contains("sucuk") { return "sucuk" }
+        if n.contains("rinderhack") || n.contains("rindfleisch") { return "beef" }
+        if n.contains("doner") { return "doner" }
+        if n.contains("parmaschinken") { return "parma" }
+        if n.contains("lachs") { return "salmon" }
+        if n.contains("sardell") { return "anchovy" }
+        if n.contains("muschel") { return "mussel" }
+        if n.contains("calamari") || n.contains("tintenfisch") { return "calamari" }
+        if n.contains("cherrytomate") || n.contains("kirschtomate") { return "cherryTomato" }
+        if n.contains("tomate") { return "tomato" }
+        if n.contains("olive") { return "olive" }
+        if n.contains("artischock") { return "artichoke" }
+        if n.contains("rucola") { return "rocket" }
+        if n.contains("jalapeno") { return "jalapeno" }
+        if n.contains("peperoni") { return "chili" }
+        if n.contains("zucchini") { return "zucchini" }
+        if n.contains("aubergine") { return "aubergine" }
+        if n.contains("knoblauch") { return "garlicClove" }
+        if n.contains("feta") { return "feta" }
+        if n.contains("parmesan") { return "parmesan" }
+        if n.contains("cheddar") { return "cheddar" }
         if n.contains("gorgonzola") { return "gorgonzola" }
         if n.contains("mozzarella") { return "mozzarella" }
         if n.contains("hahnchen") || n.contains("chicken") { return "chicken" }
@@ -81,10 +103,10 @@ public struct PizzaIngredientGroup: Identifiable, Encodable, Sendable {
 }
 public extension PizzaIngredients {
     static var groups: [PizzaIngredientGroup] { [
-        .init(id: "meat", title: "Fleisch", keys: ["chicken", "ham", "salami"], words: ["speck", "bacon", "rind", "schwein", "pute", "doner", "hack"]),
-        .init(id: "seafood", title: "Fisch & Meeresfrüchte", keys: ["tuna", "shrimp"], words: ["lachs", "sardell", "muschel", "calamari", "meeresfruchte"]),
-        .init(id: "plants", title: "Gemüse & Obst", keys: ["mushroom", "broccoli", "pineapple", "pepper", "onion", "spinach", "corn", "basil"], words: ["tomate", "olive", "knoblauch", "rucola", "artischock", "jalapeno", "aubergine", "zucchini", "peperoni"]),
-        .init(id: "dairy", title: "Käse & weitere tierische Produkte", keys: ["cheese", "gorgonzola", "mozzarella", "egg", "friedEgg"], words: ["feta", "parmesan", "sahne", "butter", "cheddar", "ei", "eier"]),
+        .init(id: "meat", title: "Fleisch", keys: ["chicken", "ham", "salami", "bacon", "sucuk", "beef", "doner", "parma"], words: ["speck", "bacon", "rind", "schwein", "pute", "doner", "hack"]),
+        .init(id: "seafood", title: "Fisch & Meeresfrüchte", keys: ["tuna", "shrimp", "salmon", "anchovy", "mussel", "calamari"], words: ["lachs", "sardell", "muschel", "calamari", "meeresfruchte"]),
+        .init(id: "plants", title: "Gemüse & Obst", keys: ["mushroom", "broccoli", "pineapple", "pepper", "onion", "spinach", "corn", "basil", "tomato", "cherryTomato", "olive", "artichoke", "rocket", "jalapeno", "chili", "zucchini", "aubergine", "garlicClove"], words: ["tomate", "olive", "knoblauch", "rucola", "artischock", "jalapeno", "aubergine", "zucchini", "peperoni"]),
+        .init(id: "dairy", title: "Käse & weitere tierische Produkte", keys: ["cheese", "gorgonzola", "mozzarella", "egg", "friedEgg", "feta", "parmesan", "cheddar"], words: ["feta", "parmesan", "sahne", "butter", "cheddar", "ei", "eier"]),
         .init(id: "sauces", title: "Saucen", keys: ["hollandaise", "bbq", "garlic", "tomatoSauce", "chiliSauce", "yogurtSauce", "pesto"], words: ["sauce", "sosse", "soße", "dressing"]),
         .init(id: "other", title: "Weitere Zutaten", keys: [], words: [])
     ] }

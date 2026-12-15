@@ -23,3 +23,9 @@ Beide PNGs wurden mit dem integrierten Bildgenerierungswerkzeug erzeugt, ohne ex
 Für watchOS wird ein separates App-Icon-Set `WatchAppIcon` aus dem vorhandenen deckenden Logo erzeugt. Web-PNGs sind verkleinerte Exporte derselben Illustrationen, keine neuen Motive.
 
 Die Beleger-Vorschau verwendet Ausschnitte der bestehenden Pizza-Illustrationen. Die Quellbilder bleiben unverändert. Masken und Ausschnitte stehen in `PizzaIngredientArtwork.swift` und werden für das Web exportiert. Teig, Schnittlinien und Saucenspuren werden in SwiftUI beziehungsweise CSS/SVG gezeichnet. Die Darstellung zeigt die Auswahl symbolisch, keine Zutatenmengen.
+
+Die ergänzten Zutaten verwenden 29 eigene Vektormotive aus `Sources/PizzaCore/PizzaIngredientGlyphs.swift`. Warme Farbverläufe, kräftige braune Konturen und einfache Formen schließen an die bestehenden Illustrationen an. Käsearten haben unterschiedliche Silhouetten und Details. Der Paprikaring sowie Oliven, Jalapeños und Calamari verwenden transparente Aussparungen statt einer fest eingefärbten Mitte. SwiftUI und `web/ingredient-art.mjs` zeichnen dieselben exportierten Pfade, Farben und Konturen. Die Vektormotive wurden direkt im Projekt entworfen, ohne neue Bildgenerierung.
+
+`Readme/ingredients.svg` zeigt eine Auswahl dieser Zutaten als transparente, eigenständige SVG-Grafik für GitHub. Nach Änderungen am Zutatenkatalog lässt sie sich mit `node tools/export-readme-art.mjs` neu erstellen. Die Pizzen in der README stammen aus den vorhandenen Web-Illustrationen.
+
+Der DMG-Hintergrund wird mit `tools/RenderInstallerBackground.swift` in einfacher und Retina-Auflösung erzeugt. Er liest dieselben Zutatenpfade aus `web/data/catalog.json` und verteilt sie klein, gedreht und dezent am Rand des Installationsfensters. Text, Ziehpfeil und die beiden echten Finder-Symbole bleiben frei.

@@ -1,12 +1,24 @@
 # Pizza²
 
-<img src="Branding/Pizza2-Logo-transparent.png" width="160" alt="Pizza², eine in acht Stücke geschnittene Pizza mit hochgestellter Zwei">
+<p align="center">
+  <img src="Branding/Pizza2-Logo-transparent.png" width="160" alt="Pizza², eine in acht Stücke geschnittene Pizza mit hochgestellter Zwei">
+</p>
 
 **Mehr Pizza fürs Geld.** Vergleiche runde Pizzen und Bleche anhand von **Euro pro Quadratdezimeter (€/dm²)**, auf iPhone, Apple Watch, Mac und im Browser.
 
 **[Web-Rechner öffnen](https://woses.github.io/Pizza2/)**
 
-## Warum €/dm²?
+<p align="center">
+  <img src="web/assets/PizzaSalami.png" width="108" alt="Pizza Salami">
+  &nbsp;
+  <img src="web/assets/PizzaVegetariana.png" width="108" alt="Pizza Vegetariana mit Brokkoli, Pilzen und Paprika">
+  &nbsp;
+  <img src="web/assets/PizzaChicken.png" width="108" alt="Pizza mit Hähnchen, Brokkoli und Hollandaise">
+  &nbsp;
+  <img src="web/assets/PizzaQuattroFormaggi.png" width="108" alt="Pizza Quattro Formaggi">
+</p>
+
+## 📐 Warum €/dm²?
 
 Der Durchmesser allein sagt wenig darüber aus, wie viel Pizza man bekommt. Verdoppelt sich der Durchmesser, vervierfacht sich die Fläche. Die Preise werden bei größeren Pizzen aber oft nicht im gleichen Verhältnis hochgerechnet.
 
@@ -20,7 +32,7 @@ Flächenpreis:  Gesamtpreis in Euro / Fläche in dm²
 
 Eine Pizza mit 30 cm Durchmesser hat etwa 7,07 dm². Bei 9 € ergibt das **1,27 €/dm²**. Die Rangfolge verwendet ungerundete Werte, die Anzeige rundet auf zwei Nachkommastellen.
 
-## Was du vergleichen kannst
+## 🍕 Was du vergleichen kannst
 
 - Runde Pizzen und rechteckige Bleche mit Voreinstellungen und eigenen Maßen.
 - Klassische Sorten, Hähnchen mit Brokkoli und Hollandaise sowie eigene Sorten und Geschäfte.
@@ -30,11 +42,17 @@ Eine Pizza mit 30 cm Durchmesser hat etwa 7,07 dm². Bei 9 € ergibt das **1,27
 - Lokale Sicherungen mit Importvorschau, Rückgängig und Wiederherstellung. JSON-Dateien können zwischen Web, iPhone und Mac ausgetauscht werden.
 - Helles, dunkles oder systemabhängiges Design mit symbolischen Pizza-Illustrationen.
 
+<p align="center">
+  <img src="Branding/Readme/ingredients.svg" width="720" alt="Zutaten im Pizza²-Stil, von Basilikum und Paprika über Lachs und Dönerfleisch bis zu verschiedenen Käsesorten">
+</p>
+
+**Deine Pizza, deine Beläge.** Die Zutatenliste und die Pizzavorschau verwenden dieselben kleinen Motive. Mozzarella, Gorgonzola, Feta, Parmesan und Cheddar haben jeweils ein eigenes Symbol. Saucen werden zum Schluss über den Belägen verteilt.
+
 Die mitgelieferten Menübeispiele haben neutrale Geschäftsnamen und ein Abrufdatum. Sie sind keine Live-Angebote. Beleger-Kombinationen werden aus Basispreis und ausgewählten Zuschlägen berechnet; sie sind keine unveränderten Menüartikel. Alle Quellen und Grenzen stehen in [EXAMPLE_SOURCES.md](EXAMPLE_SOURCES.md).
 
 Belagmenge, Dicke, Rand, Geschmack und Qualität werden nicht bewertet. Mindestbestellwert, Rabatte und gemischte Warenkörbe sind nicht enthalten. Die Watch hat einen eigenständigen Schnellvergleich; beim Beleger wird dort der vollständige Preis einschließlich Zutaten eingetragen.
 
-## Wie die Idee entstanden ist
+## 💡 Wie die Idee entstanden ist
 
 An meiner Berufsschule haben wir damals oft Pizza gegessen. Ich wollte wissen, welche Größe sich bei welchem Laden am meisten lohnt. 2018/2019 habe ich dafür ein simples Programm in Java geschrieben. 2019 wurde daraus eine Android-App für mich selbst.
 
@@ -42,7 +60,7 @@ Etwa 2021 funktionierte die App nach Änderungen rund um Android Studio ohne zus
 
 So bekommt Pizza² einen neuen Anlauf für Apple-Geräte und das Web.
 
-## Starten und entwickeln
+## 🛠️ Starten und entwickeln
 
 Für die Apple-Apps `Pizza2.xcodeproj` in Xcode öffnen und das Scheme `Pizza2-iOS`, `Pizza2-Mac` oder `Pizza2-Watch` auswählen. Mindestversionen sind iOS 17, macOS 14 und watchOS 10. Das eingecheckte Projekt lässt sich direkt öffnen; nach Änderungen an `project.yml` wird es mit XcodeGen neu erzeugt.
 
@@ -57,7 +75,7 @@ python3 -m http.server 8765 --directory build/web --bind 127.0.0.1
 
 Der Web-Build benötigt Node 26. Der Swift-Export hält Sorten, Preisvorlagen und Rechenreferenzen für App und Web gemeinsam. Die Website wird über den [Pages-Workflow](.github/workflows/pages.yml) gebaut und veröffentlicht.
 
-## Daten und weitere Hinweise
+## 💾 Daten und weitere Hinweise
 
 Die Apple-Apps speichern lokal auf dem jeweiligen Gerät, die Web-Version im lokalen Browserspeicher. Es gibt keine automatische Synchronisierung. Unter **Daten & Hilfe** lässt sich eine JSON-Sicherung exportieren und auf einem anderen Gerät importieren. Vorhandene Angebote und Favoriten werden beim Zusammenführen nicht überschrieben.
 

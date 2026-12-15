@@ -1648,13 +1648,619 @@
       ]
     }
   },
+  "ingredientGlyphs" : {
+    "anchovy" : {
+      "layers" : [
+        {
+          "fill" : "#b8ba94",
+          "path" : "M 14 38 Q 50 16 82 37 L 93 27 L 90 47 L 93 61 L 79 52 Q 46 74 12 49 Q 7 44 14 38 Z",
+          "shade" : "#7d8c78",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 24 45 Q 49 37 76 45",
+          "shade" : "none",
+          "stroke" : "#e4d7ae",
+          "width" : 4
+        },
+        {
+          "fill" : "none",
+          "path" : "M 21 39 L 22 39",
+          "shade" : "none",
+          "stroke" : "#553b29",
+          "width" : 5
+        }
+      ]
+    },
+    "artichoke" : {
+      "layers" : [
+        {
+          "fill" : "#b9c877",
+          "path" : "M 22 59 L 44 83 L 60 81 L 84 48 L 75 21 L 56 35 L 48 12 L 36 35 L 17 24 Z",
+          "shade" : "#7d9a51",
+          "stroke" : "#4d6333",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 22 59 L 36 47 L 48 65 L 57 42 L 67 55 L 84 48 M 36 47 L 36 35 M 57 42 L 56 35 M 48 65 L 44 83",
+          "shade" : "none",
+          "stroke" : "#617b3a",
+          "width" : 3
+        },
+        {
+          "fill" : "#e4dc9e",
+          "path" : "M 37 78 Q 52 68 66 77 L 60 90 L 43 91 Z",
+          "shade" : "#bbc47e",
+          "stroke" : "#617b3a",
+          "width" : 3
+        }
+      ]
+    },
+    "aubergine" : {
+      "layers" : [
+        {
+          "fill" : "#967294",
+          "path" : "M 17 51 C 17 24 46 13 69 25 C 95 39 94 68 72 83 C 49 97 18 80 17 51 Z",
+          "shade" : "#5e3d68",
+          "stroke" : "#51354e",
+          "width" : 3.5
+        },
+        {
+          "fill" : "#f2e6bd",
+          "path" : "M 27 51 C 25 33 45 23 62 32 C 82 42 82 62 65 73 C 48 85 26 70 27 51 Z",
+          "shade" : "#d9cca4",
+          "stroke" : "#866c69",
+          "width" : 3
+        },
+        {
+          "fill" : "none",
+          "path" : "M 43 43 L 46 46 M 58 44 L 56 48 M 45 62 L 48 59 M 62 60 L 59 57",
+          "shade" : "none",
+          "stroke" : "#a78d65",
+          "width" : 3
+        }
+      ]
+    },
+    "bacon" : {
+      "layers" : [
+        {
+          "fill" : "#e78364",
+          "path" : "M 18 13 Q 35 8 45 24 Q 57 40 71 30 L 85 43 Q 66 60 49 45 Q 32 29 23 36 Z M 13 54 Q 32 44 45 61 Q 60 77 76 63 L 88 79 Q 64 98 44 80 Q 28 65 17 76 Z",
+          "shade" : "#be4d3e",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 23 23 Q 35 20 48 34 Q 60 46 75 38 M 19 64 Q 31 59 48 73 Q 62 86 81 73",
+          "shade" : "none",
+          "stroke" : "#ffe1b4",
+          "width" : 6
+        }
+      ]
+    },
+    "basil" : {
+      "layers" : [
+        {
+          "fill" : "#6aab41",
+          "path" : "M 47 83 C 16 81 2 47 17 19 C 48 15 65 44 47 83 Z",
+          "shade" : "#367431",
+          "stroke" : "#315d28",
+          "width" : 3.5
+        },
+        {
+          "fill" : "#81b84a",
+          "path" : "M 49 71 C 36 45 58 13 85 13 C 102 42 78 75 49 71 Z",
+          "shade" : "#428134",
+          "stroke" : "#315d28",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 48 90 L 29 35 M 47 79 L 73 30 M 37 59 L 23 53 M 58 54 L 76 47",
+          "shade" : "none",
+          "stroke" : "#bdd878",
+          "width" : 3
+        }
+      ]
+    },
+    "beef" : {
+      "layers" : [
+        {
+          "fill" : "#b7764b",
+          "path" : "M 16 34 L 26 18 L 42 23 L 49 15 L 65 24 L 81 21 L 89 40 L 77 51 L 85 69 L 69 82 L 52 76 L 38 89 L 23 73 L 12 62 L 24 48 Z",
+          "shade" : "#8c4c31",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 29 34 L 39 40 L 32 52 M 55 31 L 65 42 L 58 55 M 40 66 L 49 61 L 62 70 M 23 62 L 28 67",
+          "shade" : "none",
+          "stroke" : "#d99d6b",
+          "width" : 4
+        }
+      ]
+    },
+    "calamari" : {
+      "layers" : [
+        {
+          "fill" : "#fff3d4",
+          "path" : "M 12 49 C 7 22 36 10 57 24 C 83 15 99 45 80 65 C 67 88 30 87 17 69 Z M 32 49 C 28 38 41 33 50 41 C 63 31 76 45 65 56 C 57 69 35 66 32 49 Z",
+          "shade" : "#e8c99e",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 30 83 Q 62 96 84 73",
+          "shade" : "none",
+          "stroke" : "#c69763",
+          "width" : 5
+        }
+      ]
+    },
+    "cheddar" : {
+      "layers" : [
+        {
+          "fill" : "#ffbf35",
+          "path" : "M 12 49 L 69 17 L 88 40 L 88 76 L 31 91 L 12 74 Z",
+          "shade" : "#ef8720",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 12 49 L 32 65 L 88 40 M 32 65 L 31 91",
+          "shade" : "none",
+          "stroke" : "#a85b1b",
+          "width" : 3
+        },
+        {
+          "fill" : "#d67c18",
+          "path" : "M 51 37 C 51 30 62 26 65 32 C 69 38 55 45 51 37 Z M 53 70 C 53 62 65 59 65 66 C 65 74 53 78 53 70 Z M 74 58 C 74 53 81 51 81 56 C 81 62 74 64 74 58 Z",
+          "shade" : "#d67c18",
+          "stroke" : "#ad5e16",
+          "width" : 2
+        }
+      ]
+    },
+    "cherryTomato" : {
+      "layers" : [
+        {
+          "fill" : "#ff7850",
+          "path" : "M 9 41 C 9 15 48 12 53 37 C 59 62 12 70 9 41 Z M 51 68 C 48 41 89 37 92 63 C 97 90 55 97 51 68 Z",
+          "shade" : "#d83b25",
+          "stroke" : "#9b341c",
+          "width" : 3.5
+        },
+        {
+          "fill" : "#7aa144",
+          "path" : "M 29 24 L 20 18 L 26 30 L 16 33 L 32 36 L 43 28 L 34 28 L 37 17 Z M 72 50 L 63 45 L 66 55 L 56 60 L 72 62 L 83 53 L 75 54 L 79 44 Z",
+          "shade" : "#416c30",
+          "stroke" : "#3e5e2a",
+          "width" : 2.5
+        }
+      ]
+    },
+    "chili" : {
+      "layers" : [
+        {
+          "fill" : "#f57437",
+          "path" : "M 25 27 Q 52 18 61 48 Q 73 69 89 71 Q 55 96 34 68 Q 18 48 25 27 Z",
+          "shade" : "#cc3420",
+          "stroke" : "#95351c",
+          "width" : 3.5
+        },
+        {
+          "fill" : "#6e983e",
+          "path" : "M 26 29 L 28 17 Q 37 6 47 12 L 47 19 Q 35 15 37 30 Z",
+          "shade" : "#466b2e",
+          "stroke" : "#3b5526",
+          "width" : 3
+        },
+        {
+          "fill" : "none",
+          "path" : "M 34 41 Q 38 59 52 68",
+          "shade" : "none",
+          "stroke" : "#ffb366",
+          "width" : 4
+        }
+      ]
+    },
+    "corn" : {
+      "layers" : [
+        {
+          "fill" : "#ffe477",
+          "path" : "M 12 29 Q 29 17 35 37 L 33 59 Q 16 71 10 52 Z M 43 18 Q 60 10 66 28 L 64 52 Q 46 65 41 44 Z M 69 48 Q 86 36 92 56 L 90 78 Q 72 92 67 70 Z M 34 68 Q 49 56 55 74 L 54 89 Q 39 99 33 85 Z",
+          "shade" : "#efb42c",
+          "stroke" : "#ae731d",
+          "width" : 3.5
+        }
+      ]
+    },
+    "doner" : {
+      "layers" : [
+        {
+          "fill" : "#d79b5e",
+          "path" : "M 17 27 Q 48 13 84 23 L 75 40 Q 48 33 18 48 L 10 40 Z M 23 54 Q 54 34 90 48 L 78 67 Q 49 57 28 74 L 16 67 Z M 32 81 Q 52 62 76 73 L 71 86 L 40 94 Z",
+          "shade" : "#ad693e",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 23 31 Q 50 22 75 28 M 31 57 Q 53 45 78 51 M 43 83 L 63 77",
+          "shade" : "none",
+          "stroke" : "#f3c78c",
+          "width" : 4
+        }
+      ]
+    },
+    "egg" : {
+      "layers" : [
+        {
+          "fill" : "#fff9e8",
+          "path" : "M 17 52 C 22 26 49 8 65 22 C 83 36 93 71 72 85 C 50 100 8 82 17 52 Z",
+          "shade" : "#e5d6b7",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "#ffcc42",
+          "path" : "M 36 53 C 36 38 57 30 67 47 C 81 69 48 85 38 65 Z",
+          "shade" : "#ef9d22",
+          "stroke" : "#bd7b24",
+          "width" : 3
+        }
+      ]
+    },
+    "feta" : {
+      "layers" : [
+        {
+          "fill" : "#fffbed",
+          "path" : "M 11 28 L 36 16 L 60 31 L 58 60 L 33 73 L 10 57 Z",
+          "shade" : "#e3dfce",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 11 28 L 34 42 L 60 31 M 34 42 L 33 73",
+          "shade" : "none",
+          "stroke" : "#ae9b7c",
+          "width" : 3
+        },
+        {
+          "fill" : "#fffbed",
+          "path" : "M 47 60 L 69 47 L 90 59 L 90 81 L 69 92 L 47 80 Z",
+          "shade" : "#e3dfce",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 47 60 L 69 72 L 90 59 M 69 72 L 69 92 M 21 43 L 23 44 M 43 29 L 45 30 M 79 78 L 81 77",
+          "shade" : "none",
+          "stroke" : "#ae9b7c",
+          "width" : 3
+        }
+      ]
+    },
+    "friedEgg" : {
+      "layers" : [
+        {
+          "fill" : "#fffbed",
+          "path" : "M 12 43 C 5 29 26 14 40 23 C 58 5 79 21 74 37 C 100 41 97 65 79 70 C 82 92 55 97 43 80 C 24 94 4 76 17 61 Q 8 56 12 43 Z",
+          "shade" : "#ebdec1",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "#ffcb3d",
+          "path" : "M 34 52 C 34 29 68 28 70 49 C 73 74 35 78 34 52 Z",
+          "shade" : "#f09a22",
+          "stroke" : "#b97622",
+          "width" : 3
+        },
+        {
+          "fill" : "none",
+          "path" : "M 43 44 Q 47 38 54 40",
+          "shade" : "none",
+          "stroke" : "#ffe89a",
+          "width" : 4
+        }
+      ]
+    },
+    "garlicClove" : {
+      "layers" : [
+        {
+          "fill" : "#fff2d6",
+          "path" : "M 51 12 Q 60 33 77 45 Q 95 65 75 82 Q 48 96 26 76 Q 11 57 30 39 Q 44 27 51 12 Z",
+          "shade" : "#dec9a7",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 51 20 Q 36 55 47 79 M 53 27 Q 61 50 72 67",
+          "shade" : "none",
+          "stroke" : "#baa17a",
+          "width" : 3
+        }
+      ]
+    },
+    "gorgonzola" : {
+      "layers" : [
+        {
+          "fill" : "#fff0bf",
+          "path" : "M 12 70 L 30 17 Q 35 12 42 16 L 88 47 L 88 76 L 37 90 Z",
+          "shade" : "#dfd5ab",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 12 70 L 38 62 L 88 47 M 38 62 L 37 90",
+          "shade" : "none",
+          "stroke" : "#a58a58",
+          "width" : 3
+        },
+        {
+          "fill" : "none",
+          "path" : "M 36 29 L 43 42 L 36 50 M 43 42 L 54 40 M 58 26 L 56 34 L 67 40 M 57 64 L 62 75 L 74 68 M 25 72 L 29 78",
+          "shade" : "none",
+          "stroke" : "#477969",
+          "width" : 4
+        }
+      ]
+    },
+    "jalapeno" : {
+      "layers" : [
+        {
+          "fill" : "#87b53d",
+          "path" : "M 12 42 C 15 14 48 6 73 24 C 97 43 91 75 65 86 C 40 96 8 71 12 42 Z M 33 43 C 32 30 51 26 63 38 C 78 50 63 71 48 67 C 37 64 29 54 33 43 Z",
+          "shade" : "#54852c",
+          "stroke" : "#3b5f25",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 28 33 L 32 37 M 65 27 L 63 32 M 76 60 L 70 58 M 46 80 L 48 74",
+          "shade" : "none",
+          "stroke" : "#f2df9e",
+          "width" : 4
+        }
+      ]
+    },
+    "mozzarella" : {
+      "layers" : [
+        {
+          "fill" : "#fffbed",
+          "path" : "M 14 53 C 7 28 26 14 44 21 C 64 5 87 24 82 41 C 102 61 78 84 60 78 C 39 97 12 78 14 53 Z",
+          "shade" : "#e6d9ba",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 31 37 Q 45 26 55 34 M 54 64 Q 66 71 75 58",
+          "shade" : "none",
+          "stroke" : "#c2af85",
+          "width" : 3
+        }
+      ]
+    },
+    "mussel" : {
+      "layers" : [
+        {
+          "fill" : "#63837f",
+          "path" : "M 20 80 C 0 59 19 14 49 11 C 80 8 99 40 84 66 Q 65 92 20 80 Z",
+          "shade" : "#304d51",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 23 76 Q 26 36 48 18 M 29 76 Q 48 40 66 22 M 35 78 Q 65 58 81 41",
+          "shade" : "none",
+          "stroke" : "#b2b29a",
+          "width" : 3
+        },
+        {
+          "fill" : "#f2b26c",
+          "path" : "M 22 78 Q 50 86 73 68 Q 50 62 22 78 Z",
+          "shade" : "#cf7d43",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        }
+      ]
+    },
+    "olive" : {
+      "layers" : [
+        {
+          "fill" : "#66764c",
+          "path" : "M 22 21 C 44 1 77 18 80 45 C 87 74 59 98 34 85 C 10 75 5 43 22 21 Z M 37 37 C 48 26 64 37 62 51 C 61 68 41 74 34 59 C 29 51 31 43 37 37 Z",
+          "shade" : "#303f2e",
+          "stroke" : "#344125",
+          "width" : 3.5
+        }
+      ]
+    },
+    "parma" : {
+      "layers" : [
+        {
+          "fill" : "#edaa91",
+          "path" : "M 15 29 Q 32 10 51 24 Q 73 7 87 27 Q 93 47 74 56 Q 91 77 68 87 Q 51 93 40 76 Q 17 89 10 66 Q 4 47 24 42 Z",
+          "shade" : "#d17a69",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 21 30 Q 39 24 46 40 Q 55 52 73 32 M 23 61 Q 41 48 52 66 Q 60 81 72 76",
+          "shade" : "none",
+          "stroke" : "#ffe7c6",
+          "width" : 7
+        }
+      ]
+    },
+    "parmesan" : {
+      "layers" : [
+        {
+          "fill" : "#fff0ac",
+          "path" : "M 12 76 L 41 13 Q 62 17 89 37 L 87 70 Q 58 87 12 76 Z",
+          "shade" : "#e4bc62",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 12 76 L 40 52 L 89 37 M 40 52 L 41 13",
+          "shade" : "none",
+          "stroke" : "#b2893c",
+          "width" : 3
+        },
+        {
+          "fill" : "#d39b39",
+          "path" : "M 16 76 Q 55 86 87 69 L 87 78 Q 57 94 13 84 Z",
+          "shade" : "#b87a29",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 47 62 L 51 59 M 60 68 L 64 65 M 69 51 L 73 49 M 53 38 L 56 35",
+          "shade" : "none",
+          "stroke" : "#bb963d",
+          "width" : 3
+        }
+      ]
+    },
+    "pepper" : {
+      "layers" : [
+        {
+          "fill" : "#ffbd2e",
+          "path" : "M 34 19 C 27 3 6 16 15 34 C -1 42 5 66 23 67 C 21 86 43 95 54 80 C 69 96 92 80 82 62 C 102 49 90 26 73 29 C 73 9 47 5 40 22 Z M 37 37 C 33 26 21 32 27 43 C 13 48 20 60 33 56 C 29 73 44 77 50 64 C 61 80 75 66 64 54 C 81 53 78 39 64 43 C 68 27 49 24 46 39 Z",
+          "shade" : "#ef7f16",
+          "stroke" : "#a35512",
+          "width" : 3.5
+        }
+      ]
+    },
+    "rocket" : {
+      "layers" : [
+        {
+          "fill" : "#86b34a",
+          "path" : "M 25 87 L 39 64 L 23 60 L 41 49 L 31 37 L 52 37 L 48 22 L 65 27 L 80 10 L 86 29 L 74 42 L 84 53 L 63 57 L 65 70 L 48 70 L 34 92 Z",
+          "shade" : "#4d812f",
+          "stroke" : "#355923",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 29 87 L 75 24",
+          "shade" : "none",
+          "stroke" : "#c0d174",
+          "width" : 3
+        }
+      ]
+    },
+    "salmon" : {
+      "layers" : [
+        {
+          "fill" : "#ffa47b",
+          "path" : "M 14 34 Q 30 10 56 20 L 85 39 Q 96 57 78 76 Q 58 92 37 76 L 13 58 Z",
+          "shade" : "#e76f51",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 24 32 Q 41 34 45 53 Q 49 71 69 73 M 40 22 Q 56 31 59 46 Q 62 60 83 62 M 15 47 Q 27 45 31 61",
+          "shade" : "none",
+          "stroke" : "#ffe4bc",
+          "width" : 5
+        }
+      ]
+    },
+    "sucuk" : {
+      "layers" : [
+        {
+          "fill" : "#ce4c29",
+          "path" : "M 13 52 C 13 30 29 17 47 21 C 70 15 87 31 87 52 C 90 73 72 88 51 83 C 27 91 10 76 13 52 Z",
+          "shade" : "#a7301d",
+          "stroke" : "#713e20",
+          "width" : 3.5
+        },
+        {
+          "fill" : "none",
+          "path" : "M 29 35 L 37 39 M 56 30 L 60 36 M 72 47 L 66 51 M 43 56 L 49 61 M 28 68 L 33 65 M 59 73 L 64 70",
+          "shade" : "none",
+          "stroke" : "#ffca85",
+          "width" : 6
+        }
+      ]
+    },
+    "tomato" : {
+      "layers" : [
+        {
+          "fill" : "#f66b38",
+          "path" : "M 13 53 C 5 29 30 12 49 21 C 71 10 95 30 86 57 C 83 85 53 94 30 79 Q 16 70 13 53 Z",
+          "shade" : "#d83a20",
+          "stroke" : "#9b341c",
+          "width" : 3.5
+        },
+        {
+          "fill" : "#6e9a39",
+          "path" : "M 48 23 L 31 16 L 39 31 L 23 35 L 43 40 L 49 55 L 56 38 L 75 34 L 60 28 L 64 15 Z",
+          "shade" : "#426927",
+          "stroke" : "#3a5825",
+          "width" : 3
+        }
+      ]
+    },
+    "zucchini" : {
+      "layers" : [
+        {
+          "fill" : "#6c963f",
+          "path" : "M 12 52 C 12 25 35 14 60 20 C 86 24 97 49 84 71 C 70 95 37 91 20 73 Z",
+          "shade" : "#456d2e",
+          "stroke" : "#3e5929",
+          "width" : 3.5
+        },
+        {
+          "fill" : "#e7e5a5",
+          "path" : "M 22 52 C 20 31 40 24 59 30 C 79 35 83 54 72 69 C 56 86 25 75 22 52 Z",
+          "shade" : "#c4d488",
+          "stroke" : "#5c7935",
+          "width" : 3
+        },
+        {
+          "fill" : "none",
+          "path" : "M 39 44 L 42 48 M 56 40 L 54 46 M 62 60 L 57 59 M 42 65 L 45 60",
+          "shade" : "none",
+          "stroke" : "#929c52",
+          "width" : 3
+        }
+      ]
+    }
+  },
   "ingredientGroups" : [
     {
       "id" : "meat",
       "keys" : [
         "chicken",
         "ham",
-        "salami"
+        "salami",
+        "bacon",
+        "sucuk",
+        "beef",
+        "doner",
+        "parma"
       ],
       "title" : "Fleisch",
       "words" : [
@@ -1671,7 +2277,11 @@
       "id" : "seafood",
       "keys" : [
         "tuna",
-        "shrimp"
+        "shrimp",
+        "salmon",
+        "anchovy",
+        "mussel",
+        "calamari"
       ],
       "title" : "Fisch & Meeresfrüchte",
       "words" : [
@@ -1692,7 +2302,17 @@
         "onion",
         "spinach",
         "corn",
-        "basil"
+        "basil",
+        "tomato",
+        "cherryTomato",
+        "olive",
+        "artichoke",
+        "rocket",
+        "jalapeno",
+        "chili",
+        "zucchini",
+        "aubergine",
+        "garlicClove"
       ],
       "title" : "Gemüse & Obst",
       "words" : [
@@ -1714,7 +2334,10 @@
         "gorgonzola",
         "mozzarella",
         "egg",
-        "friedEgg"
+        "friedEgg",
+        "feta",
+        "parmesan",
+        "cheddar"
       ],
       "title" : "Käse & weitere tierische Produkte",
       "words" : [

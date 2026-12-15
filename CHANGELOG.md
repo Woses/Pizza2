@@ -1,5 +1,13 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Mac-Installationsfenster mit dezent verteilten Zutatensymbolen dekoriert. README mit Pizza-Illustrationen, einer Zutatenleiste und kleinen Orientierungssymbolen ergänzt.
+- 29 eigene Zutatenmotive im warmen Illustrationsstil ergänzt, darunter Dönerfleisch, Lachs, Artischocken und Basilikum. Alle 47 vorgeschlagenen Zutaten haben eine passende Darstellung in App und Web.
+- Mozzarella als helle Kugel, Gorgonzola mit blaugrünen Adern, Feta als Würfel, Parmesan mit Rinde und Cheddar als orangefarbenes Käsestück dargestellt.
+- Paprikaring mit transparenter Mitte neu gezeichnet. Die Motive erscheinen sowohl in der Zutatenliste als auch auf der zusammengestellten Pizza.
+- Gemeinsame Vektorformen für SwiftUI und SVG, auch offline im Browser verfügbar. 35 Swift-Tests und 24 Webtests erfolgreich, iPhone-Simulator-Build geprüft.
+
 ## 1.4.1
 
 - Dönerfleisch, Spiegelei und Basilikum ergänzt, jetzt 47 vorgeschlagene Zutaten. Lachs, Artischocken und die sechs Käseoptionen bleiben enthalten.

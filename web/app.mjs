@@ -1,3 +1,4 @@
+import {ingredientGlyphSVG} from './ingredient-art.mjs';
 import {Library, area, unitPrice, sizeLabel, rank, cents, dimension, money, number, unit, escapeHTML as esc, validateOffer, validateOffers, decodeBackup, encodeBackup, importPlan, replaceExamples, order, validateRecipe, recipeTotal, recipeSummary, MAX_BYTES, ingredientFold, ingredientKey, nameSuggestions, matchPizzaName, selectRecipeIngredients, applyRecipePreset, ingredientGroup} from './core.mjs';
 const $ = id => document.getElementById(id);
 const storage = {getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)};
@@ -17,10 +18,10 @@ function sauceSVG(key){
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${path}" fill="none" stroke="${sauceColor(style.outlineRGB)}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="${sauceColor(style.rgb)}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 function ingredientSymbol(name) {
-  const key=ingredientKey(name),art=catalog.ingredientArtwork?.[key==='basil'?'spinach':['gorgonzola','mozzarella','feta','parmesan','cheddar'].includes(key)?'cheese':key];
-  if(['egg','friedEgg'].includes(key))return `<span class="ingredient-egg ${key==='friedEgg'?'fried':''}" aria-hidden="true"><i></i></span>`;
+  const key=ingredientKey(name),glyph=catalog.ingredientGlyphs?.[key],art=catalog.ingredientArtwork?.[key];
+  if(glyph)return `<span class="ingredient-icon" aria-hidden="true">${ingredientGlyphSVG(key,glyph)}</span>`;
   if(catalog.sauceStyles?.[key])return `<span class="ingredient-drizzle" aria-hidden="true">${sauceSVG(key)}</span>`;
-  if(!art)return key==='corn'?'<span class="ingredient-corn" aria-hidden="true"><i></i><i></i><i></i></span>':'<span class="ingredient-fallback" aria-hidden="true">✦</span>';
+  if(!art)return '<span class="ingredient-fallback" aria-hidden="true">✦</span>';
   const [x,y,w,h]=art.crop,points=art.outline.map(p=>p.join('% ')+'%').join(',');
   return `<span class="ingredient-icon" aria-hidden="true"><span class="ingredient-crop" style="aspect-ratio:${w}/${h};clip-path:polygon(${points})"><img src="./assets/${art.asset}.png" alt="" style="width:${320/w*100}%;height:${320/h*100}%;left:${-x/w*100}%;top:${-y/h*100}%"></span></span>`;
 }

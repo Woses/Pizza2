@@ -12,9 +12,9 @@ for(const file of files){if(file==='sw.js')continue;const full=path.join(target,
 const id=hash.digest('hex').slice(0,16),sw=await readFile(path.join(target,'sw.js'),'utf8');
 // A previously active worker may still serve its old assets after deployment.
 // Revisioned references keep each document, module and catalog on one build.
-for(const file of ['index.html','sources.html','app.mjs','sw.js']) {
+for(const file of ['index.html','sources.html','app.mjs','ingredient-art.mjs','sw.js']) {
   let content=file==='sw.js'?sw.replace('__BUILD_ID__',id):await readFile(path.join(target,file),'utf8');
-  for(const name of ['style.css','app.mjs','core.mjs','data/catalog.json','theme.mjs']) {
+  for(const name of ['style.css','app.mjs','core.mjs','ingredient-art.mjs','data/catalog.json','theme.mjs']) {
     content=content.replaceAll('./'+name+"'",'./'+name+'?v='+id+"'").replaceAll('./'+name+'"','./'+name+'?v='+id+'"');
   }
   await writeFile(path.join(target,file),content);

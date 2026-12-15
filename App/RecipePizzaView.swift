@@ -1,6 +1,57 @@
 import SwiftUI
 import PizzaCore
 
+private struct IngredientGlyphPath: Shape {
+    let source: String
+    func path(in rect: CGRect) -> Path {
+        let tokens = source.split(separator: " ")
+        var index = 0
+        func point() -> CGPoint {
+            let x = Double(tokens[index]) ?? 0, y = Double(tokens[index + 1]) ?? 0
+            index += 2
+            return CGPoint(x: x / 100 * rect.width, y: y / 100 * rect.height)
+        }
+        return Path { path in
+            while index < tokens.count {
+                let command = tokens[index]; index += 1
+                switch command {
+                case "M": path.move(to: point())
+                case "L": path.addLine(to: point())
+                case "Q":
+                    let control = point(), end = point()
+                    path.addQuadCurve(to: end, control: control)
+                case "C":
+                    let c1 = point(), c2 = point(), end = point()
+                    path.addCurve(to: end, control1: c1, control2: c2)
+                case "Z": path.closeSubpath()
+                default: return
+                }
+            }
+        }
+    }
+}
+private struct IngredientGlyphView: View {
+    let glyph: PizzaIngredientGlyph
+    private func color(_ hex: String) -> Color {
+        let value = UInt32(hex.dropFirst(), radix: 16) ?? 0
+        return Color(red: Double(value >> 16 & 255) / 255, green: Double(value >> 8 & 255) / 255, blue: Double(value & 255) / 255)
+    }
+    var body: some View {
+        GeometryReader { proxy in
+            let size = min(proxy.size.width, proxy.size.height)
+            ZStack {
+                ForEach(Array(glyph.layers.enumerated()), id: \.offset) { _, layer in
+                    let shape = IngredientGlyphPath(source: layer.path)
+                    if layer.fill != "none" {
+                        shape.fill(LinearGradient(colors: [color(layer.fill), color(layer.shade)], startPoint: .topLeading, endPoint: .bottomTrailing), style: FillStyle(eoFill: true))
+                    }
+                    shape.stroke(color(layer.stroke), style: StrokeStyle(lineWidth: size * layer.width / 100, lineCap: .round, lineJoin: .round))
+                }
+            }.frame(width: size, height: size).frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+}
+
 private struct IngredientOutline: Shape {
     let points: [[Double]]
     func path(in rect: CGRect) -> Path {
@@ -42,20 +93,15 @@ struct IngredientSymbol: View {
         GeometryReader { proxy in
             if PizzaSauces.styles[PizzaIngredients.key(name)] != nil {
                 SauceDrizzle(key: PizzaIngredients.key(name)).background(Color(red: 1, green: 0.87, blue: 0.55), in: RoundedRectangle(cornerRadius: 5))
-            } else if ["egg", "friedEgg"].contains(PizzaIngredients.key(name)) {
-                ZStack {
-                    Ellipse().fill(Color(red: 1, green: 0.96, blue: 0.84)).overlay(Ellipse().stroke(Color.brown, lineWidth: 1))
-                    if PizzaIngredients.key(name) == "friedEgg" { Circle().fill(Color.orange).padding(7) }
-                }.padding(3)
-            } else if let art = PizzaIngredientArt.items[PizzaIngredients.key(name) == "basil" ? "spinach" : ["gorgonzola", "mozzarella", "feta", "parmesan", "cheddar"].contains(PizzaIngredients.key(name)) ? "cheese" : PizzaIngredients.key(name)] {
+            } else if let glyph = PizzaIngredientGlyphs.items[PizzaIngredients.key(name)] {
+                IngredientGlyphView(glyph: glyph)
+            } else if let art = PizzaIngredientArt.items[PizzaIngredients.key(name)] {
                 let c = art.crop, scale = min(proxy.size.width / c[2], proxy.size.height / c[3])
                 Image(art.asset).resizable().frame(width: 320 * scale, height: 320 * scale)
                     .offset(x: -c[0] * scale, y: -c[1] * scale)
                     .frame(width: c[2] * scale, height: c[3] * scale, alignment: .topLeading)
                     .mask(IngredientOutline(points: art.outline))
                     .frame(width: proxy.size.width, height: proxy.size.height)
-            } else if PizzaIngredients.key(name) == "corn" {
-                HStack(spacing: 1) { ForEach(0..<3) { _ in Capsule().fill(Color.yellow).overlay(Capsule().stroke(Color.brown, lineWidth: 1)) } }.padding(4)
             } else {
                 Image(systemName: "leaf.fill").resizable().scaledToFit().foregroundStyle(PizzaTheme.tomato).padding(5)
             }

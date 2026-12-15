@@ -1,4 +1,5 @@
 import {ingredientGroup,matchPizzaName,nameSuggestions,selectRecipeIngredients,applyRecipePreset,ingredientKey} from '../core.mjs';
+import {ingredientGlyphSVG} from '../ingredient-art.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -87,4 +88,23 @@ test('expanded catalog is shared, unique and all ingredients have a category',()
   assert.notEqual(ingredientKey('Ei'),ingredientKey('Spiegelei'));
   for(const name of catalog.suggestedToppings)assert.notEqual(ingredientGroup(name,catalog.ingredientGroups),'other',name);
   for(const name of ['Tomatensauce','Chilisauce','Joghurtsauce','Pesto'])assert.ok(catalog.sauceStyles[ingredientKey(name)]);
+});
+
+test('all suggested toppings have artwork and cheese varieties use distinct illustrations',()=>{
+  for(const name of catalog.suggestedToppings){
+    const key=ingredientKey(name);
+    assert.ok(catalog.ingredientGlyphs[key]||catalog.ingredientArtwork[key]||catalog.sauceStyles[key],name);
+  }
+  const keys=['Extra Käse','Mozzarella','Gorgonzola','Feta','Parmesan','Cheddar'].map(ingredientKey);
+  assert.equal(new Set(keys).size,6);
+  assert.equal(new Set(keys.slice(1).map(k=>catalog.ingredientGlyphs[k].layers[0].path)).size,5);
+});
+
+test('shared glyph SVG preserves transparent cutouts and isolates gradient definitions',()=>{
+  const a=ingredientGlyphSVG('pepper',catalog.ingredientGlyphs.pepper);
+  const b=ingredientGlyphSVG('pepper',catalog.ingredientGlyphs.pepper);
+  assert.match(a,/fill-rule="evenodd"/);
+  assert.equal(catalog.ingredientGlyphs.pepper.layers[0].path.split('M ').length,3);
+  assert.notEqual(a.match(/id="([^"]+)"/)[1],b.match(/id="([^"]+)"/)[1]);
+  assert.ok(!a.includes('undefined'));
 });

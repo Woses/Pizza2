@@ -77,4 +77,38 @@ final class PizzaRecipeTests: XCTestCase {
         for name in ["Tomatensauce", "Chilisauce", "Joghurtsauce", "Pesto"] { XCTAssertNotNil(PizzaSauces.styles[PizzaIngredients.key(name)]) }
     }
 
+    func testEverySuggestedIngredientHasArtworkAndCheesesStayDistinct() {
+        for name in PizzaBuilderCatalog.suggestedToppings {
+            let key = PizzaIngredients.key(name)
+            XCTAssertTrue(PizzaIngredientGlyphs.items[key] != nil || PizzaIngredientArt.items[key] != nil || PizzaSauces.styles[key] != nil, name)
+        }
+        let cheeses = ["Extra Käse", "Mozzarella", "Gorgonzola", "Feta", "Parmesan", "Cheddar"]
+        XCTAssertEqual(Set(cheeses.map(PizzaIngredients.key)).count, cheeses.count)
+        let paths = cheeses.dropFirst().compactMap { PizzaIngredientGlyphs.items[PizzaIngredients.key($0)]?.layers.first?.path }
+        XCTAssertEqual(Set(paths).count, 5)
+    }
+
+    func testVectorArtworkPathsAreValidForBothRenderers() throws {
+        let arity = ["M": 2, "L": 2, "Q": 4, "C": 6, "Z": 0]
+        for (key, glyph) in PizzaIngredientGlyphs.items {
+            XCTAssertFalse(glyph.layers.isEmpty, key)
+            for layer in glyph.layers {
+                let tokens = layer.path.split(separator: " ").map(String.init)
+                XCTAssertEqual(tokens.first, "M", key)
+                var index = 0
+                while index < tokens.count {
+                    let count = try XCTUnwrap(arity[tokens[index]], "\(key): unsupported path command")
+                    index += 1
+                    XCTAssertLessThanOrEqual(index + count, tokens.count, key)
+                    for token in tokens[index..<min(index + count, tokens.count)] {
+                        XCTAssertTrue(try XCTUnwrap(Double(token), key).isFinite, key)
+                    }
+                    index += count
+                }
+            }
+        }
+        // The second contour must remain a hole on any background, not be filled with dough.
+        XCTAssertEqual(PizzaIngredientGlyphs.items["pepper"]?.layers.first?.path.components(separatedBy: "M ").count, 3)
+    }
+
 }
