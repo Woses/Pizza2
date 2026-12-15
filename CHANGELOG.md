@@ -2,6 +2,7 @@
 
 ## Noch nicht veröffentlicht
 
+- Spinat, Champignons, Brokkoli, Ananas, Thunfisch, Hähnchenfilet, Zwiebeln und Schinken im bisherigen Illustrationsstil als eigenständige Vektormotive nachgezeichnet. Die Zutatenliste und Beleger-Vorschau zeigen dadurch transparente Konturen ohne gelbe Reste aus den Pizza-Ausschnitten.
 - Direktvergleich mit dauerhaft sichtbarem „Zur Übersicht“-Button auf iPhone und Mac, auf dem Mac zusätzlich per Escape schließbar. Die Angebotsauswahl bleibt erhalten; das Mac-Fenster kann sich kleineren Bildschirmen anpassen.
 - Im Browser heißt der Rückweg oben „Zurück“ und unten „Zur Übersicht“. Die Kopfzeile bleibt auch auf schmalen Displays bedienbar.
 

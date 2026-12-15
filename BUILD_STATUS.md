@@ -6,7 +6,11 @@ Stand: 15. Dezember 2026, Xcode 26.3, macOS Sequoia auf Intel.
 
 Rückweg im Direktvergleich direkt an den Präsentationszustand der Angebotsübersicht angebunden. Ein feststehender Button bleibt beim Scrollen sichtbar; Escape schließt den Vergleich auf dem Mac. Auch bei inzwischen entfernten Vergleichsangeboten gibt es einen Rückweg. Der Browser zeigt beschriftete Schließen-Buttons und eine für schmale Displays umbrechende Kopfzeile.
 
-iPhone-Simulator-Build, Universal-Mac-Build, Web-Syntaxprüfung und statischer Web-Build erfolgreich. Die erneute interaktive Prüfung von Button und Escape steht noch aus, da der Computerzugriff aktuell kein App- oder Simulatorfenster findet.
+iPhone-Simulator-Build, Universal-Mac-Build, Web-Syntaxprüfung und statischer Web-Build erfolgreich. Der Rückweg wurde anschließend interaktiv im iPhone-16e-Simulator geprüft: zwei Angebote ausgewählt, Direktvergleich geöffnet, „Zur Übersicht“ betätigt und beide ausgewählten Angebote unverändert in der Hauptansicht bestätigt. Eine erneute interaktive Escape-Prüfung auf dem Mac steht noch aus.
+
+## Saubere Zutatenkonturen nach 1.4.2
+
+Acht bisherige Bitmap-Ausschnitte durch eigenständige Vektormotive ersetzt. Alle acht wurden mit dem tatsächlichen SwiftUI-Renderer groß und in 30-Punkt-Listengröße auf dunklem und pizzagelbem Hintergrund geprüft. Die gemeinsamen Formen sind über den Katalog auch im Web verfügbar. Die vorhandenen Pfad- und Abdeckungstests prüfen die ergänzten Motive mit.
 
 ## Neu geprüft für 1.4.2
 
@@ -20,7 +24,7 @@ iPhone-Simulator-Build, Universal-Mac-Build, Web-Syntaxprüfung und statischer W
 | Mac-Installer | Dekorierter Hintergrund in einfacher und Retina-Auflösung erzeugt; Test-DMG schreibgeschützt eingehängt, Hintergrund, Applications-Link, Symbolpositionen und App-Signatur geprüft, DMG-Prüfsumme gültig |
 | README | Alle sechs lokalen Bildreferenzen geprüft; eigenständige SVG-Zutatenleiste mit zwölf Motiven und gültigen Farbverläufen |
 
-Die neuen Motive wurden als gerenderte Vorschaugrafik geprüft. Eine erneute interaktive Sichtprüfung der gesamten App mit diesen Motiven steht noch aus. Pizza² 1.4.1 wurde auf dem angeschlossenen iPhone installiert; 1.4.2 ist dort noch nicht installiert. Die Veröffentlichungspakete für 1.4.2 baut und prüft der Release-Workflow separat.
+Die neuen Motive wurden als gerenderte Vorschaugrafik geprüft. Eine erneute interaktive Sichtprüfung der gesamten App mit diesen Motiven steht noch aus. Der Entwicklungsstand auf Basis von Pizza² 1.4.2 einschließlich Navigationskorrektur wurde auf dem angeschlossenen iPhone installiert, das Sideloadly-Protokoll bestätigte „InstallComplete“ und „Done“. Die danach nachgezeichneten acht Zutaten sind auf dem physischen iPhone noch nicht installiert. Die Veröffentlichungspakete für 1.4.2 wurden vom Release-Workflow separat gebaut und geprüft.
 
 ## Weitere Prüfungen aus 1.4.1
 
