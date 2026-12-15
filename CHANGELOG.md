@@ -1,5 +1,15 @@
 # Änderungen
 
+## 1.2.0
+
+- Beleger haben einen eigenen Pizzanamen und lassen sich unter derselben Sorte wie fertige Menüangebote vergleichen. Die Kennzeichnung als selbst zusammengestellte Beleger bleibt auf Karten, im Direktvergleich und im geteilten Text erhalten.
+- Namensvorschläge aus bekannten Sorten und gespeicherten Rezepten, mit Hinweis auf den lokalen Abgleich. Hawaii wählt Ananas und Schinken aus, Hähnchen Brokkoli Hollandaise die drei entsprechenden Zutaten. Häufige Schreibfehler und Anbieterbezeichnungen werden erkannt.
+- Beim Vorlagenwechsel bleiben Zutaten erhalten. Unbekannte Aufpreise bleiben zur Eingabe offen, Preise werden nicht aus Rezeptvorschlägen übernommen.
+- Zutaten-Symbole aus den vorhandenen Pizza-Illustrationen und eine dynamische Vorschau der zusammengestellten Pizza, auch auf Angebotskarten.
+- Hollandaise, BBQ- und Knoblauchsauce als unregelmäßige Spuren auf einer eigenen Ebene über den Zutaten.
+- Zweispaltige Zutatenlisten bei ausreichend Platz, einspaltig auf schmalen Displays. Aufpreisfelder erscheinen für ausgewählte Zutaten.
+- 31 Swift-Tests und 20 Webtests, einschließlich Namensabgleich, Rezeptimport und Erhalt unbekannter Zutaten bei Vorlagenwechseln.
+
 ## 1.1.0
 
 - Webversion mit derselben Preisrechnung, Beispielen, Filtern, Favoriten, Direktvergleich und JSON-Sicherungen. Bereitstellung über GitHub Pages, lokal gespeicherte Angebote und Offline-Unterstützung nach dem ersten Laden.

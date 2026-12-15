@@ -14,6 +14,7 @@ struct OfferEditor: View {
     @EnvironmentObject private var store: OfferStore
     @Environment(\.dismiss) private var dismiss
     private let original: PizzaOffer?
+    @State private var isBuilder: Bool
     @State private var variety: String
     @State private var shop: String
     @State private var shape: PizzaShape
@@ -21,15 +22,24 @@ struct OfferEditor: View {
     @State private var height: String
     @State private var price: String
     @State private var toppings: [ToppingDraft]
+    @State private var ingredientWidth: CGFloat = 0
     @State private var presetID = ""
     @State private var validationMessage: String?
-    private var isBuilder: Bool { variety.localizedCaseInsensitiveCompare("Beleger") == .orderedSame }
+    private var suggestions: [PizzaNameSuggestion] { PizzaIngredients.suggestions(offers: store.offers) }
+    private var matchingName: PizzaNameSuggestion? { PizzaIngredients.match(variety, in: suggestions) }
+    private var filteredSuggestions: [PizzaNameSuggestion] {
+        let q = PizzaIngredients.folded(variety)
+        return Array(suggestions.filter { q.isEmpty || PizzaIngredients.folded($0.name).contains(q) }.prefix(5))
+    }
     private var presets: [PizzaBuilderPreset] { (try? PizzaBuilderCatalog.presets()) ?? [] }
     private var preset: PizzaBuilderPreset? { presets.first { $0.id == presetID } }
 
     init(offer: PizzaOffer?, asTemplate: Bool = false, initialVariety: String? = nil) {
         original = asTemplate ? nil : offer
-        _variety = State(initialValue: initialVariety ?? offer?.variety ?? "Margherita")
+        let builder = offer?.recipe != nil || initialVariety == "Beleger" || offer?.variety == "Beleger"
+        _isBuilder = State(initialValue: builder)
+        let name = initialVariety ?? offer?.variety ?? "Margherita"
+        _variety = State(initialValue: name == "Beleger" ? "" : name)
         _shop = State(initialValue: asTemplate ? "" : (offer?.shop ?? ""))
         _shape = State(initialValue: offer?.size.shape ?? .round)
         _width = State(initialValue: offer.map { String($0.size.widthCM) } ?? "30")
@@ -60,11 +70,16 @@ struct OfferEditor: View {
         NavigationStack {
             Form {
                 Section("1 · Sorte und Geschäft") {
-                    Image(PizzaCatalog.artwork(for: variety)).resizable().scaledToFit().frame(height: 90).frame(maxWidth: .infinity).accessibilityHidden(true)
+                    Group {
+                        if isBuilder { RecipePizzaView(ingredients: toppings.filter(\.included).map(\.name)).frame(width: 150, height: 150) }
+                        else { Image(PizzaCatalog.artwork(for: variety)).resizable().scaledToFit().frame(height: 90) }
+                    }.frame(maxWidth: .infinity).accessibilityHidden(true)
+                    Toggle("Als Beleger zusammenstellen", isOn: $isBuilder)
                     Menu("Pizzasorte auswählen") {
                         ForEach(PizzaCatalog.varieties, id: \.self) { name in Button(name) { variety = name } }
                     }
-                    TextField("Sorte, z. B. Margherita oder Beleger", text: $variety)
+                    TextField(isBuilder ? "Name deiner Pizza, z. B. Hawaii" : "Sorte, z. B. Margherita", text: $variety)
+                    if isBuilder { nameSuggestions }
                     TextField("Geschäft (Pflichtfeld)", text: $shop)
                     if isBuilder {
                         Text("Ein Beleger startet mit einer Margherita. Wähle die Zutaten und trage die jeweiligen Aufpreise ein.").font(.footnote).foregroundStyle(PizzaTheme.muted)
@@ -92,11 +107,12 @@ struct OfferEditor: View {
                     else { width = value == .round ? "30" : "40"; height = value == .round ? "0" : "60" }
                 }
                 .onChange(of: presetID) { _, id in if let preset = presets.first(where: { $0.id == id }) { apply(preset) } }
-                .onChange(of: variety) { old, new in
-                    if old.localizedCaseInsensitiveCompare("Beleger") == .orderedSame && new.localizedCaseInsensitiveCompare("Beleger") != .orderedSame {
-                        if let recipe = try? recipeValue() { price = Self.priceInput(recipe.priceCents) }
-                        presetID = ""
-                    }
+                .onChange(of: variety) { _, _ in
+                    if isBuilder, let match = matchingName, match.hasRecipe { selectIngredients(match.ingredients) }
+                }
+                .onChange(of: isBuilder) { old, new in
+                    if new, let match = matchingName, match.hasRecipe { selectIngredients(match.ingredients) }
+                    if old && !new, let recipe = try? recipeValue() { price = Self.priceInput(recipe.priceCents); presetID = "" }
                 }
                 .navigationTitle(original == nil ? "Neues Angebot" : "Angebot bearbeiten")
                 .toolbar {
@@ -112,6 +128,37 @@ struct OfferEditor: View {
         #if os(macOS)
         .frame(width: 600, height: 720)
         #endif
+    }
+    private var nameSuggestions: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Der Name wird mit bekannten Sorten und deinen gespeicherten Rezepten abgeglichen. Bei einem Treffer werden die passenden Beläge ausgewählt. Die Aufpreise stammen weiter vom gewählten Anbieter oder von dir.").font(.footnote).foregroundStyle(PizzaTheme.muted)
+            ForEach(filteredSuggestions) { suggestion in
+                Button { variety = suggestion.name; if suggestion.hasRecipe { selectIngredients(suggestion.ingredients) } } label: {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(suggestion.name)
+                        Text(!suggestion.hasRecipe ? "Name vorhanden, Beläge selbst auswählen" : suggestion.ingredients.isEmpty ? "Margherita-Basis" : suggestion.ingredients.joined(separator: ", ")).font(.caption).foregroundStyle(PizzaTheme.muted)
+                    }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+                }.buttonStyle(.plain)
+            }
+            if let match = matchingName {
+                let count = store.offers.filter { PizzaIngredients.folded($0.variety) == PizzaIngredients.folded(match.name) }.count
+                Text("Passend zu \(match.name), \(count) gespeicherte Angebote mit diesem Namen. Im Sortenfilter kannst du sie zusammen vergleichen. Beläge bitte mit der Speisekarte abgleichen.").font(.footnote).foregroundStyle(PizzaTheme.muted)
+            }
+            Text("Beleger bleiben als selbst zusammengestellt gekennzeichnet. Die Vorschau zeigt die gewählten Zutaten symbolisch. Saucen werden obenauf verteilt. Mengen und Qualität werden nicht bewertet.").font(.caption).foregroundStyle(PizzaTheme.muted)
+        }
+    }
+    private func selectIngredients(_ names: [String]) {
+        let old = toppings
+        for index in toppings.indices { toppings[index].included = false }
+        var selected = Set<String>()
+        for name in names {
+            let key = PizzaIngredients.key(name)
+            guard selected.insert(key).inserted else { continue }
+            let matches = old.indices.filter { PizzaIngredients.key(old[$0].name) == key }
+            if let index = matches.first(where: { old[$0].included }) ?? matches.first(where: { !old[$0].price.isEmpty }) ?? matches.first {
+                toppings[index].included = true
+            } else { toppings.append(ToppingDraft(name: name, price: "", included: true, custom: true)) }
+        }
     }
     private var sizeSection: some View {
         Section("2 · Größe in Zentimetern") {
@@ -144,17 +191,28 @@ struct OfferEditor: View {
     }
     private var toppingSection: some View {
         Section("4 · Beläge und Aufpreise") {
-            ForEach($toppings) { $topping in
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .top), count: ingredientWidth >= 500 ? 2 : 1), alignment: .leading, spacing: 12) {
+              ForEach($toppings) { $topping in
                 VStack(alignment: .leading, spacing: 8) {
-                    Toggle(topping.name.isEmpty ? "Eigene Zutat" : topping.name, isOn: $topping.included)
+                    Toggle(isOn: $topping.included) {
+                        HStack(spacing: 10) {
+                            IngredientSymbol(name: topping.name).frame(width: 30, height: 30).accessibilityHidden(true)
+                            Text(topping.name.isEmpty ? "Eigene Zutat" : topping.name)
+                        }
+                    }
                     if topping.custom { TextField("Name der Zutat", text: $topping.name) }
                     if topping.included { measurementField("Aufpreis (€)", text: $topping.price) }
-                }.padding(.vertical, 4)
-            }
+                }.padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .background(PizzaTheme.surface, in: RoundedRectangle(cornerRadius: 12))
+                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(PizzaTheme.border.opacity(0.5)))
+              }
+            }.background(GeometryReader { proxy in
+                Color.clear.onAppear { ingredientWidth = proxy.size.width }.onChange(of: proxy.size.width) { _, value in ingredientWidth = value }
+            })
             Button("Eigene Zutat hinzufügen", systemImage: "plus.circle") {
                 toppings.append(ToppingDraft(name: "", price: "", included: true, custom: true))
             }.disabled(toppings.count >= 50)
-            Text("Pro Zutat gilt der eingegebene Aufpreis einmal pro Pizza. Die Summe wird später mit der Stückzahl multipliziert. Vorlagen verwenden Menüpreise, Kombinationen werden daraus berechnet. Beim Vorlagenwechsel bleiben nur gleich benannte, verfügbare Beläge ausgewählt.").font(.footnote).foregroundStyle(PizzaTheme.muted)
+            Text("Pro Zutat gilt der eingegebene Aufpreis einmal pro Pizza. Die Summe wird später mit der Stückzahl multipliziert. Vorlagen verwenden Menüpreise, Kombinationen werden daraus berechnet. Beim Vorlagenwechsel bleiben die gewählten Zutaten erhalten. Fehlt eine Zutat in der Vorlage, trägst du ihren Aufpreis selbst ein.").font(.footnote).foregroundStyle(PizzaTheme.muted)
         }
     }
     private var sizePresets: some View {
@@ -175,10 +233,13 @@ struct OfferEditor: View {
             #endif
     }
     private func apply(_ preset: PizzaBuilderPreset) {
-        let selected = Set(toppings.filter(\.included).map(\.name))
+        let selected = toppings.filter(\.included).map(\.name)
         shape = preset.size.shape; width = String(preset.size.widthCM); height = String(preset.size.heightCM)
         shop = preset.shop; price = Self.priceInput(preset.basePriceCents)
-        toppings = preset.toppings.map { ToppingDraft(name: $0.name, price: Self.priceInput($0.priceCents), included: selected.contains($0.name)) }
+        toppings = preset.toppings.map { topping in ToppingDraft(name: topping.name, price: Self.priceInput(topping.priceCents), included: selected.contains { PizzaIngredients.key($0) == PizzaIngredients.key(topping.name) }) }
+        for name in selected where !toppings.contains(where: { PizzaIngredients.key($0.name) == PizzaIngredients.key(name) }) {
+            toppings.append(ToppingDraft(name: name, price: "", included: true, custom: true))
+        }
     }
     private func makeOffer() throws -> PizzaOffer {
         let size = try sizeValue(), recipe = isBuilder ? try recipeValue() : nil
@@ -186,7 +247,7 @@ struct OfferEditor: View {
         let sourced = isBuilder && preset?.shop == shop
         let unchangedSource = sourced && size == preset?.size && recipe?.basePriceCents == preset?.basePriceCents
             && (recipe?.toppings.allSatisfy { topping in preset?.toppings.contains(topping) == true } ?? false)
-        let offer = try PizzaOffer(id: original?.id ?? UUID(), variety: variety, shop: shop, size: size, priceCents: cents,
+        let offer = try PizzaOffer(id: original?.id ?? UUID(), variety: (isBuilder ? matchingName?.name : nil) ?? variety, shop: shop, size: size, priceCents: cents,
             isExample: original?.isExample == true || sourced, exampleSnapshot: unchangedSource ? PizzaBuilderCatalog.snapshotDate : nil,
             isFavorite: original?.isFavorite ?? false, recipe: recipe)
         if let original, original.variety == offer.variety, original.shop == offer.shop, original.size == offer.size,

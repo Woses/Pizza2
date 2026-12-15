@@ -11,6 +11,10 @@ struct Catalog: Encodable {
     let examples: [PizzaOffer]
     let vectors: [Vector]
     let builderPresets: [PizzaBuilderPreset]
+    let sauceStyles: [String: PizzaSauceStyle]
+    let sauceDrizzle: [[Double]]
+    let ingredientArtwork: [String: PizzaIngredientArtwork]
+    let nameSuggestions: [PizzaNameSuggestion]
     let builderSnapshot: String
 }
 struct Vector: Encodable {
@@ -53,7 +57,7 @@ let vectors = try ([24.0, 26, 28, 28.5, 30, 32, 34, 36, 40, 45, 48].map {
 let artwork = Dictionary(uniqueKeysWithValues: PizzaCatalog.varieties.map { ($0, PizzaCatalog.artwork(for: $0)) })
 let catalog = Catalog(snapshotDate: PizzaExamples.snapshotDate, diameters: PizzaCatalog.diameters,
                       varieties: PizzaCatalog.varieties, artwork: artwork, examples: examples, vectors: vectors,
-                      builderPresets: try PizzaBuilderCatalog.presets(), builderSnapshot: PizzaBuilderCatalog.snapshotDate)
+                      builderPresets: try PizzaBuilderCatalog.presets(), sauceStyles: PizzaSauces.styles, sauceDrizzle: PizzaSauces.drizzle, ingredientArtwork: PizzaIngredientArt.items, nameSuggestions: PizzaIngredients.suggestions, builderSnapshot: PizzaBuilderCatalog.snapshotDate)
 let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
 let destination = URL(fileURLWithPath: CommandLine.arguments.dropFirst().first ?? "web/data/catalog.json")
 try encoder.encode(catalog).write(to: destination, options: .atomic)

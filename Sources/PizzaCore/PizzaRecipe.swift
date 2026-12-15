@@ -43,7 +43,7 @@ public struct PizzaBuilderPreset: Identifiable, Encodable, Sendable {
 }
 public enum PizzaBuilderCatalog {
     public static let snapshotDate = "15.12.2026"
-    public static let suggestedToppings = ["Salami", "Schinken", "Champignons", "Brokkoli", "Paprika", "Zwiebeln", "Spinat", "Mais", "Hähnchenbrustfilet", "Sauce Hollandaise", "Extra Käse"]
+    public static let suggestedToppings = ["Ananas", "Krabben", "Thunfisch", "BBQ-Sauce", "Knoblauchsauce", "Salami", "Schinken", "Champignons", "Brokkoli", "Paprika", "Zwiebeln", "Spinat", "Mais", "Hähnchenbrustfilet", "Sauce Hollandaise", "Extra Käse"]
     public static func presets() throws -> [PizzaBuilderPreset] {
         let regular = ["Brokkoli", "Champignons", "Paprika", "Zwiebeln", "Spinat", "Mais", "Putensalami", "Putenschinken", "Thunfisch"]
         let premium = ["Extra Käse", "Hähnchenbrustfilet", "Krabben"]

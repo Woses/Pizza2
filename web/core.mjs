@@ -133,3 +133,33 @@ export class Library {
   }
   undoChange() { if (this.undo !== null) this.save(this.undo); }
 }
+
+export const ingredientFold = text => String(text).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim().replaceAll('hollandiase','hollandaise').replaceAll('brookoli','brokkoli');
+export function ingredientKey(name) {
+  const n=ingredientFold(name);
+  if(n.includes('bbq')||n.includes('barbecue'))return 'bbq';if(n.includes('knoblauchsauce')||n.includes('knoblauch sauce')||n.includes('aioli'))return 'garlic';
+  if(n.includes('gorgonzola'))return 'gorgonzola';if(n.includes('mozzarella'))return 'mozzarella';
+  for(const [key,words] of [['chicken',['hahnchen','chicken']],['ham',['schinken','prosciutto']],['salami',['salami','sucuk']],['mushroom',['champignon','pilz','funghi']],['broccoli',['brokkoli']],['pineapple',['ananas']],['hollandaise',['hollandaise']],['pepper',['paprika']],['onion',['zwiebel']],['spinach',['spinat','spinaci']],['tuna',['thunfisch','tonno']],['shrimp',['krabbe','scampi','garnele']],['cheese',['kase','mozzarella','gorgonzola']],['corn',['mais']]])if(words.some(w=>n.includes(w)))return key;
+  return n;
+}
+export function nameSuggestions(defaults, offers) {
+  const result=new Map(defaults.map(s=>[ingredientFold(s.name),s]));
+  for(const o of offers)if(o.recipe&&ingredientFold(o.variety)!=='beleger')result.set(ingredientFold(o.variety),{name:o.variety,ingredients:o.recipe.toppings.map(t=>t.name)});
+  for(const o of offers)if(ingredientFold(o.variety)!=='beleger'&&!result.has(ingredientFold(o.variety)))result.set(ingredientFold(o.variety),{name:o.variety,ingredients:[],hasRecipe:false});
+  return [...result.values()];
+}
+export const matchPizzaName = (name,suggestions) => suggestions.find(s=>ingredientFold(s.name)===ingredientFold(name));
+export function selectRecipeIngredients(drafts,names) {
+  const keys=new Set(names.map(ingredientKey)),result=drafts.map(t=>({...t,included:false}));
+  for(const name of names){
+    const key=ingredientKey(name);if(!keys.has(key))continue;keys.delete(key);
+    const matches=drafts.map((t,i)=>({t,i})).filter(({t})=>ingredientKey(t.name)===key);
+    const chosen=matches.find(({t})=>t.included)??matches.find(({t})=>t.price!=='')??matches[0];
+    if(chosen)result[chosen.i].included=true;else result.push({name,price:'',included:true,custom:true});
+  }
+  return result;
+}
+export function applyRecipePreset(drafts,preset) {
+  const selected=drafts.filter(t=>t.included).map(t=>t.name);
+  return selectRecipeIngredients(preset.toppings.map(t=>({name:t.name,price:(t.priceCents/100).toFixed(2).replace('.',','),included:false})),selected);
+}

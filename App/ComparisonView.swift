@@ -260,7 +260,7 @@ struct ComparisonView: View {
             Text(PizzaFormat.unitPrice(offer.eurosPerDM2))
                 .font(.system(size: 36, weight: .bold, design: .rounded)).minimumScaleFactor(0.6).lineLimit(1)
             Text("\(offer.variety) · \(offer.shop) · \(offer.size.label)")
-            if let recipe = offer.recipe { Text(recipe.summary).font(.subheadline) }
+            if let recipe = offer.recipe { Text("Beleger · selbst zusammengestellt").font(.caption.bold()); Text(recipe.summary).font(.subheadline) }
             Text("Gesamtpreis \(PizzaFormat.money(offer.priceEUR)) für \(PizzaFormat.number(offer.size.areaDM2, digits: 2)) dm²")
                 .font(.subheadline)
             if Set(ranked.map(\.variety)).count > 1 {
@@ -276,7 +276,7 @@ struct ComparisonView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
                 VStack(spacing: 4) {
-                    Image(PizzaCatalog.artwork(for: offer.variety)).resizable().scaledToFit().frame(width: 64, height: 64).accessibilityHidden(true)
+                    Group { if let recipe = offer.recipe { RecipePizzaView(ingredients: recipe.toppings.map(\.name)) } else { Image(PizzaCatalog.artwork(for: offer.variety)).resizable().scaledToFit() } }.frame(width: 64, height: 64).accessibilityHidden(true)
                     Text(String(format: "%02d", rank)).font(.caption.monospaced().bold()).foregroundStyle(PizzaTheme.muted)
                 }
                 VStack(alignment: .leading, spacing: 4) {
@@ -314,7 +314,7 @@ struct ComparisonView: View {
                 HStack { metrics(offer); Spacer(); unitPrice(offer) }
                 VStack(alignment: .leading, spacing: 10) { metrics(offer); unitPrice(offer) }
             }
-            if let recipe = offer.recipe { Text(recipe.summary).font(.footnote).foregroundStyle(PizzaTheme.muted) }
+            if let recipe = offer.recipe { Text("Beleger · selbst zusammengestellt").font(.caption.bold()); Text(recipe.summary).font(.footnote).foregroundStyle(PizzaTheme.muted) }
             if offer.eurosPerDM2 > best.eurosPerDM2 {
                 Text("\(PizzaFormat.number((offer.eurosPerDM2 / best.eurosPerDM2 - 1) * 100)) % teurer pro dm² als das beste Angebot")
                     .font(.caption).foregroundStyle(PizzaTheme.muted)

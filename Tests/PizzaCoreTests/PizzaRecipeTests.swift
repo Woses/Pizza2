@@ -38,4 +38,27 @@ final class PizzaRecipeTests: XCTestCase {
         XCTAssertEqual(h32.basePriceCents, 850)
         XCTAssertEqual(h32.toppings.first { $0.name == "Hähnchenbrust" }?.priceCents, 200)
     }
+    func testNamedRecipesMatchTyposAndKeepIngredientIdentity() throws {
+        let match = try XCTUnwrap(PizzaIngredients.match("Hähnchen Brookoli Hollandiase", in: PizzaIngredients.suggestions))
+        XCTAssertEqual(match.name, PizzaCatalog.chicken)
+        XCTAssertEqual(match.ingredients, ["Hähnchenbrustfilet", "Brokkoli", "Sauce Hollandaise"])
+        XCTAssertEqual(PizzaIngredients.match(" hawaii ", in: PizzaIngredients.suggestions)?.ingredients, ["Ananas", "Schinken"])
+        XCTAssertEqual(PizzaIngredients.key("Hähnchenbrust"), PizzaIngredients.key("Hähnchenbrustfilet"))
+        XCTAssertEqual(PizzaIngredients.key("Putenschinken"), PizzaIngredients.key("Schinken"))
+        XCTAssertNotEqual(PizzaIngredients.key("Gorgonzola"), PizzaIngredients.key("Extra Käse"))
+        XCTAssertNil(PizzaIngredients.match("Meine Überraschung", in: PizzaIngredients.suggestions))
+        XCTAssertEqual(PizzaIngredients.key("BBQ-Sauce"), "bbq")
+        XCTAssertEqual(PizzaIngredients.key("Knoblauch-Sauce"), "garlic")
+        XCTAssertEqual(PizzaIngredients.key("Sauce Hollandaise"), "hollandaise")
+        XCTAssertEqual(PizzaSauces.styles.count, 3)
+    }
+    func testOwnNamedRecipeOverridesSuggestionWithoutCopyingPrices() throws {
+        let recipe = try PizzaRecipe(basePriceCents: 500, toppings: [PizzaTopping(name: "Ananas", priceCents: 90)])
+        let offer = try PizzaOffer(variety: "Hawaii", shop: "Eigener Laden", size: PizzaSize(shape: .round, widthCM: 30), priceCents: 590, recipe: recipe)
+        let suggestions = PizzaIngredients.suggestions(offers: [offer])
+        XCTAssertEqual(suggestions.filter { $0.name == "Hawaii" }.count, 1)
+        XCTAssertEqual(PizzaIngredients.match("Hawaii", in: suggestions)?.ingredients, ["Ananas"])
+        XCTAssertEqual(try PizzaBackup.decode(PizzaBackup(offers: [offer]).data()).offers.first?.variety, "Hawaii")
+    }
+
 }

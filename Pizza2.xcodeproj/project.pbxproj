@@ -16,6 +16,8 @@
 		2D74EB32D29E0CBB93CB6FB3 /* PizzaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0CCE9B0361CF8366DF0CBD0E /* PizzaCore */; };
 		31BBE0F46152B5B20942436C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A296596C169FFB878DE167AF /* PrivacyInfo.xcprivacy */; };
 		355C7890157FF6FBF2E5F399 /* PizzaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3580649CB43CC7FDF1C6A1C4 /* PizzaApp.swift */; };
+		4022D1183B768013CF149796 /* RecipePizzaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65E1A105D4B9CF2EB3706834 /* RecipePizzaView.swift */; };
+		492FF570C885625AB2774528 /* RecipePizzaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65E1A105D4B9CF2EB3706834 /* RecipePizzaView.swift */; };
 		49578EC1FF8D3F33E83A7151 /* Pizza2-Watch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 830774312BAA734077CDA393 /* Pizza2-Watch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		616F2B738BD5FCC899DD48CC /* OfferEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CC5FD4114CE78BE2CA0130C /* OfferEditor.swift */; };
 		650C4F8FE256A75B9E8DF42E /* PizzaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3A781D640E31F2827D4D1D06 /* PizzaCore */; };
@@ -63,6 +65,7 @@
 		3C2C8CB14991EEBD53F8FCB2 /* Pizza2-Mac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Pizza2-Mac.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3CC5FD4114CE78BE2CA0130C /* OfferEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfferEditor.swift; sourceTree = "<group>"; };
 		58C98E03191D2DF7872238E3 /* DirectComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectComparisonView.swift; sourceTree = "<group>"; };
+		65E1A105D4B9CF2EB3706834 /* RecipePizzaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipePizzaView.swift; sourceTree = "<group>"; };
 		830774312BAA734077CDA393 /* Pizza2-Watch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Pizza2-Watch.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		8364A2CD476E530CC7233D27 /* DataManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataManagementView.swift; sourceTree = "<group>"; };
 		885E1BC1EBC603BDC723294A /* PizzaWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PizzaWatchApp.swift; sourceTree = "<group>"; };
@@ -147,6 +150,7 @@
 				58C98E03191D2DF7872238E3 /* DirectComparisonView.swift */,
 				3CC5FD4114CE78BE2CA0130C /* OfferEditor.swift */,
 				3580649CB43CC7FDF1C6A1C4 /* PizzaApp.swift */,
+				65E1A105D4B9CF2EB3706834 /* RecipePizzaView.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -305,6 +309,7 @@
 				262EADB119ECE4011F965289 /* DirectComparisonView.swift in Sources */,
 				616F2B738BD5FCC899DD48CC /* OfferEditor.swift in Sources */,
 				355C7890157FF6FBF2E5F399 /* PizzaApp.swift in Sources */,
+				492FF570C885625AB2774528 /* RecipePizzaView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -325,6 +330,7 @@
 				9CC2A5C6FE4635E3323F5083 /* DirectComparisonView.swift in Sources */,
 				D0A75BEBC270FE6670EE5E02 /* OfferEditor.swift in Sources */,
 				1EAAC8ED546A952C56C82165 /* PizzaApp.swift in Sources */,
+				4022D1183B768013CF149796 /* RecipePizzaView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -449,7 +455,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -473,7 +479,7 @@
 				INFOPLIST_KEY_CFBundleName = "Pizza²";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -535,7 +541,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -553,7 +559,7 @@
 				INFOPLIST_KEY_CFBundleName = "Pizza²";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

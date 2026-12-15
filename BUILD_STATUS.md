@@ -1,15 +1,17 @@
-# Verifikation für Version 1.1
+# Verifikation für Version 1.2
 
 Stand: 15. Dezember 2026, Xcode 26.3, macOS Sequoia auf Intel.
 
 | Prüfung | Nachweis |
 | --- | --- |
-| `swift test` | 29 Tests, 0 Fehler |
+| `swift test` | 31 Tests, 0 Fehler |
+| Neue iPhone-Vorschau | Hawaii, Hähnchen/Brokkoli mit Saucenebene und automatische Namensauswahl visuell geprüft; zwei Zutatenspalten im Querformat bestätigt |
+| Neue Web-Vorschau | Hawaii mit Ananas und Schinken sowie Hähnchen/Brokkoli mit darüber verteilter Hollandaise visuell geprüft; zwei Zutatenspalten mit Symbolen und automatischer Auswahl bestätigt |
 | Web-Beleger im Safari | 28 cm, 6,90 € Basis + 1 € Brokkoli + 2 € Hähnchen = 9,90 €, 1,61 €/dm², erfolgreich gespeichert |
 | Schmales Weblayout | Bei 390 CSS-Pixeln visuell geprüft, einspaltig und ohne seitlichen Inhaltsüberlauf |
-| Web-Rechnung und Speicherung | 18 Node-Tests, 0 Fehler |
+| Web-Rechnung und Speicherung | 20 Node-Tests, 0 Fehler |
 | Web-zu-Swift-Import | Beleger mit Basis und zwei Zutaten als JSON exportiert und vom nativen Decoder mit 990 Cent bestätigt |
-| Watch-Icon | Auf Watch SE 3, 40 mm, in der App-Liste sichtbar bestätigt; Version 1.1.0, Build 2 |
+| Watch-Icon | Auf Watch SE 3, 40 mm, in der App-Liste sichtbar bestätigt; Version 1.2.0, Build 2 |
 | iPhone-Beleger | Auf iPhone 16e, iOS 26.2, Einstieg, Preisvorlage, Größenwahl und zwei Zutaten bedient; Ergebnis 9,90 € und 1,61 €/dm² visuell bestätigt |
 | iPhone-Kontrast | Beschriftung der Akzentschaltflächen nach Korrektur des Alpha-Werts sichtbar geprüft |
 | Native Mac-App | Lokal signierter Build erfolgreich |

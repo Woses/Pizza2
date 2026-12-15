@@ -1,3 +1,4 @@
+import {matchPizzaName,nameSuggestions,selectRecipeIngredients,applyRecipePreset,ingredientKey} from '../core.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -45,4 +46,30 @@ test('Beleger presets preserve actual size-specific menu charges without invente
  assert.equal(g24.basePriceCents,450);assert.equal(g40.basePriceCents,1390);
  assert.equal(g24.toppings.find(t=>t.name==='Brokkoli').priceCents,75);assert.equal(g40.toppings.find(t=>t.name==='Brokkoli').priceCents,200);
  assert.equal(g24.toppings.some(t=>t.name==='Sauce Hollandaise'),false);
+});
+
+
+test('names match known recipes and common spelling mistakes, own recipe names take precedence', () => {
+  const defaults=catalog.nameSuggestions;
+  assert.deepEqual(matchPizzaName(' hawaii ',defaults).ingredients,['Ananas','Schinken']);
+  assert.equal(matchPizzaName('Hähnchen Brookoli Hollandiase',defaults).name,'Hähnchen Brokkoli Hollandaise');
+  assert.equal(matchPizzaName('Meine Überraschung',defaults),undefined);
+  const offer={...catalog.examples[0],variety:'Hawaii',recipe:{basePriceCents:500,toppings:[{name:'Ananas',priceCents:90}]},priceCents:590};
+  assert.deepEqual(matchPizzaName('Hawaii',nameSuggestions(defaults,[offer])).ingredients,['Ananas']);
+});
+test('ingredient suggestions select one alias and keep missing toppings unpriced across business changes', () => {
+  const drafts=[{name:'Hähnchenbrust',price:'2,00',included:true},{name:'Hähnchenbrustfilet',price:'',included:false},{name:'Salami',price:'1',included:true}];
+  const selected=selectRecipeIngredients(drafts,['Hähnchenbrustfilet','Brokkoli','Sauce Hollandaise']);
+  assert.equal(selected.filter(t=>t.included&&ingredientKey(t.name)==='chicken').length,1);
+  assert.equal(selected.find(t=>t.name==='Salami').included,false);
+  const next=applyRecipePreset(selected,catalog.builderPresets.find(p=>p.id==='g-28'));
+  assert.equal(next.find(t=>t.name==='Hähnchenbrustfilet').price,'2,00');
+  assert.equal(next.find(t=>t.name==='Sauce Hollandaise').price,'');
+  assert.equal(next.find(t=>t.name==='Sauce Hollandaise').included,true);
+  const hawaii=applyRecipePreset(selectRecipeIngredients([],['Ananas','Schinken']),catalog.builderPresets[0]);
+  assert.equal(hawaii.find(t=>t.name==='Putenschinken').included,true);
+  assert.equal(hawaii.find(t=>t.name==='Ananas').price,'');
+  assert.notEqual(ingredientKey('Gorgonzola'),ingredientKey('Extra Käse'));
+  assert.equal(ingredientKey('BBQ-Sauce'),'bbq');assert.equal(ingredientKey('Knoblauch-Sauce'),'garlic');assert.equal(ingredientKey('Sauce Hollandaise'),'hollandaise');
+  assert.equal(Object.keys(catalog.sauceStyles).length,3);
 });

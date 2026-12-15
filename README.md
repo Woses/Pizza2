@@ -24,7 +24,7 @@ Eine Pizza mit 30 cm Durchmesser hat etwa 7,07 dm². Bei 9 € ergibt das **1,27
 
 - Runde Pizzen und rechteckige Bleche mit Voreinstellungen und eigenen Maßen.
 - Klassische Sorten, Hähnchen mit Brokkoli und Hollandaise sowie eigene Sorten und Geschäfte.
-- **Beleger:** Margherita als Basis, Zutaten auswählen, Aufpreise eingeben und den Gesamtpreis vergleichen. Recherchierte Vorlagen zeigen unterschiedliche Preise nach Anbieter und Größe. Eigene Zutaten und kostenlose Extras sind möglich.
+- **Beleger:** Margherita als Basis, Zutaten auswählen, Aufpreise eingeben und den Gesamtpreis vergleichen. Recherchierte Vorlagen zeigen unterschiedliche Preise nach Anbieter und Größe. Eigene Zutaten und kostenlose Extras sind möglich. Namen wie Hawaii oder Hähnchen Brokkoli Hollandaise wählen passende Zutaten aus; eigene gespeicherte Rezepte liefern weitere Vorschläge. Der Name bleibt mit fertigen Angeboten vergleichbar, die Kennzeichnung „Beleger, selbst zusammengestellt“ bleibt sichtbar. Eine dynamische Vorschau zeigt Zutaten und obenauf verteilte Saucen. Bei ausreichender Breite stehen zwei Zutaten nebeneinander.
 - Suche, Favoriten, Preislimit und Sortierung nach Flächenpreis, Gesamtpreis oder Fläche.
 - Direktvergleich für zwei Angebote, mit Stückzahlen und einmaligen Lieferkosten.
 - Lokale Sicherungen mit Importvorschau, Rückgängig und Wiederherstellung. JSON-Dateien können zwischen Web, iPhone und Mac ausgetauscht werden.

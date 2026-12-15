@@ -30,7 +30,7 @@ struct DirectComparisonView: View {
     }
     private var shareText: String {
         guard let a, let b else { return "Pizza²" }
-        return "Pizza², mein Vergleich\nA: \(first.variety), \(first.shop), \(countA) × \(first.size.label), insgesamt \(PizzaFormat.money(Double(a.totalCents) / 100)), \(PizzaFormat.unitPrice(a.eurosPerDM2))\nB: \(second.variety), \(second.shop), \(countB) × \(second.size.label), insgesamt \(PizzaFormat.money(Double(b.totalCents) / 100)), \(PizzaFormat.unitPrice(b.eurosPerDM2))\n\(resultText)\n\(first.isExample || second.isExample ? "Mit Beispielangeboten, keine Live-Preise.\n" : "")Flächenvergleich ohne Bewertung von Belag, Dicke und Qualität."
+        return "Pizza², mein Vergleich\nA: \(first.variety)\(first.recipe.map { " (Beleger, selbst zusammengestellt; " + $0.summary + ")" } ?? ""), \(first.shop), \(countA) × \(first.size.label), insgesamt \(PizzaFormat.money(Double(a.totalCents) / 100)), \(PizzaFormat.unitPrice(a.eurosPerDM2))\nB: \(second.variety)\(second.recipe.map { " (Beleger, selbst zusammengestellt; " + $0.summary + ")" } ?? ""), \(second.shop), \(countB) × \(second.size.label), insgesamt \(PizzaFormat.money(Double(b.totalCents) / 100)), \(PizzaFormat.unitPrice(b.eurosPerDM2))\n\(resultText)\n\(first.isExample || second.isExample ? "Mit Beispielangeboten, keine Live-Preise.\n" : "")Flächenvergleich ohne Bewertung von Belag, Dicke und Qualität."
     }
 
     var body: some View {
@@ -79,12 +79,12 @@ struct DirectComparisonView: View {
     private func orderCard(_ offer: PizzaOffer, name: String, count: Binding<Int>, delivery: Binding<String>, order: PizzaOrder?) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Image(PizzaCatalog.artwork(for: offer.variety)).resizable().scaledToFit().frame(width: 56, height: 56).accessibilityHidden(true)
+                Group { if let recipe = offer.recipe { RecipePizzaView(ingredients: recipe.toppings.map(\.name)) } else { Image(PizzaCatalog.artwork(for: offer.variety)).resizable().scaledToFit() } }.frame(width: 56, height: 56).accessibilityHidden(true)
                 Text("Bestellung \(name)").font(.headline)
             }
             Text(offer.variety).font(.headline)
             Text(offer.shop).foregroundStyle(PizzaTheme.muted)
-            if let recipe = offer.recipe { Text(recipe.summary).font(.footnote).foregroundStyle(PizzaTheme.muted) }
+            if let recipe = offer.recipe { Text("Beleger · selbst zusammengestellt").font(.caption.bold()); Text(recipe.summary).font(.footnote).foregroundStyle(PizzaTheme.muted) }
             if offer.isExample {
                 Text(offer.exampleSnapshot.map { "Beispiel · Abruf \($0)" } ?? "Beispiel · eigene Werte")
                     .font(.caption).foregroundStyle(PizzaTheme.muted)
