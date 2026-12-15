@@ -27,7 +27,7 @@ public enum PizzaIngredientGlyphs {
             L("M 32 20 Q 43 51 59 85 M 39 39 L 50 27 M 47 58 L 61 43 M 42 46 L 28 39 M 53 72 L 35 62", "none", stroke: "#a4c952", width: 3)
         ]),
         "mushroom": .init([
-            L("M 10 57 C 1 39 21 10 49 10 C 76 9 98 32 91 52 Q 88 66 74 64 L 65 60 L 70 82 Q 73 91 62 94 L 47 96 Q 36 97 33 87 L 28 62 Q 18 68 10 57 Z", "#ffddb0", "#edbd8b", stroke: "#713e20", width: 5),
+            L("M 10 57 C 1 39 21 10 49 10 C 76 9 98 32 91 52 Q 88 66 74 64 L 61 60 L 66 82 Q 68 91 60 94 L 49 96 Q 41 97 38 87 L 33 62 Q 18 68 10 57 Z", "#ffddb0", "#edbd8b", stroke: "#713e20", width: 5),
             L("M 21 51 C 19 44 29 39 38 41 L 36 53 Q 26 58 21 51 Z M 59 40 C 70 36 81 43 79 50 Q 77 57 67 51 L 64 47 Z", "#713e20", stroke: "#713e20", width: 2)
         ]),
         "broccoli": .init([
