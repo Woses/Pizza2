@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123e2f">
+  <meta name="description" content="Pizza² vergleicht runde Pizzen und Bleche nach Euro pro Quadratdezimeter. Finde die passende Größe, vergleiche Geschäfte und sichere deine Angebote lokal.">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+  <title>Pizza² · Mehr Pizza fürs Geld</title>
+  <link rel="icon" href="./assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Zum Vergleich</a>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Pizza² Startseite"><img src="./assets/PizzaLogo.png" alt="" width="40" height="40"><span>Pizza<sup>2</sup></span></a>
+    <nav aria-label="App-Aktionen"><button id="open-data" class="icon-button" aria-label="Daten und Hilfe" title="Daten & Hilfe">⚙<span class="desktop-only"> Daten & Hilfe</span></button><button id="new-offer" class="primary"><span aria-hidden="true">＋</span> Angebot</button></nav>
+  </div></header>
+  <main id="content" tabindex="-1">
+    <section class="intro"><img src="./assets/PizzaLogo.png" alt="" width="92" height="92"><div><p class="eyebrow">PIZZA², AUCH IM WEB</p><h1>Mehr Pizza fürs Geld.</h1><p>Rund oder Blech? Vergleich den Preis pro dm².</p></div></section>
+    <div id="storage-warning" class="notice warning" hidden></div>
+    <section id="welcome" class="panel welcome" hidden><img src="./assets/PizzaLogo.png" alt="" width="128" height="128"><h2>Was kostet deine Lieblingspizza?</h2><p>Trag Sorte, Geschäft, Größe und Preis ein. Pizza² zeigt dir, wo du die meiste Fläche für dein Geld bekommst.</p><div class="button-row"><button class="primary" data-action="new">Erstes Angebot hinzufügen</button><button data-action="examples">Mit Beispielpreisen ausprobieren</button><button data-action="builder">Beleger zusammenstellen</button></div></section>
+    <section id="filters" class="panel filters" aria-labelledby="filter-heading" hidden>
+      <div class="section-title"><h2 id="filter-heading">Finde deine Pizza</h2><button class="quiet" id="reset-filters">Zurücksetzen</button></div>
+      <label class="search-label" for="search">Sorte oder Geschäft suchen</label><input id="search" type="search" placeholder="Zum Beispiel Salami oder dein Lieblingsladen" autocomplete="off">
+      <details id="filter-details"><summary id="filter-summary">Filter und Sortierung</summary><div class="filter-grid">
+        <label>Sorte<select id="variety-filter"></select></label><label>Geschäft<select id="shop-filter"></select></label>
+        <label>Angebote<select id="scope-filter"><option value="all">Alle Angebote</option><option value="own">Eigene Angebote</option><option value="examples">Beispiele</option></select></label>
+        <label>Sortieren nach<select id="sort-filter"><option value="unitPrice">Flächenpreis</option><option value="totalPrice">Gesamtpreis</option><option value="area">Größte Fläche</option></select></label>
+        <label>Max. Gesamtpreis (€)<input id="budget-filter" type="text" inputmode="decimal" placeholder="Ohne Limit"></label>
+        <label class="toggle"><input id="favorite-filter" type="checkbox"><span>Nur Favoriten</span></label>
+      </div><p id="budget-error" class="field-error" hidden></p></details>
+    </section>
+    <section id="best" class="best" aria-label="Günstigster Flächenpreis" hidden></section>
+    <section id="results-section" aria-labelledby="results-heading" hidden><div class="section-title"><h2 id="results-heading">Deine Angebote</h2><span id="result-count" class="muted"></span></div><div id="offers" class="offer-list"></div></section>
+    <footer><p>Markiere zwei Karten für den Direktvergleich mit Stückzahlen und Lieferkosten.</p><p>Die Pizza-Illustrationen sind symbolisch, keine Produktfotos.</p><div class="button-row"><button data-action="builder" class="quiet">Beleger zusammenstellen</button><button data-action="math" class="quiet">So wird gerechnet</button><button data-action="data" class="quiet">Beispiele und Sicherungen</button></div><p class="fine">Deine Angebote bleiben in diesem Browser. Keine Anmeldung, keine Analyse- oder Werbedienste.</p><p class="fine"><a href="./sources.html">Über Pizza² und Beispielquellen</a> · <a href="https://github.com/Woses/Pizza2/releases">Mac-App und Apple-Projekt</a></p></footer>
+  </main>
+  <aside id="selection-bar" aria-label="Vergleichsauswahl" hidden></aside>
+  <div id="status" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="dialog-header"><h2 id="modal-title"></h2><button id="close-dialog" class="icon-button" aria-label="Fenster schließen">✕</button></div><div id="modal-body"></div></dialog>
+  <noscript><p class="notice">Für den Rechner brauchst du JavaScript. Die Mac-App steht in den GitHub-Releases bereit.</p></noscript>
+</body>
+</html>

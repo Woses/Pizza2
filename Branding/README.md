@@ -19,3 +19,5 @@ Beide PNGs wurden mit dem integrierten Bildgenerierungswerkzeug erzeugt, ohne ex
 ## Sortenillustrationen, 14.12.2026
 
 15 einzelne transparente Illustrationen, erstellt mit dem eingebauten Imagegen-Tool. Stilreferenz: Pizza2-Logo-transparent.png. Prompt pro Sorte: „Single centered round pizza directly from above, flat warm outlined style matching reference, golden crust, cheese, eight clearly cut slices, toppings matching variety, transparent background, 85 percent canvas, no text, number, badge or plate.“ Beläge entsprechen den Katalogsorten, Chicken verwendet Hähnchen, Brokkoli und Hollandaise. Assets liegen in Assets.xcassets/Pizza*.imageset. Illustrationen sind symbolisch und kein Nachweis der genauen Restaurantbeläge.
+
+Für watchOS wird ein separates App-Icon-Set `WatchAppIcon` aus dem vorhandenen deckenden Logo erzeugt. Web-PNGs sind verkleinerte Exporte derselben Illustrationen, keine neuen Motive.

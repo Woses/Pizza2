@@ -1,0 +1,16 @@
+{
+  "name": "Pizza² · Mehr Pizza fürs Geld",
+  "short_name": "Pizza²",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ec",
+  "theme_color": "#123e2f",
+  "description": "Pizzagrößen und Geschäfte anhand von Euro pro Quadratdezimeter vergleichen.",
+  "icons": [
+    {"src":"./assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}

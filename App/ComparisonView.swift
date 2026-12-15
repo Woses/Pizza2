@@ -13,19 +13,24 @@ enum PizzaTheme {
     static let onAccent = Color("OnAccent")
 }
 
+private struct OfferEditorRequest: Identifiable {
+    let id = UUID()
+    var offer: PizzaOffer? = nil
+    var asTemplate = false
+    var initialVariety: String? = nil
+}
+
 struct ComparisonView: View {
     @EnvironmentObject private var store: OfferStore
     @State private var variety = ""
     @State private var shop = ""
-    @State private var showEditor = false
-    @State private var editing: PizzaOffer?
+    @State private var editorRequest: OfferEditorRequest?
     @State private var deleting: PizzaOffer?
     @State private var showMath = false
     @State private var query = ""
     @State private var favoritesOnly = false
     @State private var scope: OfferScope = .all
     @State private var budget = ""
-    @State private var asTemplate = false
     @State private var showData = false
     @State private var showDirect = false
     @State private var selectedIDs: [UUID] = []
@@ -52,11 +57,13 @@ struct ComparisonView: View {
                             .accessibilityIdentifier("dataHelp")
                     }
                     ToolbarItem(placement: .primaryAction) {
-                        Button { editing = nil; asTemplate = false; showEditor = true } label: { Label("Angebot hinzufügen", systemImage: "plus") }
-                            .keyboardShortcut("n", modifiers: .command)
+                        Menu {
+                            Button("Angebot hinzufügen") { editorRequest = OfferEditorRequest() }.keyboardShortcut("n", modifiers: .command)
+                            Button("Beleger zusammenstellen") { editorRequest = OfferEditorRequest(initialVariety: "Beleger") }
+                        } label: { Label("Angebot hinzufügen", systemImage: "plus") }
                     }
                 }
-                .sheet(isPresented: $showEditor) { OfferEditor(offer: editing, asTemplate: asTemplate).environmentObject(store) }
+                .sheet(item: $editorRequest) { request in OfferEditor(offer: request.offer, asTemplate: request.asTemplate, initialVariety: request.initialVariety).environmentObject(store) }
                 .sheet(isPresented: $showMath) { CalculationView() }
                 .sheet(isPresented: $showData) { DataManagementView().environmentObject(store) }
                 .sheet(isPresented: $showDirect) { directSheet }
@@ -169,7 +176,8 @@ struct ComparisonView: View {
             Text("Was kostet deine Lieblingspizza?").font(.title2.bold())
             Text("Trag Sorte, Geschäft, Größe und Preis ein. Pizza² zeigt dir, wo du die meiste Fläche für dein Geld bekommst.")
                 .multilineTextAlignment(.center).foregroundStyle(PizzaTheme.muted).frame(maxWidth: 420)
-            Button("Erstes Angebot hinzufügen") { editing = nil; asTemplate = false; showEditor = true }.buttonStyle(.borderedProminent).foregroundStyle(PizzaTheme.onAccent)
+            Button("Erstes Angebot hinzufügen") { editorRequest = OfferEditorRequest() }.buttonStyle(.borderedProminent).foregroundStyle(PizzaTheme.onAccent)
+            Button("Beleger zusammenstellen") { editorRequest = OfferEditorRequest(initialVariety: "Beleger") }
             Button("Mit öffentlichen Preisbeispielen ausprobieren") { store.addExamples() }
         }
         .padding(20).frame(maxWidth: .infinity)
@@ -185,7 +193,7 @@ struct ComparisonView: View {
             HStack {
                 Label("Finde deine Pizza", systemImage: "slider.horizontal.3").font(.headline)
                 Spacer()
-                Button("Zurücksetzen") { resetFilters() }.font(.caption)
+                Button { resetFilters() } label: { Text("Zurücksetzen").font(.caption).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }
             }
             TextField("Sorte oder Geschäft suchen", text: $query).textFieldStyle(.roundedBorder)
                 .accessibilityLabel("Sorte oder Geschäft suchen")
@@ -210,7 +218,7 @@ struct ComparisonView: View {
                         ForEach(OfferSort.allCases) { Text($0.title).tag($0) }
                     }.pickerStyle(.menu)
                 }.padding(.top, 12)
-            } label: { Text(activeFilters == 0 ? "Filter und Sortierung" : "Filter · \(activeFilters) aktiv") }
+            } label: { Text(activeFilters == 0 ? "Filter und Sortierung" : "Filter · \(activeFilters) aktiv").frame(minHeight: 44) }
 
         }.padding(20)
             .background(PizzaTheme.surface, in: RoundedRectangle(cornerRadius: 20))
@@ -252,6 +260,7 @@ struct ComparisonView: View {
             Text(PizzaFormat.unitPrice(offer.eurosPerDM2))
                 .font(.system(size: 36, weight: .bold, design: .rounded)).minimumScaleFactor(0.6).lineLimit(1)
             Text("\(offer.variety) · \(offer.shop) · \(offer.size.label)")
+            if let recipe = offer.recipe { Text(recipe.summary).font(.subheadline) }
             Text("Gesamtpreis \(PizzaFormat.money(offer.priceEUR)) für \(PizzaFormat.number(offer.size.areaDM2, digits: 2)) dm²")
                 .font(.subheadline)
             if Set(ranked.map(\.variety)).count > 1 {
@@ -279,6 +288,7 @@ struct ComparisonView: View {
                 Button { toggleSelection(offer) } label: {
                     Label(selectedIDs.contains(offer.id) ? "Ausgewählt" : "Vergleichen",
                           systemImage: selectedIDs.contains(offer.id) ? "checkmark.circle.fill" : "plus.circle")
+                        .frame(minHeight: 32).contentShape(Rectangle())
                 }.buttonStyle(.bordered).frame(minHeight: 44)
                     .disabled(selectedIDs.count == 2 && !selectedIDs.contains(offer.id))
                     .accessibilityHint("Wähle zwei Angebote für den Direktvergleich.")
@@ -289,10 +299,10 @@ struct ComparisonView: View {
                 }.buttonStyle(.plain).foregroundStyle(PizzaTheme.tomato)
                     .accessibilityLabel(offer.isFavorite ? "Aus Favoriten entfernen" : "Als Favorit merken")
                 Menu {
-                    Button("Als Vorlage verwenden", systemImage: "doc.on.doc") { editing = offer; asTemplate = true; showEditor = true }
-                    Button("Bearbeiten", systemImage: "pencil") { editing = offer; asTemplate = false; showEditor = true }
+                    Button("Als Vorlage verwenden", systemImage: "doc.on.doc") { editorRequest = OfferEditorRequest(offer: offer, asTemplate: true) }
+                    Button("Bearbeiten", systemImage: "pencil") { editorRequest = OfferEditorRequest(offer: offer) }
                     Button("Entfernen", systemImage: "trash", role: .destructive) { deleting = offer }
-                } label: { Image(systemName: "ellipsis.circle").font(.title3) }
+                } label: { Image(systemName: "ellipsis.circle").font(.title3).frame(width: 44, height: 44).contentShape(Rectangle()) }
                     .accessibilityLabel("Aktionen für \(offer.variety), \(offer.shop)")
                     #if os(macOS)
                     .menuStyle(.borderlessButton)
@@ -304,6 +314,7 @@ struct ComparisonView: View {
                 HStack { metrics(offer); Spacer(); unitPrice(offer) }
                 VStack(alignment: .leading, spacing: 10) { metrics(offer); unitPrice(offer) }
             }
+            if let recipe = offer.recipe { Text(recipe.summary).font(.footnote).foregroundStyle(PizzaTheme.muted) }
             if offer.eurosPerDM2 > best.eurosPerDM2 {
                 Text("\(PizzaFormat.number((offer.eurosPerDM2 / best.eurosPerDM2 - 1) * 100)) % teurer pro dm² als das beste Angebot")
                     .font(.caption).foregroundStyle(PizzaTheme.muted)
@@ -339,6 +350,7 @@ struct CalculationView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     Text("Eine gemeinsame Größe: dm²").font(.title2.bold())
                     Text("Ein Quadratdezimeter ist eine Fläche von 10 × 10 cm, also 100 cm².")
+                    Text("Der Durchmesser allein vergleicht keine Flächen. Pro cm² wären die Beträge oft nur etwa 0,01 oder 0,02 €. Mit zum Beispiel 1 bis 2 €/dm² lassen sich Unterschiede leichter einordnen. Außerdem steigen die Preise größerer Pizzen nicht immer im selben Verhältnis wie ihre Fläche. Genau deshalb gibt es diesen gemeinsamen Maßstab.")
                     Group {
                         Text("Runde Pizza").font(.headline)
                         Text("Fläche in dm² = π × (Durchmesser in cm ÷ 2)² ÷ 100").monospaced()

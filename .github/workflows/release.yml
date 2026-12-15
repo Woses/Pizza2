@@ -84,9 +84,9 @@ jobs:
 
           Die Idee entstand 2018/2019 beim Pizzaessen an der Berufsschule, zuerst als Java-Programm und 2019 als persönliche Android-App. Nach Jahren mit dem Taschenrechner folgt jetzt der neue Anlauf für iPhone, Apple Watch und Mac.
 
-          Enthalten sind ein transparentes Pizza²-Logo, 15 Sorten mit passenden Illustrationen und 51 öffentliche Preisbeispiele mit neutralen Geschäftsnamen. Die Beispiele sind gespeicherte Menüpreise mit Abrufdatum, keine Live-Angebote.
+          Enthalten sind ein transparentes Pizza²-Logo, 16 Sorten mit symbolischen Illustrationen und 51 öffentliche Preisbeispiele mit neutralen Geschäftsnamen. Die Beispiele sind gespeicherte Menüpreise mit Abrufdatum, keine Live-Angebote.
 
-          Version 1.0 ergänzt einen Direktvergleich für zwei Angebote mit Stückzahl, einmaligen Lieferkosten und Größenumrissen im selben Maßstab. JSON-Sicherungen lassen sich mit Vorschau übertragen; vorhandene Angebote bleiben geschützt. Rückgängig, automatische Vorsicherung und Wiederherstellung sichern die lokale Liste. Suche, einklappbare Filter, drei Sortierungen, Favoriten, Preislimit und einstellbares helles/dunkles Design erleichtern die Bedienung. Auch die Watch rechnet Stückzahlen und Lieferkosten ein.
+          Neu sind die GitHub-Pages-Web-Version und der Beleger-Baukasten: Margherita als Basis, Zutaten mit eigenen oder recherchierten Aufpreisen und ein vollständiger Preisvergleich. JSON-Sicherungen erhalten die gewählten Beläge und lassen sich zwischen Web und Apple-App übertragen. Die Touch-Flächen und das Watch-App-Symbol wurden überarbeitet.
 
           Downloads:
           * macOS DMG: öffnen und Pizza².app in Programme ziehen. Für Intel und Apple Silicon, ohne kostenpflichtiges Entwicklerkonto nutzbar. Lokal signiert und nicht notarisiert; macOS kann beim ersten Start eine ausdrückliche Freigabe verlangen. Anleitung liegt im DMG.

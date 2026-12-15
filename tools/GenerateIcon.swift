@@ -35,7 +35,11 @@ func render(_ image: NSImage, name: String, pixels: Int, alpha: Bool) throws {
 var images: [[String: String]] = []
 try render(opaque, name: "AppIcon-1024.png", pixels: 1024, alpha: false)
 images.append(["idiom": "universal", "platform": "ios", "size": "1024x1024", "filename": "AppIcon-1024.png"])
-images.append(["idiom": "watch-marketing", "size": "1024x1024", "scale": "1x", "filename": "AppIcon-1024.png"])
+let watchFolder = assets.appendingPathComponent("WatchAppIcon.appiconset")
+try FileManager.default.createDirectory(at: watchFolder, withIntermediateDirectories: true)
+try Data(contentsOf: folder.appendingPathComponent("AppIcon-1024.png")).write(to: watchFolder.appendingPathComponent("WatchIcon-1024.png"))
+let watchContents: [String: Any] = ["images": [["idiom": "universal", "platform": "watchos", "size": "1024x1024", "filename": "WatchIcon-1024.png"]], "info": ["author": "xcode", "version": 1]]
+try JSONSerialization.data(withJSONObject: watchContents, options: [.prettyPrinted, .sortedKeys]).write(to: watchFolder.appendingPathComponent("Contents.json"))
 for size in [16, 32, 128, 256, 512] {
     for scale in [1, 2] {
         let name = "AppIcon-mac-\(size)@\(scale)x.png"

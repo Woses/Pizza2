@@ -1,0 +1,1118 @@
+{
+  "artwork" : {
+    "Beleger" : "PizzaMargherita",
+    "Diavola" : "PizzaDiavola",
+    "Frutti di Mare" : "PizzaFruttiDiMare",
+    "Funghi" : "PizzaFunghi",
+    "Hawaii" : "PizzaHawaii",
+    "Hähnchen Brokkoli Hollandaise" : "PizzaChicken",
+    "Margherita" : "PizzaMargherita",
+    "Napoli" : "PizzaNapoli",
+    "Prosciutto" : "PizzaProsciutto",
+    "Quattro Formaggi" : "PizzaQuattroFormaggi",
+    "Quattro Stagioni" : "PizzaQuattroStagioni",
+    "Salami" : "PizzaSalami",
+    "Spinaci" : "PizzaSpinaci",
+    "Sucuk" : "PizzaSucuk",
+    "Tonno" : "PizzaTonno",
+    "Vegetariana" : "PizzaVegetariana"
+  },
+  "builderPresets" : [
+    {
+      "basePriceCents" : 450,
+      "id" : "g-24",
+      "note" : "Margherita mit Tomatensauce und Käse. Aufpreise hängen von Größe und Zutat ab. Für Hollandaise nennt diese Quelle keinen separaten Zuschlag, bitte einen eigenen Preis ergänzen.",
+      "shop" : "Beispiel Pizzeria G",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "toppings" : [
+        {
+          "name" : "Brokkoli",
+          "priceCents" : 75
+        },
+        {
+          "name" : "Champignons",
+          "priceCents" : 75
+        },
+        {
+          "name" : "Paprika",
+          "priceCents" : 75
+        },
+        {
+          "name" : "Zwiebeln",
+          "priceCents" : 75
+        },
+        {
+          "name" : "Spinat",
+          "priceCents" : 75
+        },
+        {
+          "name" : "Mais",
+          "priceCents" : 75
+        },
+        {
+          "name" : "Putensalami",
+          "priceCents" : 75
+        },
+        {
+          "name" : "Putenschinken",
+          "priceCents" : 75
+        },
+        {
+          "name" : "Thunfisch",
+          "priceCents" : 75
+        },
+        {
+          "name" : "Extra Käse",
+          "priceCents" : 150
+        },
+        {
+          "name" : "Hähnchenbrustfilet",
+          "priceCents" : 150
+        },
+        {
+          "name" : "Krabben",
+          "priceCents" : 150
+        }
+      ]
+    },
+    {
+      "basePriceCents" : 690,
+      "id" : "g-28",
+      "note" : "Margherita mit Tomatensauce und Käse. Aufpreise hängen von Größe und Zutat ab. Für Hollandaise nennt diese Quelle keinen separaten Zuschlag, bitte einen eigenen Preis ergänzen.",
+      "shop" : "Beispiel Pizzeria G",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "toppings" : [
+        {
+          "name" : "Brokkoli",
+          "priceCents" : 100
+        },
+        {
+          "name" : "Champignons",
+          "priceCents" : 100
+        },
+        {
+          "name" : "Paprika",
+          "priceCents" : 100
+        },
+        {
+          "name" : "Zwiebeln",
+          "priceCents" : 100
+        },
+        {
+          "name" : "Spinat",
+          "priceCents" : 100
+        },
+        {
+          "name" : "Mais",
+          "priceCents" : 100
+        },
+        {
+          "name" : "Putensalami",
+          "priceCents" : 100
+        },
+        {
+          "name" : "Putenschinken",
+          "priceCents" : 100
+        },
+        {
+          "name" : "Thunfisch",
+          "priceCents" : 100
+        },
+        {
+          "name" : "Extra Käse",
+          "priceCents" : 200
+        },
+        {
+          "name" : "Hähnchenbrustfilet",
+          "priceCents" : 200
+        },
+        {
+          "name" : "Krabben",
+          "priceCents" : 200
+        }
+      ]
+    },
+    {
+      "basePriceCents" : 1390,
+      "id" : "g-40",
+      "note" : "Margherita mit Tomatensauce und Käse. Aufpreise hängen von Größe und Zutat ab. Für Hollandaise nennt diese Quelle keinen separaten Zuschlag, bitte einen eigenen Preis ergänzen.",
+      "shop" : "Beispiel Pizzeria G",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 40
+      },
+      "toppings" : [
+        {
+          "name" : "Brokkoli",
+          "priceCents" : 200
+        },
+        {
+          "name" : "Champignons",
+          "priceCents" : 200
+        },
+        {
+          "name" : "Paprika",
+          "priceCents" : 200
+        },
+        {
+          "name" : "Zwiebeln",
+          "priceCents" : 200
+        },
+        {
+          "name" : "Spinat",
+          "priceCents" : 200
+        },
+        {
+          "name" : "Mais",
+          "priceCents" : 200
+        },
+        {
+          "name" : "Putensalami",
+          "priceCents" : 200
+        },
+        {
+          "name" : "Putenschinken",
+          "priceCents" : 200
+        },
+        {
+          "name" : "Thunfisch",
+          "priceCents" : 200
+        },
+        {
+          "name" : "Extra Käse",
+          "priceCents" : 400
+        },
+        {
+          "name" : "Hähnchenbrustfilet",
+          "priceCents" : 400
+        },
+        {
+          "name" : "Krabben",
+          "priceCents" : 400
+        }
+      ]
+    },
+    {
+      "basePriceCents" : 850,
+      "id" : "h-32",
+      "note" : "Basis ist die Margherita Deluxe mit Mozzarella laut Karte. Allgemeine Zusatzbeläge kosten 1,50 €, Hähnchen und Gorgonzola 2,00 €. Eine berechnete Kombination ist kein unveränderter Menüartikel.",
+      "shop" : "Beispiel Pizzeria H",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 32
+      },
+      "toppings" : [
+        {
+          "name" : "Rindersalami",
+          "priceCents" : 150
+        },
+        {
+          "name" : "Truthahnschinken",
+          "priceCents" : 150
+        },
+        {
+          "name" : "Champignons",
+          "priceCents" : 150
+        },
+        {
+          "name" : "Brokkoli",
+          "priceCents" : 150
+        },
+        {
+          "name" : "Paprika",
+          "priceCents" : 150
+        },
+        {
+          "name" : "Zwiebeln",
+          "priceCents" : 150
+        },
+        {
+          "name" : "Mais",
+          "priceCents" : 150
+        },
+        {
+          "name" : "Spinat",
+          "priceCents" : 150
+        },
+        {
+          "name" : "Sauce Hollandaise",
+          "priceCents" : 150
+        },
+        {
+          "name" : "Hähnchenbrust",
+          "priceCents" : 200
+        },
+        {
+          "name" : "Gorgonzola",
+          "priceCents" : 200
+        }
+      ]
+    }
+  ],
+  "builderSnapshot" : "15.12.2026",
+  "diameters" : [
+    24,
+    26,
+    28,
+    29,
+    30,
+    32,
+    34,
+    36,
+    40,
+    45,
+    48
+  ],
+  "examples" : [
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "1AD6545C-E7EE-8C4E-ABA8-9B8A38106289",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 690,
+      "shop" : "Beispiel Pizzeria A",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "164681F5-A904-8546-878F-E7D9B66E2AA6",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 890,
+      "shop" : "Beispiel Pizzeria A",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "4C9B816A-203E-8C8F-A2AE-741DD2E59F74",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1690,
+      "shop" : "Beispiel Pizzeria A",
+      "size" : {
+        "heightCM" : 46,
+        "shape" : "rectangle",
+        "widthCM" : 33
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "6EB06DD9-6652-8C56-AE6C-3582E8EAD729",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2390,
+      "shop" : "Beispiel Pizzeria A",
+      "size" : {
+        "heightCM" : 60,
+        "shape" : "rectangle",
+        "widthCM" : 40
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "C3D9C813-47F1-8206-A240-844BFFA0DBB0",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 750,
+      "shop" : "Beispiel Pizzeria A",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "B0C72DAB-297B-8D83-AC2B-A9CE8AB5D969",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 950,
+      "shop" : "Beispiel Pizzeria A",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "E5E011B1-CB36-86C7-B005-AC7EAF81873E",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1890,
+      "shop" : "Beispiel Pizzeria A",
+      "size" : {
+        "heightCM" : 46,
+        "shape" : "rectangle",
+        "widthCM" : 33
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "9973E37D-D9EA-8855-9C9B-F9A6A6BE4E92",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2590,
+      "shop" : "Beispiel Pizzeria A",
+      "size" : {
+        "heightCM" : 60,
+        "shape" : "rectangle",
+        "widthCM" : 40
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "4686E6F4-50E6-8628-997C-44E490C4DDDE",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 790,
+      "shop" : "Beispiel Pizzeria A",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Hawaii"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "F951AF51-6EF7-8BBD-B931-87A76F654910",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 990,
+      "shop" : "Beispiel Pizzeria A",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Hawaii"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "4A67DE57-8C7E-89E0-9FFC-BBF8B0B96E55",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2090,
+      "shop" : "Beispiel Pizzeria A",
+      "size" : {
+        "heightCM" : 46,
+        "shape" : "rectangle",
+        "widthCM" : 33
+      },
+      "variety" : "Hawaii"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "D77D1FFA-7CC3-8CD4-AA1D-B6F5F4C33965",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2790,
+      "shop" : "Beispiel Pizzeria A",
+      "size" : {
+        "heightCM" : 60,
+        "shape" : "rectangle",
+        "widthCM" : 40
+      },
+      "variety" : "Hawaii"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "5A8FE083-8004-869B-A498-434EFDCD628B",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 800,
+      "shop" : "Beispiel Pizzeria B",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "F76D6481-8725-8256-B201-0930F87E5DB2",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 950,
+      "shop" : "Beispiel Pizzeria B",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 32
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "2DB3B53D-0B3C-8951-8EE9-09CDB49528A9",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1950,
+      "shop" : "Beispiel Pizzeria B",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 45
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "4BE670DA-0BC6-82CE-AB7E-076D690F35EB",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria B",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "04BCED1A-B236-8258-A722-FBEEE16CCACF",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1140,
+      "shop" : "Beispiel Pizzeria B",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 32
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "9DA80203-AB73-8274-BE0A-77CBEBECD2B5",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2200,
+      "shop" : "Beispiel Pizzeria B",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 45
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "CA590E95-7820-85BB-8E39-F932C66D8636",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria B",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "42E65A9B-9F0D-82AC-8C0E-A82591A5A434",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1140,
+      "shop" : "Beispiel Pizzeria B",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 32
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "93108FA1-1FA3-8838-9DEE-21F86350A894",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2200,
+      "shop" : "Beispiel Pizzeria B",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 45
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "1A427BEA-E6E9-8B0C-8107-E1EA6816D130",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 920,
+      "shop" : "Beispiel Pizzeria B",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Hawaii"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "907F5D80-E358-8BB3-88F6-8A6B2E10EE6B",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1180,
+      "shop" : "Beispiel Pizzeria B",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 32
+      },
+      "variety" : "Hawaii"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "730584CB-F7E3-873B-A542-79438AE2E054",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2250,
+      "shop" : "Beispiel Pizzeria B",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 45
+      },
+      "variety" : "Hawaii"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "EA1BFBF9-3CD6-85AB-A57D-FEACDFEA9BC8",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1190,
+      "shop" : "Beispiel Pizzeria C",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 34
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "DFA414D3-A6AF-8F80-8740-EBDEA697568C",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2090,
+      "shop" : "Beispiel Pizzeria C",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 48
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "0C413D79-FA6F-870D-8077-6551CD58B18C",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1490,
+      "shop" : "Beispiel Pizzeria C",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 34
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "9B3750DA-738E-89F0-BF16-A40502E13130",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2610,
+      "shop" : "Beispiel Pizzeria C",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 48
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "FA5AA41E-9CED-82F6-A533-2F5CE248F422",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1430,
+      "shop" : "Beispiel Pizzeria C",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 34
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "E996B4D9-35F9-8890-A486-067FF5ECAAF2",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2510,
+      "shop" : "Beispiel Pizzeria C",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 48
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "F348A7DC-13D4-85FA-A0FD-C6F424C15D7E",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 750,
+      "shop" : "Beispiel Pizzeria D",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 29
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "2ED2F6FE-F8B8-8D8E-80BA-144ACCB6E926",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1200,
+      "shop" : "Beispiel Pizzeria D",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 36
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "195D1957-9CE7-89B5-84C8-A2C1E8C934D0",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2400,
+      "shop" : "Beispiel Pizzeria D",
+      "size" : {
+        "heightCM" : 60,
+        "shape" : "rectangle",
+        "widthCM" : 40
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "97B57A15-47E7-887D-B142-D65DC4FBCA67",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria D",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 29
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "79AB1215-5A14-8C8D-A23B-FD40244D1848",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1300,
+      "shop" : "Beispiel Pizzeria D",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 36
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "A1072830-A8AE-8048-B9C3-EE38B9215D75",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2900,
+      "shop" : "Beispiel Pizzeria D",
+      "size" : {
+        "heightCM" : 60,
+        "shape" : "rectangle",
+        "widthCM" : 40
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "D6F44A9C-AB40-8707-B919-304FD838B0CD",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria D",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 29
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "440CE7BC-89D4-83D9-9A27-C174593EDE38",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1300,
+      "shop" : "Beispiel Pizzeria D",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 36
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "3250A3FD-C0B1-8E0B-B88B-7C62EFEDD601",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2900,
+      "shop" : "Beispiel Pizzeria D",
+      "size" : {
+        "heightCM" : 60,
+        "shape" : "rectangle",
+        "widthCM" : 40
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "2A42C48D-B36A-8B04-8A7C-DE1CE76E1923",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria D",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 29
+      },
+      "variety" : "Tonno"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "3C00C488-85FA-8B34-95B9-C81787242D4D",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1300,
+      "shop" : "Beispiel Pizzeria D",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 36
+      },
+      "variety" : "Tonno"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "383D12D3-FE63-84DF-B6C1-338BBF883B64",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 2900,
+      "shop" : "Beispiel Pizzeria D",
+      "size" : {
+        "heightCM" : 60,
+        "shape" : "rectangle",
+        "widthCM" : 40
+      },
+      "variety" : "Tonno"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "B26E5C45-FCDB-8E3D-B599-91C20EC1E5AB",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 950,
+      "shop" : "Beispiel Pizzeria E",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "A9667C9B-B3AA-823F-B4F3-8E0E755FB539",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1000,
+      "shop" : "Beispiel Pizzeria E",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 32
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "58F979F9-E477-80CC-9D0F-A124249D2676",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1100,
+      "shop" : "Beispiel Pizzeria E",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "18B008FD-D423-8F34-954E-C10956D04808",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1200,
+      "shop" : "Beispiel Pizzeria E",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 32
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "B0030DED-0C9A-8DCB-8F28-428B4CA6309A",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1100,
+      "shop" : "Beispiel Pizzeria E",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "5E5B1E88-8C98-8503-93B1-F8C4D68CFFCB",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1200,
+      "shop" : "Beispiel Pizzeria E",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 32
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "49950215-E1AC-87C2-B062-82974E73C4A7",
+      "isExample" : true,
+      "isFavorite" : true,
+      "priceCents" : 690,
+      "shop" : "Beispiel Pizzeria F",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Hähnchen Brokkoli Hollandaise"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "E2A835CA-F3CF-8071-9FA4-AE650056E193",
+      "isExample" : true,
+      "isFavorite" : true,
+      "priceCents" : 950,
+      "shop" : "Beispiel Pizzeria F",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 32
+      },
+      "variety" : "Hähnchen Brokkoli Hollandaise"
+    },
+    {
+      "exampleSnapshot" : "14.12.2026",
+      "id" : "399865B0-618D-8D02-989E-FA978D6A27D8",
+      "isExample" : true,
+      "isFavorite" : true,
+      "priceCents" : 1350,
+      "shop" : "Beispiel Pizzeria F",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 40
+      },
+      "variety" : "Hähnchen Brokkoli Hollandaise"
+    }
+  ],
+  "schema" : 1,
+  "snapshotDate" : "14.12.2026",
+  "varieties" : [
+    "Margherita",
+    "Salami",
+    "Prosciutto",
+    "Funghi",
+    "Tonno",
+    "Hawaii",
+    "Vegetariana",
+    "Quattro Formaggi",
+    "Quattro Stagioni",
+    "Diavola",
+    "Sucuk",
+    "Spinaci",
+    "Napoli",
+    "Frutti di Mare",
+    "Hähnchen Brokkoli Hollandaise",
+    "Beleger"
+  ],
+  "vectors" : [
+    {
+      "areaDM2" : 4.523893421169302,
+      "eurosPerDM2" : 2.1883804675135607,
+      "heightCM" : 0,
+      "priceCents" : 990,
+      "shape" : "round",
+      "widthCM" : 24
+    },
+    {
+      "areaDM2" : 5.3092915845667505,
+      "eurosPerDM2" : 1.8646555462837442,
+      "heightCM" : 0,
+      "priceCents" : 990,
+      "shape" : "round",
+      "widthCM" : 26
+    },
+    {
+      "areaDM2" : 6.157521601035994,
+      "eurosPerDM2" : 1.6077897312344531,
+      "heightCM" : 0,
+      "priceCents" : 990,
+      "shape" : "round",
+      "widthCM" : 28
+    },
+    {
+      "areaDM2" : 6.379396582195774,
+      "eurosPerDM2" : 1.5518709132506139,
+      "heightCM" : 0,
+      "priceCents" : 990,
+      "shape" : "round",
+      "widthCM" : 28.5
+    },
+    {
+      "areaDM2" : 7.0685834705770345,
+      "eurosPerDM2" : 1.400563499208679,
+      "heightCM" : 0,
+      "priceCents" : 990,
+      "shape" : "round",
+      "widthCM" : 30
+    },
+    {
+      "areaDM2" : 8.042477193189871,
+      "eurosPerDM2" : 1.230964012976378,
+      "heightCM" : 0,
+      "priceCents" : 990,
+      "shape" : "round",
+      "widthCM" : 32
+    },
+    {
+      "areaDM2" : 9.079202768874502,
+      "eurosPerDM2" : 1.0904041083804594,
+      "heightCM" : 0,
+      "priceCents" : 990,
+      "shape" : "round",
+      "widthCM" : 34
+    },
+    {
+      "areaDM2" : 10.178760197630929,
+      "eurosPerDM2" : 0.9726135411171383,
+      "heightCM" : 0,
+      "priceCents" : 990,
+      "shape" : "round",
+      "widthCM" : 36
+    },
+    {
+      "areaDM2" : 12.566370614359172,
+      "eurosPerDM2" : 0.787816968304882,
+      "heightCM" : 0,
+      "priceCents" : 990,
+      "shape" : "round",
+      "widthCM" : 40
+    },
+    {
+      "areaDM2" : 15.904312808798327,
+      "eurosPerDM2" : 0.6224726663149684,
+      "heightCM" : 0,
+      "priceCents" : 990,
+      "shape" : "round",
+      "widthCM" : 45
+    },
+    {
+      "areaDM2" : 18.09557368467721,
+      "eurosPerDM2" : 0.5470951168783902,
+      "heightCM" : 0,
+      "priceCents" : 990,
+      "shape" : "round",
+      "widthCM" : 48
+    },
+    {
+      "areaDM2" : 15.18,
+      "eurosPerDM2" : 0.6521739130434783,
+      "heightCM" : 46,
+      "priceCents" : 990,
+      "shape" : "rectangle",
+      "widthCM" : 33
+    },
+    {
+      "areaDM2" : 24,
+      "eurosPerDM2" : 0.41250000000000003,
+      "heightCM" : 60,
+      "priceCents" : 990,
+      "shape" : "rectangle",
+      "widthCM" : 40
+    }
+  ]
+}

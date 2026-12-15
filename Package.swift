@@ -9,6 +9,7 @@ let package = Package(
     targets: [
         .target(name: "PizzaCore"),
         .target(name: "PizzaStorage", dependencies: ["PizzaCore"]),
+        .executableTarget(name: "PizzaWebExport", dependencies: ["PizzaCore"], path: "tools/WebExport"),
         .testTarget(name: "PizzaCoreTests", dependencies: ["PizzaCore"]),
         .testTarget(name: "PizzaStorageTests", dependencies: ["PizzaStorage", "PizzaCore"])
     ]

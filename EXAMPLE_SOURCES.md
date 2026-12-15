@@ -4,7 +4,7 @@ Abruf der Speisekarten: **14.12.2026**. Die App enthält einen kuratierten Aussc
 
 ## Darstellung in der App
 
-- Die Namen wurden durch „Beispiel Pizzeria A“ bis „Beispiel Pizzeria E“ ersetzt. Adressen, Telefonnummern und Restaurantlogos werden nicht übernommen.
+- Die Namen wurden durch „Beispiel Pizzeria A“ bis „Beispiel Pizzeria F“ ersetzt. Adressen, Telefonnummern und Restaurantlogos werden nicht übernommen.
 - Die Größen und Preise stammen unverändert aus öffentlich zugänglichen Speisekarten. Runde Durchmesser und rechteckige Bleche bleiben getrennt. 60 × 40 cm wird als 40 × 60 cm dargestellt; die Fläche bleibt gleich.
 - Das sind gespeicherte Preisbeispiele mit Abrufdatum, keine laufend aktualisierten Angebote. Karten können älter sein oder andere Preise für Abholung und Lieferung haben. Lieferkosten und Zutatenmengen werden nicht ergänzt oder geschätzt.
 - Eigene Angebote bleiben beim Laden oder Aktualisieren der Beispiele erhalten. Frühere Beispielangebote werden nur nach einem ausdrücklichen Klick ersetzt. Ändert man einen Quellenpreis selbst, verliert das Beispiel die Kennzeichnung als unveränderter Quellenwert.
@@ -28,3 +28,12 @@ Die App übernimmt keine Zutatenbeschreibungen. Gleich benannte Pizzen können u
 Quelle: [Öffentliche Speisekarte von Pizza Sky, PDF](https://cdn.website.dish.co/media/d3/a4/2820133/Pizza-Sky-Menu.pdf), Bereich A2 „Pizza Hähnchen“. Die Tabelle wurde am 14.12.2026 heruntergeladen und visuell geprüft. Übernommen: rund 28 cm für 6,90 €, 32 cm für 9,50 €, 40 cm für 13,50 €. Belag laut Karte: Hähnchen, Brokkoli und Hollandaise, mit der allgemeinen Tomatensaucen-/Käsebasis des Menüs. Die App führt die Sorte einheitlich als „Hähnchen Brokkoli Hollandaise“.
 
 Die öffentlich erreichbare PDF nennt kein verlässliches Gültigkeitsdatum. Das Abrufdatum ist deshalb keine Zusage, dass diese Preise heute im Geschäft gelten. Lieferkosten, Abholrabatte und Aktionen wurden nicht übernommen.
+
+## Beleger-Vorlagen, Abruf 15.12.2026
+
+Die Vorlagen dienen dem Rechnen mit einer Margherita-Basis und einzelnen Aufpreisen. Die Kombination ist synthetisch aus veröffentlichten Menüpreisen berechnet und kein unveränderter Menüartikel. Es werden keine Marktmittelwerte und keine proportional hochgerechneten Zutatenpreise verwendet.
+
+- **Beispiel Pizzeria G:** [LaRuzi, öffentliche Speisekarte](https://www.laruzi.online/), Bereiche „Pizza 01–19“ und „Pizza nach Wahl“. Margherita bei 24 / 28 / 40 cm: 4,50 / 6,90 / 13,90 €. Gemüse, Putenschinken, Putensalami und Thunfisch kosten zusätzlich 0,75 / 1,00 / 2,00 €. Käse, Hähnchenbrustfilet und Krabben gehören zur Gruppe 1,50 / 2,00 / 4,00 €. Für Hollandaise ist dort kein eigener Zuschlag genannt, deshalb ist dafür kein Preis vorbelegt.
+- **Beispiel Pizzeria H:** [Pizza Kartell, öffentliche Speisekarte](https://pizzakartell.de/speisekarte/), ca. 32 cm. Basis ist die Margherita Deluxe für 8,50 €, laut Karte mit Mozzarella. Allgemeine Zusatz-Zutaten kosten 1,50 €, ausdrücklich genannte Ausnahmen wie Hähnchen und Gorgonzola 2,00 €. Die Hollandaise-Vorgabe nutzt den allgemeinen Zutatenzuschlag; die Sauce wird im Menü als Belag geführt. Bitte tatsächliche Bestellpreise prüfen.
+
+Die Basis-Zusammensetzung kann sich zwischen den Anbietern unterscheiden. Aufpreise ändern sich bei einer anderen Größe nicht automatisch: Wähle eine passende Vorlage oder gib die tatsächlichen Werte selbst ein. Eigene Zuschläge lassen sich überschreiben. Veränderte Beispielwerte verlieren das Abrufdatum als unveränderter Quellenwert.

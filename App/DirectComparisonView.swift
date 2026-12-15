@@ -55,8 +55,8 @@ struct DirectComparisonView: View {
                     geometry
                     Text("Gesamtfläche = Stückzahl × Fläche einer Pizza\nGesamtpreis = Stückzahl × Einzelpreis + Lieferkosten\nFlächenpreis = Gesamtpreis ÷ Gesamtfläche")
                         .font(.footnote.monospaced()).foregroundStyle(PizzaTheme.muted).textSelection(.enabled)
-                    if first.variety != second.variety {
-                        Label("Du vergleichst unterschiedliche Sorten.", systemImage: "info.circle").font(.footnote)
+                    if first.variety != second.variety || first.recipe?.toppings.map(\.name) != second.recipe?.toppings.map(\.name) {
+                        Label("Du vergleichst unterschiedliche Sorten oder Beläge.", systemImage: "info.circle").font(.footnote)
                     }
                     Text("Belagmenge, Dicke, Rand, Geschmack und Mindestbestellwert sind nicht berücksichtigt. Prozentwerte beziehen sich auf den Flächenpreis, nicht auf denselben Einkaufsbetrag.")
                         .font(.footnote).foregroundStyle(PizzaTheme.muted)
@@ -84,6 +84,7 @@ struct DirectComparisonView: View {
             }
             Text(offer.variety).font(.headline)
             Text(offer.shop).foregroundStyle(PizzaTheme.muted)
+            if let recipe = offer.recipe { Text(recipe.summary).font(.footnote).foregroundStyle(PizzaTheme.muted) }
             if offer.isExample {
                 Text(offer.exampleSnapshot.map { "Beispiel · Abruf \($0)" } ?? "Beispiel · eigene Werte")
                     .font(.caption).foregroundStyle(PizzaTheme.muted)

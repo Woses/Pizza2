@@ -76,9 +76,10 @@ public struct PizzaImportPlan {
             let size: PizzaSize
             let priceCents: Int
             let isExample: Bool
+            let recipe: PizzaRecipe?
             init(_ offer: PizzaOffer) {
                 variety = offer.variety; shop = offer.shop; size = offer.size
-                priceCents = offer.priceCents; isExample = offer.isExample
+                priceCents = offer.priceCents; isExample = offer.isExample; recipe = offer.recipe
             }
         }
         let byID = Dictionary(uniqueKeysWithValues: existing.map { ($0.id, $0) })

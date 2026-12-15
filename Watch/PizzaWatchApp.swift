@@ -101,6 +101,7 @@ struct WatchOfferEditor: View {
             Picker("Pizzasorte", selection: $variety) {
                 ForEach(PizzaCatalog.varieties, id: \.self) { Text($0).tag($0) }
             }
+            if variety == "Beleger" { Text("Beim Beleger hier den Gesamtpreis der Margherita mit allen gewählten Zutaten eintragen.").font(.footnote) }
             Toggle("Blech 40 × 60 cm", isOn: $tray)
             if !tray {
                 Picker("Durchmesser", selection: $diameter) {

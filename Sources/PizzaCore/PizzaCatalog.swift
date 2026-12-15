@@ -7,12 +7,12 @@ public enum PizzaCatalog {
     public static let varieties = [
         "Margherita", "Salami", "Prosciutto", "Funghi", "Tonno", "Hawaii",
         "Vegetariana", "Quattro Formaggi", "Quattro Stagioni", "Diavola",
-        "Sucuk", "Spinaci", "Napoli", "Frutti di Mare", chicken
+        "Sucuk", "Spinaci", "Napoli", "Frutti di Mare", chicken, "Beleger"
     ]
     public static func artwork(for variety: String) -> String {
         let assets = ["Margherita", "Salami", "Prosciutto", "Funghi", "Tonno", "Hawaii",
                       "Vegetariana", "QuattroFormaggi", "QuattroStagioni", "Diavola", "Sucuk",
-                      "Spinaci", "Napoli", "FruttiDiMare", "Chicken"]
+                      "Spinaci", "Napoli", "FruttiDiMare", "Chicken", "Margherita"]
         guard let index = varieties.firstIndex(where: { $0.localizedCaseInsensitiveCompare(variety) == .orderedSame }) else { return "PizzaLogo" }
         return "Pizza" + assets[index]
     }

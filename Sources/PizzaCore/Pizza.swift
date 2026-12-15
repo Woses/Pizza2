@@ -61,13 +61,16 @@ public struct PizzaOffer: Codable, Identifiable, Hashable, Sendable {
     public let isExample: Bool
     public let exampleSnapshot: String?
     public var isFavorite: Bool
+    public let recipe: PizzaRecipe?
 
     public init(id: UUID = UUID(), variety: String, shop: String, size: PizzaSize,
-                priceCents: Int, isExample: Bool = false, exampleSnapshot: String? = nil, isFavorite: Bool = false) throws {
+                priceCents: Int, isExample: Bool = false, exampleSnapshot: String? = nil, isFavorite: Bool = false, recipe: PizzaRecipe? = nil) throws {
         let variety = variety.trimmingCharacters(in: .whitespacesAndNewlines)
         let shop = shop.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !variety.isEmpty, !shop.isEmpty else { throw PizzaError.missingName }
         guard priceCents > 0, priceCents <= 10_000_000 else { throw PizzaError.invalidPrice }
+        guard recipe == nil || recipe?.priceCents == priceCents else { throw PizzaError.invalidPrice }
+        self.recipe = recipe
         self.id = id
         self.variety = variety
         self.shop = shop
@@ -90,7 +93,8 @@ public struct PizzaOffer: Codable, Identifiable, Hashable, Sendable {
                       priceCents: c.decode(Int.self, forKey: .priceCents),
                       isExample: c.decode(Bool.self, forKey: .isExample),
                       exampleSnapshot: c.decodeIfPresent(String.self, forKey: .exampleSnapshot),
-                      isFavorite: c.decodeIfPresent(Bool.self, forKey: .isFavorite) ?? false)
+                      isFavorite: c.decodeIfPresent(Bool.self, forKey: .isFavorite) ?? false,
+                      recipe: c.decodeIfPresent(PizzaRecipe.self, forKey: .recipe))
     }
 }
 
@@ -118,7 +122,7 @@ public enum PizzaComparison {
                 && (!favoritesOnly || $0.isFavorite)
                 && (scope == .all || (scope == .examples ? $0.isExample : !$0.isExample))
                 && (maximumPriceCents == nil || $0.priceCents <= maximumPriceCents!)
-                && (query.isEmpty || ($0.variety + " " + $0.shop).range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil)
+                && (query.isEmpty || ($0.variety + " " + $0.shop + " " + ($0.recipe?.summary ?? "")).range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil)
         }.sorted {
             if sort == .totalPrice && $0.priceCents != $1.priceCents { return $0.priceCents < $1.priceCents }
             if sort == .area && $0.size.areaDM2 != $1.size.areaDM2 { return $0.size.areaDM2 > $1.size.areaDM2 }
