@@ -9,7 +9,9 @@ Stand: 15. Dezember 2026, Xcode 26.3, macOS Sequoia auf Intel.
 | Schmales Weblayout | Bei 390 CSS-Pixeln visuell geprüft, einspaltig und ohne seitlichen Inhaltsüberlauf |
 | Web-Rechnung und Speicherung | 18 Node-Tests, 0 Fehler |
 | Web-zu-Swift-Import | Beleger mit Basis und zwei Zutaten als JSON exportiert und vom nativen Decoder mit 990 Cent bestätigt |
-| Watch-Paket | Version 1.1.0, Build 2, eigenes WatchAppIcon im installierten Simulatorpaket |
+| Watch-Icon | Auf Watch SE 3, 40 mm, in der App-Liste sichtbar bestätigt; Version 1.1.0, Build 2 |
+| iPhone-Beleger | Auf iPhone 16e, iOS 26.2, Einstieg, Preisvorlage, Größenwahl und zwei Zutaten bedient; Ergebnis 9,90 € und 1,61 €/dm² visuell bestätigt |
+| iPhone-Kontrast | Beschriftung der Akzentschaltflächen nach Korrektur des Alpha-Werts sichtbar geprüft |
 | Native Mac-App | Lokal signierter Build erfolgreich |
 | iPhone-App mit eingebetteter Watch-App | Simulator-Build erfolgreich, iOS 26.2 |
 | Mac-Direktvergleich | Zwei Angebote gewählt, Stückzahl und Lieferkosten geändert, Gesamtpreis und geänderte Empfehlung geprüft |
@@ -28,7 +30,7 @@ Die Farbpaare Ink, MutedInk und Tomato auf Canvas und Surface erreichen in beide
 
 ## Offene Plattformprüfungen
 
-iPhone und Watch wurden inzwischen erfolgreich gestartet und die aktuelle App installiert. Die UI-Verbindung reagiert zeitweise verzögert. Eine vollständige mobile Bedienungsprüfung und die sichtbare Kontrolle des neuen Watch-Icons sind deshalb noch offen. Tests auf echten iPhones und Apple Watches, eine vollständige VoiceOver-Prüfung sowie die abschließende Prüfung von sehr großen Systemschriftgrößen auf mobilen Geräten bleiben offen.
+iPhone und Watch wurden gestartet und die aktuelle App installiert. Der Beleger-Rechenweg auf dem iPhone und das Watch-Icon wurden sichtbar geprüft. Eine vollständige Prüfung aller mobilen Bedienungswege bleibt offen. Tests auf echten iPhones und Apple Watches, eine vollständige VoiceOver-Prüfung sowie die abschließende Prüfung von sehr großen Systemschriftgrößen auf mobilen Geräten bleiben offen.
 
 Die Mac-App wird als fertige App lokal signiert, ohne Apple-Notarisierung, verteilt. iOS- und Watch-Archive benötigen weiterhin eine eigene Gerätesignierung. Die Version ist keine App-Store-Freigabe. Daten bleiben lokal; JSON-Export und -Import ersetzen keine automatische Synchronisierung.
 
