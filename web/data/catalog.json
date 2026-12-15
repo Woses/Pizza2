@@ -1663,7 +1663,8 @@
         "rind",
         "schwein",
         "pute",
-        "doner"
+        "doner",
+        "hack"
       ]
     },
     {
@@ -1700,7 +1701,9 @@
         "rucola",
         "artischock",
         "jalapeno",
-        "aubergine"
+        "aubergine",
+        "zucchini",
+        "peperoni"
       ]
     },
     {
@@ -1716,6 +1719,7 @@
         "parmesan",
         "sahne",
         "butter",
+        "cheddar",
         "ei",
         "eier"
       ]
@@ -1725,7 +1729,11 @@
       "keys" : [
         "hollandaise",
         "bbq",
-        "garlic"
+        "garlic",
+        "tomatoSauce",
+        "chiliSauce",
+        "yogurtSauce",
+        "pesto"
       ],
       "title" : "Saucen",
       "words" : [
@@ -1908,6 +1916,18 @@
         0.07
       ]
     },
+    "chiliSauce" : {
+      "outlineRGB" : [
+        0.6,
+        0.12,
+        0.03
+      ],
+      "rgb" : [
+        0.95,
+        0.26,
+        0.07
+      ]
+    },
     "garlic" : {
       "outlineRGB" : [
         0.73,
@@ -1931,10 +1951,92 @@
         0.94,
         0.64
       ]
+    },
+    "pesto" : {
+      "outlineRGB" : [
+        0.16,
+        0.29,
+        0.06
+      ],
+      "rgb" : [
+        0.29,
+        0.49,
+        0.13
+      ]
+    },
+    "tomatoSauce" : {
+      "outlineRGB" : [
+        0.48,
+        0.1,
+        0.04
+      ],
+      "rgb" : [
+        0.83,
+        0.18,
+        0.09
+      ]
+    },
+    "yogurtSauce" : {
+      "outlineRGB" : [
+        0.72,
+        0.7,
+        0.54
+      ],
+      "rgb" : [
+        0.98,
+        0.98,
+        0.93
+      ]
     }
   },
   "schema" : 1,
   "snapshotDate" : "14.12.2026",
+  "suggestedToppings" : [
+    "Salami",
+    "Schinken",
+    "Hähnchenbrustfilet",
+    "Speck",
+    "Sucuk",
+    "Rinderhack",
+    "Parmaschinken",
+    "Thunfisch",
+    "Lachs",
+    "Krabben",
+    "Sardellen",
+    "Muscheln",
+    "Calamari",
+    "Ananas",
+    "Champignons",
+    "Brokkoli",
+    "Paprika",
+    "Zwiebeln",
+    "Mais",
+    "Spinat",
+    "Tomaten",
+    "Cherrytomaten",
+    "Oliven",
+    "Artischocken",
+    "Rucola",
+    "Jalapeños",
+    "Peperoni",
+    "Zucchini",
+    "Aubergine",
+    "Knoblauch",
+    "Extra Käse",
+    "Mozzarella",
+    "Gorgonzola",
+    "Feta",
+    "Parmesan",
+    "Cheddar",
+    "Ei",
+    "Sauce Hollandaise",
+    "BBQ-Sauce",
+    "Knoblauchsauce",
+    "Tomatensauce",
+    "Chilisauce",
+    "Pesto",
+    "Joghurtsauce"
+  ],
   "varieties" : [
     "Margherita",
     "Salami",

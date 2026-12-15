@@ -11,6 +11,7 @@ struct Catalog: Encodable {
     let examples: [PizzaOffer]
     let vectors: [Vector]
     let builderPresets: [PizzaBuilderPreset]
+    let suggestedToppings: [String]
     let ingredientGroups: [PizzaIngredientGroup]
     let editorHelp: [String: PizzaEditorHelpTopic]
     let sauceStyles: [String: PizzaSauceStyle]
@@ -59,7 +60,7 @@ let vectors = try ([24.0, 26, 28, 28.5, 30, 32, 34, 36, 40, 45, 48].map {
 let artwork = Dictionary(uniqueKeysWithValues: PizzaCatalog.varieties.map { ($0, PizzaCatalog.artwork(for: $0)) })
 let catalog = Catalog(snapshotDate: PizzaExamples.snapshotDate, diameters: PizzaCatalog.diameters,
                       varieties: PizzaCatalog.varieties, artwork: artwork, examples: examples, vectors: vectors,
-                      builderPresets: try PizzaBuilderCatalog.presets(), ingredientGroups: PizzaIngredients.groups, editorHelp: PizzaEditorHelp.topics, sauceStyles: PizzaSauces.styles, sauceDrizzle: PizzaSauces.drizzle, ingredientArtwork: PizzaIngredientArt.items, nameSuggestions: PizzaIngredients.suggestions, builderSnapshot: PizzaBuilderCatalog.snapshotDate)
+                      builderPresets: try PizzaBuilderCatalog.presets(), suggestedToppings: PizzaBuilderCatalog.suggestedToppings, ingredientGroups: PizzaIngredients.groups, editorHelp: PizzaEditorHelp.topics, sauceStyles: PizzaSauces.styles, sauceDrizzle: PizzaSauces.drizzle, ingredientArtwork: PizzaIngredientArt.items, nameSuggestions: PizzaIngredients.suggestions, builderSnapshot: PizzaBuilderCatalog.snapshotDate)
 let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
 let destination = URL(fileURLWithPath: CommandLine.arguments.dropFirst().first ?? "web/data/catalog.json")
 try encoder.encode(catalog).write(to: destination, options: .atomic)

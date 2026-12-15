@@ -254,6 +254,9 @@ struct OfferEditor: View {
         shape = preset.size.shape; width = String(preset.size.widthCM); height = String(preset.size.heightCM)
         shop = preset.shop; price = Self.priceInput(preset.basePriceCents)
         toppings = preset.toppings.map { topping in ToppingDraft(name: topping.name, price: Self.priceInput(topping.priceCents), included: selected.contains { PizzaIngredients.key($0) == PizzaIngredients.key(topping.name) }) }
+        for name in PizzaBuilderCatalog.suggestedToppings where !toppings.contains(where: { PizzaIngredients.key($0.name) == PizzaIngredients.key(name) }) {
+            toppings.append(ToppingDraft(name: name, price: "", included: selected.contains { PizzaIngredients.key($0) == PizzaIngredients.key(name) }))
+        }
         for name in selected where !toppings.contains(where: { PizzaIngredients.key($0.name) == PizzaIngredients.key(name) }) {
             toppings.append(ToppingDraft(name: name, price: "", included: true, custom: true))
         }

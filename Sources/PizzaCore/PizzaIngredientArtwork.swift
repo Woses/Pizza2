@@ -32,6 +32,10 @@ public enum PizzaSauces {
     public static let styles: [String: PizzaSauceStyle] = [
         "hollandaise": .init(rgb: [1, 0.94, 0.64], outlineRGB: [0.76, 0.58, 0.22]),
         "bbq": .init(rgb: [0.39, 0.14, 0.07], outlineRGB: [0.24, 0.08, 0.03]),
+        "tomatoSauce": .init(rgb: [0.83, 0.18, 0.09], outlineRGB: [0.48, 0.10, 0.04]),
+        "chiliSauce": .init(rgb: [0.95, 0.26, 0.07], outlineRGB: [0.60, 0.12, 0.03]),
+        "yogurtSauce": .init(rgb: [0.98, 0.98, 0.93], outlineRGB: [0.72, 0.70, 0.54]),
+        "pesto": .init(rgb: [0.29, 0.49, 0.13], outlineRGB: [0.16, 0.29, 0.06]),
         "garlic": .init(rgb: [1, 0.99, 0.93], outlineRGB: [0.73, 0.67, 0.50])
     ]
     // One move point followed by cubic Bézier control points. Deliberately uneven strokes.

@@ -71,11 +71,18 @@ test('ingredient suggestions select one alias and keep missing toppings unpriced
   assert.equal(hawaii.find(t=>t.name==='Ananas').price,'');
   assert.notEqual(ingredientKey('Gorgonzola'),ingredientKey('Extra Käse'));
   assert.equal(ingredientKey('BBQ-Sauce'),'bbq');assert.equal(ingredientKey('Knoblauch-Sauce'),'garlic');assert.equal(ingredientKey('Sauce Hollandaise'),'hollandaise');
-  assert.equal(Object.keys(catalog.sauceStyles).length,3);
+  assert.equal(Object.keys(catalog.sauceStyles).length,7);
 });
 
 test('ingredient groups classify aliases, keep sauces out of vegetables and retain unknown ingredients',()=>{
   const expected={'Hähnchenbrustfilet':'meat','Putenschinken':'meat','Scampi':'seafood','Thunfisch':'seafood','Ananas':'plants','Champignons':'plants','Extra Käse':'dairy','Ei':'dairy','Knoblauchsauce':'sauces','Sahnesauce':'sauces','Eigene Spezialität':'other','':'other'};
   for(const [name,group] of Object.entries(expected))assert.equal(ingredientGroup(name,catalog.ingredientGroups),group,name);
   assert.deepEqual(catalog.ingredientGroups.map(g=>g.id),['meat','seafood','plants','dairy','sauces','other']);
+});
+
+test('expanded catalog is shared, unique and all ingredients have a category',()=>{
+  assert.equal(catalog.suggestedToppings.length,44);
+  assert.equal(new Set(catalog.suggestedToppings).size,44);
+  for(const name of catalog.suggestedToppings)assert.notEqual(ingredientGroup(name,catalog.ingredientGroups),'other',name);
+  for(const name of ['Tomatensauce','Chilisauce','Joghurtsauce','Pesto'])assert.ok(catalog.sauceStyles[ingredientKey(name)]);
 });

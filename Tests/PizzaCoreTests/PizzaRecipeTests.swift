@@ -50,7 +50,7 @@ final class PizzaRecipeTests: XCTestCase {
         XCTAssertEqual(PizzaIngredients.key("BBQ-Sauce"), "bbq")
         XCTAssertEqual(PizzaIngredients.key("Knoblauch-Sauce"), "garlic")
         XCTAssertEqual(PizzaIngredients.key("Sauce Hollandaise"), "hollandaise")
-        XCTAssertEqual(PizzaSauces.styles.count, 3)
+        XCTAssertEqual(PizzaSauces.styles.count, 7)
     }
     func testOwnNamedRecipeOverridesSuggestionWithoutCopyingPrices() throws {
         let recipe = try PizzaRecipe(basePriceCents: 500, toppings: [PizzaTopping(name: "Ananas", priceCents: 90)])
@@ -65,6 +65,14 @@ final class PizzaRecipeTests: XCTestCase {
         let expected = ["Hähnchenbrustfilet": "meat", "Putenschinken": "meat", "Scampi": "seafood", "Thunfisch": "seafood", "Ananas": "plants", "Champignons": "plants", "Extra Käse": "dairy", "Ei": "dairy", "Knoblauchsauce": "sauces", "Sahnesauce": "sauces", "Eigene Spezialität": "other", "": "other"]
         for (name, group) in expected { XCTAssertEqual(PizzaIngredients.group(for: name), group, name) }
         XCTAssertEqual(PizzaIngredients.groups.map(\.id), ["meat", "seafood", "plants", "dairy", "sauces", "other"])
+    }
+
+    func testExpandedIngredientsHaveGroupsAndNoDuplicateNames() {
+        let names = PizzaBuilderCatalog.suggestedToppings
+        XCTAssertEqual(names.count, 44)
+        XCTAssertEqual(Set(names).count, names.count)
+        for name in names { XCTAssertNotEqual(PizzaIngredients.group(for: name), "other", name) }
+        for name in ["Tomatensauce", "Chilisauce", "Joghurtsauce", "Pesto"] { XCTAssertNotNil(PizzaSauces.styles[PizzaIngredients.key(name)]) }
     }
 
 }

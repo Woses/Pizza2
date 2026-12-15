@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.4.0
+
+- Gemeinsamen Zutatenkatalog für App und Web von 16 auf 44 Einträge erweitert, darunter Speck, Rinderhack, Lachs, Sardellen, Oliven, Artischocken, Rucola, Jalapeños, Feta, Cheddar und Ei.
+- Tomaten-, Chili- und Joghurtsauce sowie Pesto mit eigener Farbe auf der Saucenebene ergänzt.
+- Alle Zutaten bleiben auch nach Auswahl einer Preisvorlage verfügbar. Nicht recherchierte Aufpreise bleiben zur eigenen Eingabe offen.
+- 33 Swift-Tests und 22 Webtests; vollständige Gruppenzuordnung und gemeinsamer Katalog zusätzlich geprüft.
+
 ## 1.3.0
 
 - Lange Erklärungen im Beleger-Editor durch Info-Symbole rechts an Feld- und Abschnittstiteln ersetzt. Ein Klick zeigt eine kompakte Hilfe, ohne das Formular zu verlängern. Auf dem iPhone wird dabei die Tastatur ausgeblendet.
