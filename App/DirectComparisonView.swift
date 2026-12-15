@@ -2,9 +2,9 @@ import SwiftUI
 import PizzaCore
 
 struct DirectComparisonView: View {
-    @Environment(\.dismiss) private var dismiss
     let first: PizzaOffer
     let second: PizzaOffer
+    let onClose: () -> Void
     @State private var countA = 1
     @State private var countB = 1
     @State private var deliveryA = "0"
@@ -64,15 +64,36 @@ struct DirectComparisonView: View {
                         .disabled(a == nil || b == nil)
                 }.padding(20)
             }.foregroundStyle(PizzaTheme.ink).background(PizzaTheme.canvas)
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    HStack {
+                        Button {
+                            deliveryFocused = false
+                            onClose()
+                        } label: {
+                            Label("Zur Übersicht", systemImage: "chevron.left")
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("returnToOffers")
+                        #if os(macOS)
+                        .keyboardShortcut(.cancelAction)
+                        #endif
+                        Spacer()
+                    }
+                    .padding(.horizontal, 20).padding(.vertical, 8)
+                    .background(PizzaTheme.surface)
+                    .overlay(alignment: .bottom) { Divider() }
+                }
                 .navigationTitle("Direktvergleich")
-                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() } } }
                 #if os(iOS)
+                .navigationBarTitleDisplayMode(.inline)
                 .scrollDismissesKeyboard(.interactively)
                 .toolbar { ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Fertig") { deliveryFocused = false } } }
                 #endif
         }
         #if os(macOS)
-        .frame(width: 720, height: 760)
+        .frame(minWidth: 620, idealWidth: 720, minHeight: 420, idealHeight: 680)
         #endif
     }
 

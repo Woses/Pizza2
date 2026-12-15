@@ -80,8 +80,15 @@ struct ComparisonView: View {
         }
     }
     @ViewBuilder private var directSheet: some View {
-        if selected.count == 2 { DirectComparisonView(first: selected[0], second: selected[1]) }
-        else { Text("Die gewählten Angebote sind nicht mehr vorhanden.").padding(30) }
+        if selected.count == 2 {
+            DirectComparisonView(first: selected[0], second: selected[1], onClose: { showDirect = false })
+        } else {
+            VStack(spacing: 20) {
+                Text("Die gewählten Angebote sind nicht mehr vorhanden.")
+                Button("Zur Übersicht", systemImage: "chevron.left") { showDirect = false }
+                    .buttonStyle(.bordered).controlSize(.large)
+            }.padding(30)
+        }
     }
     private var mainScroll: some View {
         ScrollView {

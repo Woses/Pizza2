@@ -2,6 +2,12 @@
 
 Stand: 15. Dezember 2026, Xcode 26.3, macOS Sequoia auf Intel.
 
+## Navigationskorrektur nach 1.4.2
+
+Rückweg im Direktvergleich direkt an den Präsentationszustand der Angebotsübersicht angebunden. Ein feststehender Button bleibt beim Scrollen sichtbar; Escape schließt den Vergleich auf dem Mac. Auch bei inzwischen entfernten Vergleichsangeboten gibt es einen Rückweg. Der Browser zeigt beschriftete Schließen-Buttons und eine für schmale Displays umbrechende Kopfzeile.
+
+iPhone-Simulator-Build, Universal-Mac-Build, Web-Syntaxprüfung und statischer Web-Build erfolgreich. Die erneute interaktive Prüfung von Button und Escape steht noch aus, da der Computerzugriff aktuell kein App- oder Simulatorfenster findet.
+
 ## Neu geprüft für 1.4.2
 
 | Prüfung | Nachweis |

@@ -1,5 +1,10 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Direktvergleich mit dauerhaft sichtbarem „Zur Übersicht“-Button auf iPhone und Mac, auf dem Mac zusätzlich per Escape schließbar. Die Angebotsauswahl bleibt erhalten; das Mac-Fenster kann sich kleineren Bildschirmen anpassen.
+- Im Browser heißt der Rückweg oben „Zurück“ und unten „Zur Übersicht“. Die Kopfzeile bleibt auch auf schmalen Displays bedienbar.
+
 ## 1.4.2
 
 - Mac-Installationsfenster mit dezent verteilten Zutatensymbolen dekoriert. README mit Pizza-Illustrationen, einer Zutatenleiste und kleinen Orientierungssymbolen ergänzt.
