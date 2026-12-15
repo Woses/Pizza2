@@ -10,6 +10,14 @@ for(const name of new Set(['PizzaLogo',...Object.values(catalog.artwork)]))await
 const files=(await readdir(target,{recursive:true})).sort(),hash=createHash('sha256');
 for(const file of files){if(file==='sw.js')continue;const full=path.join(target,file);if((await stat(full)).isFile())hash.update(file).update(await readFile(full));}
 const id=hash.digest('hex').slice(0,16),sw=await readFile(path.join(target,'sw.js'),'utf8');
-await writeFile(path.join(target,'sw.js'),sw.replace('__BUILD_ID__',id));
+// A previously active worker may still serve its old assets after deployment.
+// Revisioned references keep each document, module and catalog on one build.
+for(const file of ['index.html','sources.html','app.mjs','sw.js']) {
+  let content=file==='sw.js'?sw.replace('__BUILD_ID__',id):await readFile(path.join(target,file),'utf8');
+  for(const name of ['style.css','app.mjs','core.mjs','data/catalog.json','theme.mjs']) {
+    content=content.replaceAll('./'+name+"'",'./'+name+'?v='+id+"'").replaceAll('./'+name+'"','./'+name+'?v='+id+'"');
+  }
+  await writeFile(path.join(target,file),content);
+}
 await writeFile(path.join(target,'.nojekyll'),'');
 console.log(`Built Pizza² web app at build/web, offline cache ${id}.`);
