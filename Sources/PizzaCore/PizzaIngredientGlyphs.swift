@@ -22,17 +22,21 @@ public enum PizzaIngredientGlyphs {
     private typealias L = PizzaIngredientGlyph.Layer
     public static let items: [String: PizzaIngredientGlyph] = [
         "spinach": .init([
-            L("M 14 18 Q 43 12 66 33 Q 83 49 88 86 Q 61 86 36 68 Q 12 46 14 18 Z", "#489b39", "#28732b", stroke: "#245b26"),
-            L("M 23 28 L 79 77 M 39 44 L 40 25 M 57 58 L 60 37 M 55 56 L 31 54 M 72 72 L 47 72", "none", stroke: "#a4c952", width: 3)
+            L("M 30 9 C 52 12 72 39 70 65 Q 67 82 59 91 C 38 83 21 60 22 36 Q 21 19 30 9 Z", "#489b39", "#28732b", stroke: "#245b26"),
+            L("M 59 87 L 66 97", "none", stroke: "#245b26", width: 3),
+            L("M 32 20 Q 43 51 59 85 M 39 39 L 50 27 M 47 58 L 61 43 M 42 46 L 28 39 M 53 72 L 35 62", "none", stroke: "#a4c952", width: 3)
         ]),
         "mushroom": .init([
-            L("M 12 59 C 1 37 25 10 54 11 C 83 9 100 36 90 57 Q 87 64 75 62 L 67 58 L 73 82 Q 75 89 66 92 L 49 96 Q 41 98 37 90 L 28 61 Q 20 68 12 59 Z", "#ffdaad", "#edbb8d"),
-            L("M 24 53 Q 27 44 38 44 L 36 58 Q 27 65 24 53 Z M 59 41 Q 77 39 80 50 Q 79 59 68 55 L 64 52 L 64 64 Z", "#794323", stroke: "#794323", width: 2),
-            L("M 38 45 L 47 83 M 62 44 L 68 75", "none", stroke: "#794323", width: 3)
+            L("M 33 47 L 59 42 L 71 85 Q 73 91 62 94 L 46 96 Q 37 96 34 86 Z", "#ffdaad", "#edbb8d"),
+            L("M 12 60 C 1 40 22 11 50 11 C 79 10 99 35 91 56 Q 87 67 76 63 L 64 57 Q 48 50 34 61 Q 21 70 12 60 Z", "#ffdaad", "#edbb8d"),
+            L("M 23 55 Q 49 38 78 53", "none", stroke: "#a76d40", width: 2.5)
         ]),
         "broccoli": .init([
-            L("M 31 60 L 45 79 L 48 94 Q 61 99 72 88 L 68 64 L 81 41 L 65 35 L 58 60 L 49 35 L 35 40 L 43 68 L 26 48 L 17 58 Z", "#b3cf4e", "#8ab33d", stroke: "#2d5a26", width: 4),
-            L("M 14 62 C 1 58 3 43 14 38 C 4 22 17 10 33 15 C 42 0 59 7 63 15 C 79 7 93 18 89 31 C 104 40 96 61 84 61 C 76 74 61 65 59 56 C 51 68 35 65 30 55 C 25 67 17 69 14 62 Z", "#579d37", "#367b2a", stroke: "#245424", width: 4)
+            L("M 44 94 L 41 73 L 23 57 L 18 37 L 30 35 L 35 51 L 45 59 L 43 31 L 56 31 L 57 58 L 69 47 L 72 33 L 84 36 L 79 55 L 62 74 L 66 91 Q 55 99 44 94 Z", "#b3cf4e", "#8ab33d", stroke: "#2d5a26", width: 4),
+            L("M 12 48 C 2 46 3 29 13 27 C 10 14 29 9 36 21 C 49 22 48 40 39 44 Q 29 53 21 45 Q 17 51 12 48 Z", "#579d37", "#367b2a", stroke: "#245424", width: 4),
+            L("M 37 34 C 25 30 29 15 39 13 C 43 1 61 4 65 15 C 79 20 73 38 62 36 Q 49 45 43 33 Z", "#619f39", "#3e842d", stroke: "#245424", width: 4),
+            L("M 66 46 C 55 42 57 25 67 24 C 70 12 87 16 89 27 C 102 34 94 52 83 49 Q 75 58 66 46 Z", "#579d37", "#367b2a", stroke: "#245424", width: 4),
+            L("M 50 88 L 48 70 M 34 54 L 40 60 M 65 58 L 72 51", "none", stroke: "#d2df77", width: 2.5)
         ]),
         "pineapple": .init([
             L("M 17 27 Q 47 7 82 20 L 70 83 Q 55 86 43 93 Z", "#ffe46c", "#ffcb36", stroke: "#c38b1c", width: 3.5),
