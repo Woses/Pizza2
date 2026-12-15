@@ -65,3 +65,28 @@ public enum PizzaIngredients {
         suggestions.first { folded($0.name) == folded(name) }
     }
 }
+
+public struct PizzaIngredientGroup: Identifiable, Encodable, Sendable {
+    public let id: String
+    public let title: String
+    public let keys: [String]
+    public let words: [String]
+}
+public extension PizzaIngredients {
+    static var groups: [PizzaIngredientGroup] { [
+        .init(id: "meat", title: "Fleisch", keys: ["chicken", "ham", "salami"], words: ["speck", "bacon", "rind", "schwein", "pute", "doner"]),
+        .init(id: "seafood", title: "Fisch & Meeresfrüchte", keys: ["tuna", "shrimp"], words: ["lachs", "sardell", "muschel", "calamari", "meeresfruchte"]),
+        .init(id: "plants", title: "Gemüse & Obst", keys: ["mushroom", "broccoli", "pineapple", "pepper", "onion", "spinach", "corn"], words: ["tomate", "olive", "knoblauch", "rucola", "artischock", "jalapeno", "aubergine"]),
+        .init(id: "dairy", title: "Käse & weitere tierische Produkte", keys: ["cheese", "gorgonzola", "mozzarella"], words: ["feta", "parmesan", "sahne", "butter", "ei", "eier"]),
+        .init(id: "sauces", title: "Saucen", keys: ["hollandaise", "bbq", "garlic"], words: ["sauce", "sosse", "soße", "dressing"]),
+        .init(id: "other", title: "Weitere Zutaten", keys: [], words: [])
+    ] }
+    static func group(for name: String) -> String {
+        let key = key(name), n = folded(name)
+        // Sauces take precedence, e.g. Knoblauchsauce belongs with sauces, not vegetables.
+        if let sauces = groups.first(where: { $0.id == "sauces" }), sauces.keys.contains(key) || sauces.words.contains(where: { n.contains($0) }) { return "sauces" }
+        return groups.first { group in group.keys.contains(key) || group.words.contains { word in
+            word == "ei" || word == "eier" ? n.split(separator: " ").contains(Substring(word)) : n.contains(word)
+        } }?.id ?? "other"
+    }
+}

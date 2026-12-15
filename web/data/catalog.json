@@ -273,6 +273,40 @@
     45,
     48
   ],
+  "editorHelp" : {
+    "example" : {
+      "text" : "Dieses Angebot bleibt ein Beispiel. Ändert sich ein Quellenpreis, entfällt das Abrufdatum. Für einen eigenen Ladenpreis kannst du das Angebot als Vorlage verwenden.",
+      "title" : "Beispiel bearbeiten"
+    },
+    "name" : {
+      "text" : "Der Name wird lokal mit bekannten Sorten und deinen Angeboten abgeglichen. Bekannte Rezepte wählen die Zutaten aus, etwa Ananas und Schinken für Hawaii. Aufpreise kommen aus der Vorlage oder von dir. Gleiche Namen lassen sich im Sortenfilter zusammen vergleichen.",
+      "title" : "Name deiner Pizza"
+    },
+    "overview" : {
+      "text" : "Trag den Namen der Pizza und das Geschäft ein. Als Beleger stellst du die Pizza selbst aus einer Margherita-Basis und einzelnen Belägen zusammen. Im Vergleich bleibt sie als selbst zusammengestellt gekennzeichnet.",
+      "title" : "Sorte und Geschäft"
+    },
+    "preset" : {
+      "text" : "Die Vorlagen enthalten recherchierte Basispreise und Zuschläge für eine bestimmte Größe. Sie sind Beispiele, keine Live-Angebote. Beim Wechsel bleiben gewählte Zutaten erhalten. Fehlt ein Aufpreis in der Vorlage, trägst du ihn selbst ein.",
+      "title" : "Preisvorlage"
+    },
+    "price" : {
+      "text" : "Bei einem Beleger gibst du den Preis der Margherita-Basis ein. Die gewählten Aufpreise werden addiert. Bei einer fertigen Pizza trägst du den vollständigen Preis ein. Der Vergleichspreis ist Gesamtpreis ÷ Fläche in dm². Er wird sofort berechnet, auch bevor du ein Geschäft eingibst.",
+      "title" : "Basis und Gesamtpreis"
+    },
+    "shop" : {
+      "text" : "Trag ein, von welchem Geschäft der Preis stammt. Du kannst einen eigenen Namen verwenden. So erkennst du später, wo du das Angebot bekommst.",
+      "title" : "Geschäft"
+    },
+    "size" : {
+      "text" : "Bei einer runden Pizza zählt der Durchmesser, beim Blech Breite und Länge. Eigene Maße sind möglich. Eine doppelt so breite runde Pizza hat die vierfache Fläche. Wechselst du die Größe, prüfe die Preise und Zuschläge anhand der Speisekarte, sie werden nicht automatisch hochgerechnet.",
+      "title" : "Größe in Zentimetern"
+    },
+    "toppings" : {
+      "text" : "Wähle die Zutaten und trage jeweils den Aufpreis pro Pizza ein. 0 € ist bei kostenlosen Zutaten erlaubt. Bei mehreren Pizzen wird der vollständige Preis später mit der Stückzahl multipliziert. Die Vorschau zeigt Zutaten symbolisch und Saucen obenauf, keine Mengen oder Qualität. Eigene Zutaten kannst du ergänzen.",
+      "title" : "Beläge und Aufpreise"
+    }
+  },
   "examples" : [
     {
       "exampleSnapshot" : "14.12.2026",
@@ -1614,6 +1648,104 @@
       ]
     }
   },
+  "ingredientGroups" : [
+    {
+      "id" : "meat",
+      "keys" : [
+        "chicken",
+        "ham",
+        "salami"
+      ],
+      "title" : "Fleisch",
+      "words" : [
+        "speck",
+        "bacon",
+        "rind",
+        "schwein",
+        "pute",
+        "doner"
+      ]
+    },
+    {
+      "id" : "seafood",
+      "keys" : [
+        "tuna",
+        "shrimp"
+      ],
+      "title" : "Fisch & Meeresfrüchte",
+      "words" : [
+        "lachs",
+        "sardell",
+        "muschel",
+        "calamari",
+        "meeresfruchte"
+      ]
+    },
+    {
+      "id" : "plants",
+      "keys" : [
+        "mushroom",
+        "broccoli",
+        "pineapple",
+        "pepper",
+        "onion",
+        "spinach",
+        "corn"
+      ],
+      "title" : "Gemüse & Obst",
+      "words" : [
+        "tomate",
+        "olive",
+        "knoblauch",
+        "rucola",
+        "artischock",
+        "jalapeno",
+        "aubergine"
+      ]
+    },
+    {
+      "id" : "dairy",
+      "keys" : [
+        "cheese",
+        "gorgonzola",
+        "mozzarella"
+      ],
+      "title" : "Käse & weitere tierische Produkte",
+      "words" : [
+        "feta",
+        "parmesan",
+        "sahne",
+        "butter",
+        "ei",
+        "eier"
+      ]
+    },
+    {
+      "id" : "sauces",
+      "keys" : [
+        "hollandaise",
+        "bbq",
+        "garlic"
+      ],
+      "title" : "Saucen",
+      "words" : [
+        "sauce",
+        "sosse",
+        "soße",
+        "dressing"
+      ]
+    },
+    {
+      "id" : "other",
+      "keys" : [
+
+      ],
+      "title" : "Weitere Zutaten",
+      "words" : [
+
+      ]
+    }
+  ],
   "nameSuggestions" : [
     {
       "hasRecipe" : true,

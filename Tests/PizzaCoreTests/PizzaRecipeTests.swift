@@ -61,4 +61,10 @@ final class PizzaRecipeTests: XCTestCase {
         XCTAssertEqual(try PizzaBackup.decode(PizzaBackup(offers: [offer]).data()).offers.first?.variety, "Hawaii")
     }
 
+    func testIngredientGroupsKeepSaucesSeparateAndUnknownItemsVisible() {
+        let expected = ["Hähnchenbrustfilet": "meat", "Putenschinken": "meat", "Scampi": "seafood", "Thunfisch": "seafood", "Ananas": "plants", "Champignons": "plants", "Extra Käse": "dairy", "Ei": "dairy", "Knoblauchsauce": "sauces", "Sahnesauce": "sauces", "Eigene Spezialität": "other", "": "other"]
+        for (name, group) in expected { XCTAssertEqual(PizzaIngredients.group(for: name), group, name) }
+        XCTAssertEqual(PizzaIngredients.groups.map(\.id), ["meat", "seafood", "plants", "dairy", "sauces", "other"])
+    }
+
 }

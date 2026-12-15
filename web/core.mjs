@@ -163,3 +163,10 @@ export function applyRecipePreset(drafts,preset) {
   const selected=drafts.filter(t=>t.included).map(t=>t.name);
   return selectRecipeIngredients(preset.toppings.map(t=>({name:t.name,price:(t.priceCents/100).toFixed(2).replace('.',','),included:false})),selected);
 }
+
+export function ingredientGroup(name,groups) {
+  const key=ingredientKey(name),n=ingredientFold(name);
+  const matches=g=>g.keys.includes(key)||g.words.some(w=>['ei','eier'].includes(w)?n.split(' ').includes(w):n.includes(w));
+  const sauces=groups.find(g=>g.id==='sauces');if(sauces&&matches(sauces))return 'sauces';
+  return groups.find(matches)?.id??'other';
+}

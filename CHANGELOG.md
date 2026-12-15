@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.3.0
+
+- Lange Erklärungen im Beleger-Editor durch Info-Symbole rechts an Feld- und Abschnittstiteln ersetzt. Ein Klick zeigt eine kompakte Hilfe, ohne das Formular zu verlängern. Auf dem iPhone wird dabei die Tastatur ausgeblendet.
+- Zutaten nach Fleisch, Fisch und Meeresfrüchten, Gemüse und Obst, Käse und weiteren tierischen Produkten, Saucen sowie weiteren Zutaten gruppiert. Innerhalb der Gruppen alphabetisch sortiert, bei ausreichender Breite weiterhin zweispaltig.
+- Kurze Rückmeldungen zu erkannten Pizzanamen und Preiswarnungen bleiben im Formular sichtbar. Eingaben bleiben beim Öffnen und Schließen der Hilfe erhalten.
+- Gemeinsame Hilfetexte und Gruppendefinitionen für Apple-App und Web. 32 Swift-Tests und 21 Webtests.
+
 ## 1.2.0
 
 - Beleger haben einen eigenen Pizzanamen und lassen sich unter derselben Sorte wie fertige Menüangebote vergleichen. Die Kennzeichnung als selbst zusammengestellte Beleger bleibt auf Karten, im Direktvergleich und im geteilten Text erhalten.

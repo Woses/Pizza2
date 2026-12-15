@@ -1,4 +1,4 @@
-import {matchPizzaName,nameSuggestions,selectRecipeIngredients,applyRecipePreset,ingredientKey} from '../core.mjs';
+import {ingredientGroup,matchPizzaName,nameSuggestions,selectRecipeIngredients,applyRecipePreset,ingredientKey} from '../core.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -72,4 +72,10 @@ test('ingredient suggestions select one alias and keep missing toppings unpriced
   assert.notEqual(ingredientKey('Gorgonzola'),ingredientKey('Extra Käse'));
   assert.equal(ingredientKey('BBQ-Sauce'),'bbq');assert.equal(ingredientKey('Knoblauch-Sauce'),'garlic');assert.equal(ingredientKey('Sauce Hollandaise'),'hollandaise');
   assert.equal(Object.keys(catalog.sauceStyles).length,3);
+});
+
+test('ingredient groups classify aliases, keep sauces out of vegetables and retain unknown ingredients',()=>{
+  const expected={'Hähnchenbrustfilet':'meat','Putenschinken':'meat','Scampi':'seafood','Thunfisch':'seafood','Ananas':'plants','Champignons':'plants','Extra Käse':'dairy','Ei':'dairy','Knoblauchsauce':'sauces','Sahnesauce':'sauces','Eigene Spezialität':'other','':'other'};
+  for(const [name,group] of Object.entries(expected))assert.equal(ingredientGroup(name,catalog.ingredientGroups),group,name);
+  assert.deepEqual(catalog.ingredientGroups.map(g=>g.id),['meat','seafood','plants','dairy','sauces','other']);
 });

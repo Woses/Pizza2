@@ -86,7 +86,7 @@ jobs:
 
           Enthalten sind ein transparentes Pizza²-Logo, 16 Sorten mit symbolischen Illustrationen und 51 öffentliche Preisbeispiele mit neutralen Geschäftsnamen. Die Beispiele sind gespeicherte Menüpreise mit Abrufdatum, keine Live-Angebote.
 
-          Neu sind benannte Beleger mit Rezeptvorschlägen, automatischer Zutatenauswahl und Kennzeichnung im Vergleich. Zutaten-Symbole und eine dynamische Vorschau zeigen die Pizza mit darüber verteilter Hollandaise, BBQ- oder Knoblauchsauce. Bei ausreichender Breite stehen zwei Zutaten nebeneinander. Die Web-Version bietet dieselben Funktionen; JSON-Sicherungen erhalten Namen und Beläge beim Austausch mit der Apple-App.
+          Neu sind kompakte Info-Symbole an den Feld- und Abschnittstiteln sowie eine gruppierte, alphabetisch sortierte Zutatenliste. Erklärungen öffnen sich bei Bedarf, ohne das Formular zu verlängern. Auf dem iPhone wird die Tastatur dafür ausgeblendet. Die bisherigen Beleger-Funktionen mit Namensvorschlägen, dynamischer Vorschau und Saucenebenen bleiben enthalten.
 
           Downloads:
           * macOS DMG: öffnen und Pizza².app in Programme ziehen. Für Intel und Apple Silicon, ohne kostenpflichtiges Entwicklerkonto nutzbar. Lokal signiert und nicht notarisiert; macOS kann beim ersten Start eine ausdrückliche Freigabe verlangen. Anleitung liegt im DMG.

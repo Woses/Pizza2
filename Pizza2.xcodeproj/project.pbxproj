@@ -16,6 +16,7 @@
 		2D74EB32D29E0CBB93CB6FB3 /* PizzaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0CCE9B0361CF8366DF0CBD0E /* PizzaCore */; };
 		31BBE0F46152B5B20942436C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A296596C169FFB878DE167AF /* PrivacyInfo.xcprivacy */; };
 		355C7890157FF6FBF2E5F399 /* PizzaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3580649CB43CC7FDF1C6A1C4 /* PizzaApp.swift */; };
+		3BB9A784B7A231498A49EC3E /* EditorInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13C9E2A566DFE17DE81B9659 /* EditorInfo.swift */; };
 		4022D1183B768013CF149796 /* RecipePizzaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65E1A105D4B9CF2EB3706834 /* RecipePizzaView.swift */; };
 		492FF570C885625AB2774528 /* RecipePizzaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65E1A105D4B9CF2EB3706834 /* RecipePizzaView.swift */; };
 		49578EC1FF8D3F33E83A7151 /* Pizza2-Watch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 830774312BAA734077CDA393 /* Pizza2-Watch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -23,6 +24,7 @@
 		650C4F8FE256A75B9E8DF42E /* PizzaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3A781D640E31F2827D4D1D06 /* PizzaCore */; };
 		7F78A494C316010E30B0A0AB /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8DD1876B5C29D1B3B29FFBA /* ComparisonView.swift */; };
 		80B689981EA7E1A13743927A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A296596C169FFB878DE167AF /* PrivacyInfo.xcprivacy */; };
+		82FBF88193C7AD4769B4B9CE /* EditorInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13C9E2A566DFE17DE81B9659 /* EditorInfo.swift */; };
 		9CC2A5C6FE4635E3323F5083 /* DirectComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58C98E03191D2DF7872238E3 /* DirectComparisonView.swift */; };
 		A33152467B9D774B19AE40D1 /* PizzaStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 6EB012B3662897A2146FFDAF /* PizzaStorage */; };
 		B27575923438415EB5385CA1 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A296596C169FFB878DE167AF /* PrivacyInfo.xcprivacy */; };
@@ -60,6 +62,7 @@
 
 /* Begin PBXFileReference section */
 		04BAF6AD2B2A2CDA05C12EB7 /* Pizza2-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "Pizza2-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		13C9E2A566DFE17DE81B9659 /* EditorInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorInfo.swift; sourceTree = "<group>"; };
 		2175C7BB31FA424E8CCD87BC /* Pizza2 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Pizza2; path = .; sourceTree = SOURCE_ROOT; };
 		3580649CB43CC7FDF1C6A1C4 /* PizzaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PizzaApp.swift; sourceTree = "<group>"; };
 		3C2C8CB14991EEBD53F8FCB2 /* Pizza2-Mac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Pizza2-Mac.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -148,6 +151,7 @@
 				A8DD1876B5C29D1B3B29FFBA /* ComparisonView.swift */,
 				8364A2CD476E530CC7233D27 /* DataManagementView.swift */,
 				58C98E03191D2DF7872238E3 /* DirectComparisonView.swift */,
+				13C9E2A566DFE17DE81B9659 /* EditorInfo.swift */,
 				3CC5FD4114CE78BE2CA0130C /* OfferEditor.swift */,
 				3580649CB43CC7FDF1C6A1C4 /* PizzaApp.swift */,
 				65E1A105D4B9CF2EB3706834 /* RecipePizzaView.swift */,
@@ -307,6 +311,7 @@
 				7F78A494C316010E30B0A0AB /* ComparisonView.swift in Sources */,
 				106209A31F8149471CDD65F7 /* DataManagementView.swift in Sources */,
 				262EADB119ECE4011F965289 /* DirectComparisonView.swift in Sources */,
+				82FBF88193C7AD4769B4B9CE /* EditorInfo.swift in Sources */,
 				616F2B738BD5FCC899DD48CC /* OfferEditor.swift in Sources */,
 				355C7890157FF6FBF2E5F399 /* PizzaApp.swift in Sources */,
 				492FF570C885625AB2774528 /* RecipePizzaView.swift in Sources */,
@@ -328,6 +333,7 @@
 				C2F188C326580D889DF80212 /* ComparisonView.swift in Sources */,
 				1BEDDB0972F3AB53EA779C6F /* DataManagementView.swift in Sources */,
 				9CC2A5C6FE4635E3323F5083 /* DirectComparisonView.swift in Sources */,
+				3BB9A784B7A231498A49EC3E /* EditorInfo.swift in Sources */,
 				D0A75BEBC270FE6670EE5E02 /* OfferEditor.swift in Sources */,
 				1EAAC8ED546A952C56C82165 /* PizzaApp.swift in Sources */,
 				4022D1183B768013CF149796 /* RecipePizzaView.swift in Sources */,
@@ -455,7 +461,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -479,7 +485,7 @@
 				INFOPLIST_KEY_CFBundleName = "Pizza²";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -541,7 +547,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -559,7 +565,7 @@
 				INFOPLIST_KEY_CFBundleName = "Pizza²";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

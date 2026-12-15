@@ -29,7 +29,7 @@ struct OfferEditor: View {
     private var matchingName: PizzaNameSuggestion? { PizzaIngredients.match(variety, in: suggestions) }
     private var filteredSuggestions: [PizzaNameSuggestion] {
         let q = PizzaIngredients.folded(variety)
-        return Array(suggestions.filter { q.isEmpty || PizzaIngredients.folded($0.name).contains(q) }.prefix(5))
+        return Array(suggestions.filter { !q.isEmpty && PizzaIngredients.folded($0.name).contains(q) }.prefix(3))
     }
     private var presets: [PizzaBuilderPreset] { (try? PizzaBuilderCatalog.presets()) ?? [] }
     private var preset: PizzaBuilderPreset? { presets.first { $0.id == presetID } }
@@ -69,7 +69,7 @@ struct OfferEditor: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("1 · Sorte und Geschäft") {
+                Section {
                     Group {
                         if isBuilder { RecipePizzaView(ingredients: toppings.filter(\.included).map(\.name)).frame(width: 150, height: 150) }
                         else { Image(PizzaCatalog.artwork(for: variety)).resizable().scaledToFit().frame(height: 90) }
@@ -78,18 +78,25 @@ struct OfferEditor: View {
                     Menu("Pizzasorte auswählen") {
                         ForEach(PizzaCatalog.varieties, id: \.self) { name in Button(name) { variety = name } }
                     }
-                    TextField(isBuilder ? "Name deiner Pizza, z. B. Hawaii" : "Sorte, z. B. Margherita", text: $variety)
-                    if isBuilder { nameSuggestions }
-                    TextField("Geschäft (Pflichtfeld)", text: $shop)
-                    if isBuilder {
-                        Text("Ein Beleger startet mit einer Margherita. Wähle die Zutaten und trage die jeweiligen Aufpreise ein.").font(.footnote).foregroundStyle(PizzaTheme.muted)
-                        Picker("Preisvorlage", selection: $presetID) {
-                            Text("Eigene Preise").tag("")
-                            ForEach(presets) { Text("\($0.shop) · \($0.size.label)").tag($0.id) }
-                        }
-                        if let preset { Text(preset.note).font(.footnote).foregroundStyle(PizzaTheme.muted) }
+                    VStack(alignment: .leading, spacing: 0) {
+                        EditorInfoHeader(title: isBuilder ? "Name deiner Pizza" : "Pizzasorte", topic: "name")
+                        TextField("Zum Beispiel Hawaii", text: $variety)
                     }
-                }
+                    if isBuilder { nameSuggestions }
+                    VStack(alignment: .leading, spacing: 0) {
+                        EditorInfoHeader(title: "Geschäft", topic: "shop")
+                        TextField("Name des Geschäfts", text: $shop)
+                    }
+                    if isBuilder {
+                        VStack(alignment: .leading, spacing: 0) {
+                            EditorInfoHeader(title: "Preisvorlage", topic: "preset", extra: preset?.note ?? "")
+                            Picker("Preisvorlage", selection: $presetID) {
+                                Text("Eigene Preise").tag("")
+                                ForEach(presets) { Text("\($0.shop) · \($0.size.label)").tag($0.id) }
+                            }.labelsHidden()
+                        }
+                    }
+                } header: { EditorInfoHeader(title: "1 · Sorte und Geschäft", topic: "overview") }
                 sizeSection
                 priceSection
                 if isBuilder { toppingSection }
@@ -97,7 +104,7 @@ struct OfferEditor: View {
                     Text("Zum Speichern fehlt noch das Geschäft.").font(.footnote).foregroundStyle(PizzaTheme.muted)
                 }
                 if original?.isExample == true {
-                    Text("Dieses Angebot bleibt als Beispiel gekennzeichnet. Bei Änderungen entfällt das Abrufdatum.").font(.footnote).foregroundStyle(PizzaTheme.muted)
+                    EditorInfoHeader(title: "Beispielangebot", topic: "example").font(.caption)
                 }
                 if let validationMessage { Text(validationMessage).foregroundStyle(PizzaTheme.tomato) }
                 if let message = store.errorMessage { Text(message).foregroundStyle(PizzaTheme.tomato) }
@@ -131,7 +138,6 @@ struct OfferEditor: View {
     }
     private var nameSuggestions: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Der Name wird mit bekannten Sorten und deinen gespeicherten Rezepten abgeglichen. Bei einem Treffer werden die passenden Beläge ausgewählt. Die Aufpreise stammen weiter vom gewählten Anbieter oder von dir.").font(.footnote).foregroundStyle(PizzaTheme.muted)
             ForEach(filteredSuggestions) { suggestion in
                 Button { variety = suggestion.name; if suggestion.hasRecipe { selectIngredients(suggestion.ingredients) } } label: {
                     VStack(alignment: .leading, spacing: 3) {
@@ -142,9 +148,8 @@ struct OfferEditor: View {
             }
             if let match = matchingName {
                 let count = store.offers.filter { PizzaIngredients.folded($0.variety) == PizzaIngredients.folded(match.name) }.count
-                Text("Passend zu \(match.name), \(count) gespeicherte Angebote mit diesem Namen. Im Sortenfilter kannst du sie zusammen vergleichen. Beläge bitte mit der Speisekarte abgleichen.").font(.footnote).foregroundStyle(PizzaTheme.muted)
+                Text(match.hasRecipe ? "✓ Zutaten ausgewählt · \(count) passende Angebote" : "Name erkannt · Beläge selbst auswählen").font(.footnote).foregroundStyle(PizzaTheme.muted)
             }
-            Text("Beleger bleiben als selbst zusammengestellt gekennzeichnet. Die Vorschau zeigt die gewählten Zutaten symbolisch. Saucen werden obenauf verteilt. Mengen und Qualität werden nicht bewertet.").font(.caption).foregroundStyle(PizzaTheme.muted)
         }
     }
     private func selectIngredients(_ names: [String]) {
@@ -161,7 +166,7 @@ struct OfferEditor: View {
         }
     }
     private var sizeSection: some View {
-        Section("2 · Größe in Zentimetern") {
+        Section {
             Picker("Form", selection: $shape) { ForEach(PizzaShape.allCases) { Text($0.title).tag($0) } }.pickerStyle(.segmented)
             if shape == .round {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 84))], spacing: 8) { sizePresets }
@@ -174,46 +179,58 @@ struct OfferEditor: View {
             if let preset, (try? sizeValue()) != preset.size {
                 Text("Die Größe weicht von der Vorlage ab. Die Aufpreise wurden nicht hochgerechnet. Bitte prüfe sie anhand deiner Karte.").font(.footnote).foregroundStyle(PizzaTheme.tomato)
             }
-        }
+        } header: { EditorInfoHeader(title: "2 · Größe in Zentimetern", topic: "size") }
     }
     private var priceSection: some View {
-        Section(isBuilder ? "3 · Margherita-Basis und Gesamtpreis" : "3 · Gesamtpreis und Ergebnis") {
+        Section {
             measurementField(isBuilder ? "Preis der Margherita-Basis (€)" : "Gesamtpreis in €", text: $price)
             if let preview {
                 if isBuilder { LabeledContent("Basis + gewählte Beläge", value: PizzaFormat.money(Double(preview.cents) / 100)) }
                 LabeledContent("Fläche", value: "\(PizzaFormat.number(preview.area, digits: 2)) dm²")
                 LabeledContent("Vergleichspreis", value: PizzaFormat.unitPrice(Double(preview.cents) / 100 / preview.area)).font(.headline).foregroundStyle(PizzaTheme.tomato)
                 if isBuilder, let recipe = try? recipeValue() { Text(recipe.summary).font(.footnote).foregroundStyle(PizzaTheme.muted) }
-            } else {
-                Text(isBuilder ? "Gib den Basispreis und den Aufpreis jeder gewählten Zutat ein. 0 € ist bei kostenlosen Zutaten erlaubt." : "Gib Maße und Gesamtpreis ein. Der Flächenpreis erscheint sofort, auch ohne Geschäft.").font(.footnote).foregroundStyle(PizzaTheme.muted)
             }
-        }
+        } header: { EditorInfoHeader(title: isBuilder ? "3 · Basis und Gesamtpreis" : "3 · Gesamtpreis und Ergebnis", topic: "price") }
+    }
+    private func toppingIndices(_ group: String) -> [Int] {
+        toppings.indices.filter { PizzaIngredients.group(for: toppings[$0].name) == group }
+            .sorted { toppings[$0].name.localizedStandardCompare(toppings[$1].name) == .orderedAscending }
     }
     private var toppingSection: some View {
-        Section("4 · Beläge und Aufpreise") {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .top), count: ingredientWidth >= 500 ? 2 : 1), alignment: .leading, spacing: 12) {
-              ForEach($toppings) { $topping in
-                VStack(alignment: .leading, spacing: 8) {
-                    Toggle(isOn: $topping.included) {
-                        HStack(spacing: 10) {
-                            IngredientSymbol(name: topping.name).frame(width: 30, height: 30).accessibilityHidden(true)
-                            Text(topping.name.isEmpty ? "Eigene Zutat" : topping.name)
+        Section {
+            VStack(alignment: .leading, spacing: 18) {
+                ForEach(PizzaIngredients.groups) { group in
+                    let indices = toppingIndices(group.id)
+                    if !indices.isEmpty {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(group.title).font(.subheadline.bold()).foregroundStyle(PizzaTheme.ink)
+                            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .top), count: ingredientWidth >= 500 ? 2 : 1), alignment: .leading, spacing: 12) {
+                                ForEach(indices, id: \.self) { index in toppingRow($toppings[index]) }
+                            }
                         }
                     }
-                    if topping.custom { TextField("Name der Zutat", text: $topping.name) }
-                    if topping.included { measurementField("Aufpreis (€)", text: $topping.price) }
-                }.padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .background(PizzaTheme.surface, in: RoundedRectangle(cornerRadius: 12))
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(PizzaTheme.border.opacity(0.5)))
-              }
+                }
             }.background(GeometryReader { proxy in
                 Color.clear.onAppear { ingredientWidth = proxy.size.width }.onChange(of: proxy.size.width) { _, value in ingredientWidth = value }
             })
             Button("Eigene Zutat hinzufügen", systemImage: "plus.circle") {
                 toppings.append(ToppingDraft(name: "", price: "", included: true, custom: true))
             }.disabled(toppings.count >= 50)
-            Text("Pro Zutat gilt der eingegebene Aufpreis einmal pro Pizza. Die Summe wird später mit der Stückzahl multipliziert. Vorlagen verwenden Menüpreise, Kombinationen werden daraus berechnet. Beim Vorlagenwechsel bleiben die gewählten Zutaten erhalten. Fehlt eine Zutat in der Vorlage, trägst du ihren Aufpreis selbst ein.").font(.footnote).foregroundStyle(PizzaTheme.muted)
-        }
+        } header: { EditorInfoHeader(title: "4 · Beläge und Aufpreise", topic: "toppings") }
+    }
+    private func toppingRow(_ topping: Binding<ToppingDraft>) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Toggle(isOn: topping.included) {
+                HStack(spacing: 10) {
+                    IngredientSymbol(name: topping.wrappedValue.name).frame(width: 30, height: 30).accessibilityHidden(true)
+                    Text(topping.wrappedValue.name.isEmpty ? "Eigene Zutat" : topping.wrappedValue.name)
+                }
+            }
+            if topping.wrappedValue.custom { TextField("Name der Zutat", text: topping.name) }
+            if topping.wrappedValue.included { measurementField("Aufpreis (€)", text: topping.price) }
+        }.padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(PizzaTheme.surface, in: RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(PizzaTheme.border.opacity(0.5)))
     }
     private var sizePresets: some View {
         ForEach(PizzaCatalog.diameters, id: \.self) { value in
