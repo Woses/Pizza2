@@ -191,10 +191,13 @@ export function startLayout(win = typeof window !== 'undefined' ? window : undef
   let frame = 0;
   let resizeObserver;
 
+  let pendingScroll = null;
+
   const update = () => {
     frame = 0;
     const previousPlacement = root.dataset.layout;
-    const previousScroll = numberOf(win.scrollY, 0);
+    const currentScroll = numberOf(win.scrollY, 0);
+    const previousScroll = pendingScroll ?? currentScroll;
     const width = numberOf(win.innerWidth);
     const height = numberOf(win.innerHeight);
     const layout = chooseLayout({ width, height, segments: readViewportSegments(win) });
@@ -235,6 +238,9 @@ export function startLayout(win = typeof window !== 'undefined' ? window : undef
       const restore = () => { try { win.scrollTo({ top: previousScroll, behavior: 'auto' }); } catch { win.scrollTo(0, previousScroll); } };
       if (typeof win.requestAnimationFrame === 'function') win.requestAnimationFrame(restore);
       else restore();
+      pendingScroll = null;
+    } else if (previousPlacement === layout.placement) {
+      pendingScroll = null;
     }
     if (typeof win.CustomEvent === 'function') {
       doc.dispatchEvent(new win.CustomEvent('pizza2:layoutchange', { detail: layout }));
@@ -249,7 +255,12 @@ export function startLayout(win = typeof window !== 'undefined' ? window : undef
 
   update();
   win.addEventListener('resize', schedule, { passive: true });
-  win.addEventListener('orientationchange', schedule);
+  win.addEventListener('orientationchange', () => {
+    // Some mobile browsers adjust scroll before dispatching the resize event.
+    // Remember the pre-rotation position so a layout switch can restore it.
+    pendingScroll = numberOf(win.scrollY, 0);
+    schedule();
+  });
   if (win.visualViewport) {
     win.visualViewport.addEventListener('resize', schedule);
     win.visualViewport.addEventListener('scroll', schedule);

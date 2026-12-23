@@ -100,9 +100,21 @@ Start/Prüfung:
 ```sh
 node --test web/tests/*.test.mjs
 node tools/build-web.mjs
+node tools/check-web-native.mjs          # braucht Swift (macOS oder Linux-Container)
 python3 -m http.server 8765 --directory build/web --bind 127.0.0.1
 # manuell: Entwicklertools/Response-Modus bei 320×640, 390×844, 844×390, 767×500, 768×500, 768×339, 768×340
 # native: swift test; Xcode-Simulator/Device: compare view im Hoch-/Querformat und im Split View
 ```
 
-Grenzen: Echte Faltgeräte-Segmente hängen vom Browser/System ab und wurden hier nicht auf Hardware geprüft; ein WebKit- oder Playwright-Lauf ist kein iPhone-Test. Die native App kompiliert/testet auf diesem Linux-Host nicht (kein Xcode/Swift); CI prüft es auf macOS. Sichtbare Auswahl ist nicht nur Farbe (`aria-expanded`, Unterstreichung, Rahmen; native Labels/Werte), Ziele sind mindestens 44 × 44 CSS-Pixel/px, Safe Areas und Tastatur-Abstand werden über `env(safe-area-inset-*)` und `--keyboard-inset` berücksichtigt.
+Zusätzlicher Browser-Regressionstest (optional, nicht Teil der macOS-CI): `tools/check-responsive-browser.mjs` prüft mit Playwright/Chromium und WebKit die sieben Viewports, genau eine `nav#app-actions`, keinen horizontalen Überlauf, Touch-Ziele, `aria-expanded`, Auswahl-/Scroll-Erhalt beim Layoutwechsel sowie die optionale Segment-API. Beispiel im offiziellen Playwright-Container:
+
+```sh
+docker run --rm -e PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+  -v "$PWD/build/web":/workspace/build/web:ro -v "$PWD/tools/check-responsive-browser.mjs":/check.mjs:ro \
+  -w /tmp mcr.microsoft.com/playwright:v1.55.0-jammy \
+  bash -lc 'mkdir -p pw && cd pw && npm init -y >/dev/null 2>&1 && npm install playwright@1.55.0 --no-audit --no-fund >/dev/null 2>&1 && cp /check.mjs ./check.mjs && WEB_ROOT=/workspace/build/web node check.mjs'
+```
+
+Linux-Swift: Das Paket baut und testet auch außerhalb von macOS (`swift:6.0`-Container, `swift test`: 39 Tests, 0 Fehler; `swift run PizzaWebExport` erzeugt denselben `catalog.json`). Dafür sind bedingte `canImport`-Zweige in `PizzaLayout.swift`, `OfferStore.swift` und `WebExport/main.swift`; Apple-Plattformen nutzen weiterhin `CoreGraphics`, `Combine` und `CryptoKit`. Der aktuelle Linux-Container belegt nur die Swift-Paketebene, nicht die SwiftUI-/Xcode-App.
+
+Grenzen: Echte Faltgeräte-Segmente hängen vom Browser/System ab und wurden hier nicht auf Hardware geprüft; ein WebKit- oder Playwright-Lauf ist kein iPhone-Test. Die native Segment-/Faltenerkennung ist weiterhin nicht an eine Geräte-API angebunden (`ComparisonView(segments:)` ist optional); physische iPhone-/Duo-Tests und der Xcode-Simulator stehen aus. CI prüft die native App auf macOS. Sichtbare Auswahl ist nicht nur Farbe (`aria-expanded`, Unterstreichung, Rahmen; native Labels/Werte), Ziele sind mindestens 44 × 44 CSS-Pixel/px, Safe Areas und Tastatur-Abstand werden über `env(safe-area-inset-*)` und `--keyboard-inset` berücksichtigt.
