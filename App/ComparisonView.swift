@@ -21,6 +21,8 @@ private struct OfferEditorRequest: Identifiable {
 }
 
 struct ComparisonView: View {
+    /// Optional platform-supplied fold/duo segments. Without them the viewport is used.
+    var segments: [CGRect] = []
     @EnvironmentObject private var store: OfferStore
     @State private var variety = ""
     @State private var shop = ""
@@ -49,18 +51,37 @@ struct ComparisonView: View {
     private var activeFilters: Int { [!variety.isEmpty, !shop.isEmpty, favoritesOnly, scope != .all, !budget.isEmpty].filter { $0 }.count }
 
     var body: some View {
-        NavigationStack {
-            mainScroll
-                .toolbar {
-                    ToolbarItem(placement: .automatic) {
-                        Button { showData = true } label: { Label("Daten & Hilfe", systemImage: "gearshape") }
-                            .accessibilityIdentifier("dataHelp")
-                    }
-                    ToolbarItem(placement: .primaryAction) {
-                        Menu {
-                            Button("Angebot hinzufügen") { editorRequest = OfferEditorRequest() }.keyboardShortcut("n", modifiers: .command)
-                            Button("Beleger zusammenstellen") { editorRequest = OfferEditorRequest(initialVariety: "Beleger") }
-                        } label: { Label("Angebot hinzufügen", systemImage: "plus") }
+        GeometryReader { geometry in
+            let decision = PizzaLayoutEngine.decide(viewport: geometry.size, segments: segments)
+            NavigationStack {
+                Group {
+                    if decision.placement == .rail {
+                        HStack(spacing: 0) {
+                            mainScroll
+                            Divider()
+                            globalActions(vertical: true)
+                                .frame(width: decision.railRegion?.width ?? PizzaLayoutRules.railWidth)
+                                .frame(maxHeight: .infinity, alignment: .top)
+                                .padding(.vertical, 10)
+                                .padding(.horizontal, 8)
+                                .background(PizzaTheme.surface)
+                                .accessibilityElement(children: .contain)
+                                .accessibilityIdentifier("appActionsRail")
+                        }
+                    } else {
+                        mainScroll
+                            .safeAreaInset(edge: .bottom) {
+                                VStack(spacing: 0) {
+                                    Divider()
+                                    globalActions(vertical: false)
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 10)
+                                        .padding(.horizontal, 16)
+                                        .background(PizzaTheme.surface)
+                                        .accessibilityElement(children: .contain)
+                                        .accessibilityIdentifier("appActionsBottom")
+                                }
+                            }
                     }
                 }
                 .sheet(item: $editorRequest) { request in OfferEditor(offer: request.offer, asTemplate: request.asTemplate, initialVariety: request.initialVariety).environmentObject(store) }
@@ -77,8 +98,56 @@ struct ComparisonView: View {
                 .onChange(of: store.offers.map(\.id)) { _, ids in selectedIDs.removeAll { !ids.contains($0) } }
                 .onChange(of: varieties) { _, values in if !values.contains(variety) { variety = "" } }
                 .onChange(of: shops) { _, values in if !values.contains(shop) { shop = "" } }
+            }
         }
     }
+
+    @ViewBuilder private func globalActions(vertical: Bool) -> some View {
+        if vertical {
+            VStack(spacing: 10) {
+                dataHelpAction(vertical: true)
+                addOfferAction(vertical: true)
+            }
+        } else {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    dataHelpAction(vertical: false)
+                    addOfferAction(vertical: false)
+                }
+                VStack(spacing: 10) {
+                    dataHelpAction(vertical: false)
+                    addOfferAction(vertical: false)
+                }
+            }
+        }
+    }
+
+    private func dataHelpAction(vertical: Bool) -> some View {
+        Button { showData = true } label: {
+            Label("Daten & Hilfe", systemImage: "gearshape")
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: vertical ? CGFloat.infinity : nil, minHeight: PizzaLayoutRules.minimumTouchTarget)
+        }
+        .buttonStyle(.bordered)
+        .accessibilityIdentifier("dataHelp")
+        .accessibilityValue(Text(showData ? "Geöffnet" : "Geschlossen"))
+    }
+
+    private func addOfferAction(vertical: Bool) -> some View {
+        Menu {
+            Button("Angebot hinzufügen") { editorRequest = OfferEditorRequest() }.keyboardShortcut("n", modifiers: .command)
+            Button("Beleger zusammenstellen") { editorRequest = OfferEditorRequest(initialVariety: "Beleger") }
+        } label: {
+            Label("Angebot hinzufügen", systemImage: "plus")
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: vertical ? CGFloat.infinity : nil, minHeight: PizzaLayoutRules.minimumTouchTarget)
+        }
+        .buttonStyle(.borderedProminent)
+        .accessibilityIdentifier("addOffer")
+    }
+
     @ViewBuilder private var directSheet: some View {
         if selected.count == 2 {
             DirectComparisonView(first: selected[0], second: selected[1], onClose: { showDirect = false })

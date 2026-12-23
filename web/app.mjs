@@ -1,6 +1,8 @@
 import {ingredientGlyphSVG} from './ingredient-art.mjs';
+import {startLayout} from './layout.mjs';
 import {Library, area, unitPrice, sizeLabel, rank, cents, dimension, money, number, unit, escapeHTML as esc, validateOffer, validateOffers, decodeBackup, encodeBackup, importPlan, replaceExamples, order, validateRecipe, recipeTotal, recipeSummary, MAX_BYTES, ingredientFold, ingredientKey, nameSuggestions, matchPizzaName, selectRecipeIngredients, applyRecipePreset, ingredientGroup} from './core.mjs';
 const $ = id => document.getElementById(id);
+const layout = startLayout(window);
 const storage = {getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)};
 let library = new Library(storage);
 let catalog = {diameters:[24,26,28,30,32,34,40,48],varieties:['Margherita','Salami'],artwork:{},examples:[],snapshotDate:'',builderPresets:[],builderSnapshot:''};
@@ -82,6 +84,7 @@ function renderBar() {
   const selected=state.selected.length;
   $('selection-bar').hidden=!selected&&!library.undo;
   $('selection-bar').innerHTML=`<div class="bar-inner">${library.undo?'<button data-action="undo" class="quiet">↶ Letzte Listenänderung rückgängig</button>':''}${selected?`<span>${selected} von 2 gewählt</span><button class="primary" data-action="compare" ${selected!==2?'disabled':''}>Direktvergleich öffnen</button><button class="quiet" data-action="clear-selection">Auswahl leeren</button>`:''}</div>`;
+  if (typeof layout?.update === 'function') layout.update();
 }
 function resetFilters() {
   Object.assign(state,{query:'',variety:'',shop:'',favorites:false,scope:'all',maximum:null,sort:'unitPrice'});
@@ -96,10 +99,15 @@ function openModal(title,html,view) {
   close.setAttribute('aria-label',comparison?'Zur Angebotsübersicht':'Fenster schließen');
   if (!$('modal').open) $('modal').showModal();
   $('modal').scrollTop=0;
+  syncActionState();
 }
-function closeModal() { $('modal').close(); modalState=null; }
+function closeModal() { $('modal').close(); modalState=null; syncActionState(); }
+function syncActionState(){
+  $('open-data').setAttribute('aria-expanded',String(modalState?.type==='data'));
+  $('new-offer').setAttribute('aria-expanded',String(modalState?.type==='editor'));
+}
 $('close-dialog').addEventListener('click',closeModal);
-$('modal').addEventListener('close',()=>{modalState=null;});
+$('modal').addEventListener('close',()=>{modalState=null;syncActionState();});
 const infoButton = topic => `<button type="button" class="editor-info-button" data-action="editor-info" data-value="${topic}" aria-label="Information zu ${esc(catalog.editorHelp?.[topic]?.title??'diesem Feld')}"><span aria-hidden="true">ⓘ</span></button>`;
 const infoHeading = (title,topic) => `<span class="info-heading"><span>${title}</span>${infoButton(topic)}</span>`;
 function openEditorInfo(topic){

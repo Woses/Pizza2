@@ -18,7 +18,6 @@
   <a class="skip-link" href="#content">Zum Vergleich</a>
   <header class="topbar"><div class="topbar-inner">
     <a class="brand" href="./" aria-label="Pizza² Startseite"><img src="./assets/PizzaLogo.png" alt="" width="40" height="40"><span>Pizza<sup>2</sup></span></a>
-    <nav aria-label="App-Aktionen"><button id="open-data" class="icon-button" aria-label="Daten und Hilfe" title="Daten & Hilfe">⚙<span class="desktop-only"> Daten & Hilfe</span></button><button id="new-offer" class="primary"><span aria-hidden="true">＋</span> Angebot</button></nav>
   </div></header>
   <main id="content" tabindex="-1">
     <section class="intro"><img src="./assets/PizzaLogo.png" alt="" width="92" height="92"><div><p class="eyebrow">PIZZA², AUCH IM WEB</p><h1>Mehr Pizza fürs Geld.</h1><p>Rund oder Blech? Vergleich den Preis pro dm².</p></div></section>
@@ -39,6 +38,10 @@
     <section id="results-section" aria-labelledby="results-heading" hidden><div class="section-title"><h2 id="results-heading">Deine Angebote</h2><span id="result-count" class="muted"></span></div><div id="offers" class="offer-list"></div></section>
     <footer><p>Markiere zwei Karten für den Direktvergleich mit Stückzahlen und Lieferkosten.</p><p>Die Pizza-Illustrationen sind symbolisch, keine Produktfotos.</p><div class="button-row"><button data-action="builder" class="quiet">Beleger zusammenstellen</button><button data-action="math" class="quiet">So wird gerechnet</button><button data-action="data" class="quiet">Beispiele und Sicherungen</button></div><p class="fine">Deine Angebote bleiben in diesem Browser. Keine Anmeldung, keine Analyse- oder Werbedienste.</p><p class="fine"><a href="./sources.html">Über Pizza² und Beispielquellen</a> · <a href="https://github.com/Woses/Pizza2/releases">Mac-App und Apple-Projekt</a></p></footer>
   </main>
+  <nav id="app-actions" aria-label="App-Aktionen">
+    <button id="open-data" class="icon-button" aria-label="Daten und Hilfe" aria-controls="modal" aria-expanded="false"><span aria-hidden="true">⚙</span><span>Daten & Hilfe</span></button>
+    <button id="new-offer" class="primary" aria-controls="modal" aria-expanded="false"><span aria-hidden="true">＋</span><span>Angebot hinzufügen</span></button>
+  </nav>
   <aside id="selection-bar" aria-label="Vergleichsauswahl" hidden></aside>
   <div id="status" class="toast" role="status" aria-live="polite" hidden></div>
   <dialog id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="dialog-header"><h2 id="modal-title"></h2><button id="close-dialog" class="icon-button" aria-label="Fenster schließen">✕</button></div><div id="modal-body"></div></dialog>
