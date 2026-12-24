@@ -108,6 +108,22 @@ struct IngredientSymbol: View {
         }.accessibilityHidden(true)
     }
 }
+struct PizzaArtworkView: View {
+    let variety: String
+    let size: CGFloat
+
+    var body: some View {
+        let bounds = PizzaCatalog.artworkBounds(for: variety)
+        let imageWidth = size * CGFloat(bounds.sourceSize / bounds.width)
+        let imageHeight = size * CGFloat(bounds.sourceSize / bounds.height)
+        Image(PizzaCatalog.artwork(for: variety)).resizable().interpolation(.high)
+            .frame(width: imageWidth, height: imageHeight)
+            .offset(x: -size * CGFloat(bounds.minX / bounds.width), y: -size * CGFloat(bounds.minY / bounds.height))
+            .frame(width: size, height: size, alignment: .topLeading)
+            .accessibilityHidden(true)
+    }
+}
+
 struct RecipePizzaView: View {
     let ingredients: [String]
     var body: some View {
@@ -115,7 +131,7 @@ struct RecipePizzaView: View {
             let size = min(proxy.size.width, proxy.size.height)
             ZStack {
                 Circle().fill(Color(red: 0.96, green: 0.66, blue: 0.27))
-                Circle().stroke(Color(red: 0.42, green: 0.22, blue: 0.10), lineWidth: size * 0.025)
+                Circle().strokeBorder(Color(red: 0.42, green: 0.22, blue: 0.10), lineWidth: size * 0.025)
                 Circle().fill(Color(red: 0.84, green: 0.27, blue: 0.13)).padding(size * 0.065)
                 Circle().fill(Color(red: 1, green: 0.85, blue: 0.43)).padding(size * 0.09)
                 ForEach(0..<4) { i in

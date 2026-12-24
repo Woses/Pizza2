@@ -100,7 +100,7 @@ struct DirectComparisonView: View {
     private func orderCard(_ offer: PizzaOffer, name: String, count: Binding<Int>, delivery: Binding<String>, order: PizzaOrder?) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Group { if let recipe = offer.recipe { RecipePizzaView(ingredients: recipe.toppings.map(\.name)) } else { Image(PizzaCatalog.artwork(for: offer.variety)).resizable().scaledToFit() } }.frame(width: 56, height: 56).accessibilityHidden(true)
+                Group { if let recipe = offer.recipe { RecipePizzaView(ingredients: recipe.toppings.map(\.name)) } else { PizzaArtworkView(variety: offer.variety, size: 56) } }.frame(width: 56, height: 56).accessibilityHidden(true)
                 Text("Bestellung \(name)").font(.headline)
             }
             Text(offer.variety).font(.headline)

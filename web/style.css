@@ -23,19 +23,43 @@ select{appearance:none;-webkit-appearance:none;min-height:48px;padding-right:36p
    Thresholds live in web/layout.mjs (LAYOUT_RULES); this CSS only reacts to
    html[data-layout] and the geometry variables set by the layout controller. */
 :root{--rail-width:168px;--layout-gap:20px;--content-left:0px;--content-left-input:0px;--content-top:0px;--content-height:100dvh;--content-width:100vw;--content-right-gap:0px;--content-bottom-gap:0px;--rail-right-gap:0px;--rail-top:0px;--rail-height:100dvh;--actions-bar-height:0px;--selection-bar-height:0px;--keyboard-inset:0px}
+:root{--dock-shadow:0 14px 40px #211c1714,0 2px 8px #211c170f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--dock-shadow:0 14px 40px #0007,0 2px 8px #0006}}
+:root[data-theme=dark]{--dock-shadow:0 14px 40px #0007,0 2px 8px #0006}
 html[data-layout] body{padding-top:var(--content-top,0px)}html[data-layout] .topbar{margin-left:var(--content-left,0px);width:var(--content-width,100vw)}html[data-layout] .topbar-inner{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));padding-top:calc(12px + env(safe-area-inset-top))}
-#app-actions{position:fixed;z-index:30;left:var(--content-left,0px);width:var(--content-width,100vw);right:auto;bottom:calc(var(--content-bottom-gap,0px) + var(--keyboard-inset,0px));display:flex;align-items:stretch;justify-content:center;gap:12px;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 24px #0001}
-#app-actions button{flex:1 1 150px;max-width:320px;min-width:44px;min-height:48px;font-size:1rem;white-space:normal;text-align:center;line-height:1.25;padding:10px 12px}
-#app-actions [aria-expanded="true"]{border-color:var(--tomato);text-decoration:underline;text-underline-offset:4px;box-shadow:inset 0 -4px 0 var(--tomato)}
+#app-actions{position:fixed;z-index:30;left:var(--content-left,0px);width:var(--content-width,100vw);right:auto;bottom:calc(var(--content-bottom-gap,0px) + var(--keyboard-inset,0px));display:flex;align-items:flex-end;justify-content:center;padding:0 max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:transparent;border:0;box-shadow:none;pointer-events:none}
+#app-actions .actions-dock{display:flex;align-items:stretch;gap:8px;width:auto;max-width:100%;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--dock-shadow);pointer-events:auto}
+#app-actions .actions-caption{display:none}
+#app-actions .action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:48px;min-height:48px;padding:10px 12px;border:1px solid transparent;border-radius:16px;font-size:.93rem;font-weight:650;line-height:1.2;white-space:nowrap;transition:transform .12s ease,background-color .12s ease,box-shadow .12s ease}
+#app-actions .action:active{transform:translateY(1px)}
+#app-actions .action-icon{display:inline-grid;place-items:center;font-size:1.2rem;line-height:1}
+#app-actions .action-secondary{flex:0 0 auto;background:var(--canvas);border-color:var(--line);color:var(--ink);font-weight:600}
+#app-actions .action-secondary:hover{background:var(--soft)}
+#app-actions .action-primary{flex:0 1 auto;background:var(--tomato);border-color:var(--tomato);color:var(--on-accent);font-weight:700;box-shadow:0 4px 14px #a52b1826}
+#app-actions .action-primary:hover{background:var(--tomato);filter:brightness(.94)}
+#app-actions .action[aria-expanded="true"]{text-decoration:none}
+#app-actions .action-secondary[aria-expanded="true"]{background:var(--soft);border-color:var(--tomato);color:var(--tomato);box-shadow:inset 0 0 0 1px var(--tomato)}
+#app-actions .action-primary[aria-expanded="true"]{filter:brightness(.96);box-shadow:inset 0 0 0 2px var(--on-accent),0 4px 14px #a52b1826}
 html[data-layout="bottom"] main{width:min(960px,var(--content-width,100vw));max-width:min(960px,var(--content-width,100vw));margin-left:calc(var(--content-left,0px) + max(0px,(var(--content-width,100vw) - 960px)/2));margin-right:0;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));padding-bottom:calc(var(--actions-bar-height,0px) + var(--selection-bar-height,0px) + 48px + env(safe-area-inset-bottom) + var(--keyboard-inset,0px))}
-#selection-bar{bottom:calc(var(--content-bottom-gap,0px) + var(--actions-bar-height,0px) + var(--keyboard-inset,0px));left:calc(var(--content-left,0px) + max(0px,(var(--content-width,100vw) - 960px)/2));right:auto;width:min(960px,var(--content-width,100vw));padding-bottom:12px;border-radius:0}
-#selection-bar .bar-inner{max-width:none;padding:0 12px}
+#selection-bar{position:fixed;z-index:15;bottom:calc(var(--content-bottom-gap,0px) + var(--actions-bar-height,0px) + var(--keyboard-inset,0px) + 8px);left:calc(var(--content-left,0px) + max(0px,(var(--content-width,100vw) - 520px)/2));right:auto;width:min(520px,calc(var(--content-width,100vw) - 32px));padding:12px 14px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--dock-shadow)}
+#selection-bar .bar-inner{max-width:none;padding:0;gap:10px}
 .toast{left:calc(var(--content-left,0px) + var(--content-width,100vw)/2);bottom:calc(var(--content-bottom-gap,0px) + var(--actions-bar-height,0px) + var(--selection-bar-height,0px) + var(--keyboard-inset,0px) + 20px);max-width:min(600px,calc(var(--content-width,100vw) - 32px))}
-html[data-layout="rail"] #app-actions{top:var(--rail-top,0px);bottom:auto;left:auto;right:var(--rail-right-gap,0px);width:var(--rail-width,168px);height:min(var(--rail-height,100dvh),100dvh);flex-direction:column;justify-content:flex-start;align-items:stretch;gap:10px;overflow:auto;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) 12px;border-top:0;border-left:1px solid var(--line);box-shadow:-4px 0 24px #0001;border-radius:0}
-html[data-layout="rail"] #app-actions button{flex:0 0 auto;max-width:none;width:100%;min-height:56px;flex-direction:column;gap:6px;padding:12px 8px;font-size:.82rem;line-height:1.25;text-align:center}
-html[data-layout="rail"] #app-actions [aria-expanded="true"]{box-shadow:inset 4px 0 0 var(--tomato)}
+html[data-layout="rail"] #app-actions{top:var(--rail-top,0px);bottom:auto;left:auto;right:var(--rail-right-gap,0px);width:var(--rail-width,168px);height:min(var(--rail-height,100dvh),100dvh);display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;overflow:visible;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) 12px;background:var(--canvas);border:0;box-shadow:none;pointer-events:auto}
+html[data-layout="rail"] #app-actions .actions-dock{flex-direction:column;align-items:stretch;width:100%;max-width:none;padding:10px;gap:8px}
+html[data-layout="rail"] #app-actions .actions-caption{display:block;order:0;padding:2px 6px 4px;font-size:.62rem;font-weight:800;letter-spacing:.14em;line-height:1.2;text-transform:uppercase;color:var(--muted)}
+html[data-layout="rail"] #app-actions .action{flex:0 0 auto;width:100%;min-height:64px;padding:10px 6px;flex-direction:column;gap:6px;font-size:.78rem;line-height:1.2;white-space:normal;text-align:center}
+html[data-layout="rail"] #app-actions .action-icon{font-size:1.25rem}
+html[data-layout="rail"] #app-actions .action-primary{order:1}
+html[data-layout="rail"] #app-actions .action-secondary{order:2}
 html[data-layout="rail"] main{width:min(960px,var(--content-width,calc(100vw - var(--rail-width,168px) - var(--layout-gap,20px))));max-width:min(960px,var(--content-width,calc(100vw - var(--rail-width,168px) - var(--layout-gap,20px))));margin-left:calc(var(--content-left,0px) + max(0px,(var(--content-width,calc(100vw - var(--rail-width,168px) - var(--layout-gap,20px))) - 960px)/2));margin-right:0;padding-left:24px;padding-right:24px;padding-bottom:calc(150px + var(--selection-bar-height,0px) + env(safe-area-inset-bottom))}
-html[data-layout="rail"] #selection-bar{left:calc(var(--content-left,0px) + max(0px,(var(--content-width,100vw) - 960px)/2));right:auto;width:min(960px,var(--content-width,100vw));bottom:var(--content-bottom-gap,0px);padding-bottom:12px;border-radius:0 0 18px 18px}
 html[data-layout="rail"] .toast{left:calc(var(--content-left,0px) + var(--content-width,100vw)/2);bottom:calc(var(--content-bottom-gap,0px) + var(--selection-bar-height,0px) + 20px);max-width:min(600px,calc(var(--content-width,100vw) - 32px))}
-@media(max-width:440px){html[data-layout] main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}#app-actions{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}#app-actions button{padding-left:8px;padding-right:8px}}
-@media(prefers-reduced-motion:reduce){#app-actions,#selection-bar{transition:none!important}}
+@media(max-width:440px){html[data-layout] main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}#app-actions{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}#app-actions .action{padding-left:10px;padding-right:10px}}
+@media(max-width:409px){#app-actions .action-secondary{position:relative;width:48px;padding:10px;border-radius:24px}#app-actions .action-secondary .action-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}}
+@media(prefers-reduced-motion:reduce){#app-actions,#app-actions *,#selection-bar,#selection-bar *{transition:none!important}}
+.pizza-thumbnail{position:relative;display:inline-block;flex:0 0 72px;width:72px;height:72px;vertical-align:middle}
+.pizza-thumbnail>img{position:absolute;display:block;max-width:none;max-height:none;object-fit:fill}
+.pizza-thumbnail>.pizza-composition{width:100%;height:100%;margin:0}
+.form-pizza .pizza-thumbnail{width:225px;height:225px;flex-basis:225px}
+.order-card .pizza-thumbnail{width:60px;height:60px;flex-basis:60px}
+@media(max-width:700px){.order-card .offer-head .pizza-thumbnail{width:56px;height:56px;flex-basis:56px}}
+@media(max-width:440px){.offer-head .pizza-thumbnail{width:64px;height:64px;flex-basis:64px}}

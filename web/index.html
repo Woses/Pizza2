@@ -39,8 +39,11 @@
     <footer><p>Markiere zwei Karten für den Direktvergleich mit Stückzahlen und Lieferkosten.</p><p>Die Pizza-Illustrationen sind symbolisch, keine Produktfotos.</p><div class="button-row"><button data-action="builder" class="quiet">Beleger zusammenstellen</button><button data-action="math" class="quiet">So wird gerechnet</button><button data-action="data" class="quiet">Beispiele und Sicherungen</button></div><p class="fine">Deine Angebote bleiben in diesem Browser. Keine Anmeldung, keine Analyse- oder Werbedienste.</p><p class="fine"><a href="./sources.html">Über Pizza² und Beispielquellen</a> · <a href="https://github.com/Woses/Pizza2/releases">Mac-App und Apple-Projekt</a></p></footer>
   </main>
   <nav id="app-actions" aria-label="App-Aktionen">
-    <button id="open-data" class="icon-button" aria-label="Daten und Hilfe" aria-controls="modal" aria-expanded="false"><span aria-hidden="true">⚙</span><span>Daten & Hilfe</span></button>
-    <button id="new-offer" class="primary" aria-controls="modal" aria-expanded="false"><span aria-hidden="true">＋</span><span>Angebot hinzufügen</span></button>
+    <div class="actions-dock">
+      <span class="actions-caption" aria-hidden="true">Aktionen</span>
+      <button id="open-data" class="action action-secondary" aria-label="Daten und Hilfe" aria-controls="modal" aria-expanded="false" title="Daten &amp; Hilfe"><span class="action-icon" aria-hidden="true">⚙</span><span class="action-label">Daten &amp; Hilfe</span></button>
+      <button id="new-offer" class="action action-primary" aria-label="Angebot hinzufügen" aria-controls="modal" aria-expanded="false" title="Angebot hinzufügen"><span class="action-icon" aria-hidden="true">＋</span><span class="action-label">Angebot hinzufügen</span></button>
+    </div>
   </nav>
   <aside id="selection-bar" aria-label="Vergleichsauswahl" hidden></aside>
   <div id="status" class="toast" role="status" aria-live="polite" hidden></div>

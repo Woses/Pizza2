@@ -122,4 +122,18 @@ final class PizzaCoreTests: XCTestCase {
         XCTAssertEqual(chicken.map { $0.size.widthCM }, [28, 32, 40])
     }
 
+    func testEveryPizzaArtworkHasMeasuredVisibleBounds() {
+        for variety in PizzaCatalog.varieties {
+            let bounds = PizzaCatalog.artworkBounds(for: variety)
+            XCTAssertNotEqual(bounds, .full, variety)
+            XCTAssertGreaterThan(bounds.width, 0, variety)
+            XCTAssertGreaterThan(bounds.height, 0, variety)
+            XCTAssertGreaterThanOrEqual(bounds.minX, 0, variety)
+            XCTAssertGreaterThanOrEqual(bounds.minY, 0, variety)
+            XCTAssertLessThanOrEqual(bounds.minX + bounds.width, bounds.sourceSize, variety)
+            XCTAssertLessThanOrEqual(bounds.minY + bounds.height, bounds.sourceSize, variety)
+        }
+        XCTAssertEqual(PizzaCatalog.artworkBounds(for: "Unbekannte Sorte"), .full)
+    }
+
 }

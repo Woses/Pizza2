@@ -71,9 +71,9 @@ struct OfferEditor: View {
             Form {
                 Section {
                     Group {
-                        if isBuilder { RecipePizzaView(ingredients: toppings.filter(\.included).map(\.name)).frame(width: 150, height: 150) }
-                        else { Image(PizzaCatalog.artwork(for: variety)).resizable().scaledToFit().frame(height: 90) }
-                    }.frame(maxWidth: .infinity).accessibilityHidden(true)
+                        if isBuilder { RecipePizzaView(ingredients: toppings.filter(\.included).map(\.name)) }
+                        else { PizzaArtworkView(variety: variety, size: 210) }
+                    }.frame(width: 210, height: 210).frame(maxWidth: .infinity).accessibilityHidden(true)
                     Toggle("Als Beleger zusammenstellen", isOn: $isBuilder)
                     Menu("Pizzasorte auswählen") {
                         ForEach(PizzaCatalog.varieties, id: \.self) { name in Button(name) { variety = name } }

@@ -49,10 +49,91 @@ public enum PizzaLayoutRules {
     public static let segmentMinWidth: PizzaLayoutScalar = 240
     public static let segmentMinHeight: PizzaLayoutScalar = 320
     public static let minimumTouchTarget: PizzaLayoutScalar = 44
+    public static let actionSpacing: PizzaLayoutScalar = 8
+    public static let bottomActionClearance: PizzaLayoutScalar = 16
 }
 
 public enum PizzaActionBarPlacement: String, Equatable, Sendable {
     case bottom, rail
+}
+
+public enum PizzaGlobalAction: String, CaseIterable, Hashable, Sendable {
+    case addOffer
+    case assembleBuilder
+    case dataHelp
+
+    public var title: String {
+        switch self {
+        case .addOffer: return "Angebot hinzufügen"
+        case .assembleBuilder: return "Beleger zusammenstellen"
+        case .dataHelp: return "Daten & Hilfe"
+        }
+    }
+
+    public var systemImage: String {
+        switch self {
+        case .addOffer: return "plus"
+        case .assembleBuilder: return "fork.knife"
+        case .dataHelp: return "gearshape"
+        }
+    }
+
+    public var accessibilityIdentifier: String {
+        switch self {
+        case .addOffer: return "addOffer"
+        case .assembleBuilder: return "assembleBuilder"
+        case .dataHelp: return "dataHelp"
+        }
+    }
+}
+
+public enum PizzaActionBarLayout: String, Equatable, Sendable {
+    case horizontal, stacked, accessibleStack, rail
+}
+
+public struct PizzaActionBarDecision: Equatable, Sendable {
+    public var layout: PizzaActionBarLayout
+    public var directActions: [PizzaGlobalAction]
+    public var showsFullHelpLabel: Bool
+    public var minimumTouchTarget: PizzaLayoutScalar
+}
+
+public enum PizzaActionBarEngine {
+    public static let horizontalMinWidth: PizzaLayoutScalar = 680
+    public static let accessibilityStackMinHeight: PizzaLayoutScalar = 480
+
+    /// Chooses the action-bar composition independently of Liquid Glass.
+    /// Both product actions stay directly selectable in every mode; narrow
+    /// surfaces use two rows and large accessibility text uses three rows.
+    public static func decide(placement: PizzaActionBarPlacement,
+                              availableWidth: PizzaLayoutScalar,
+                              availableHeight: PizzaLayoutScalar = .infinity,
+                              isAccessibilityTextSize: Bool = false) -> PizzaActionBarDecision {
+        let actions = PizzaGlobalAction.allCases
+        if placement == .rail {
+            return PizzaActionBarDecision(layout: .rail, directActions: actions,
+                                          showsFullHelpLabel: true,
+                                          minimumTouchTarget: PizzaLayoutRules.minimumTouchTarget)
+        }
+        if isAccessibilityTextSize {
+            if availableHeight >= accessibilityStackMinHeight {
+                return PizzaActionBarDecision(layout: .accessibleStack, directActions: actions,
+                                              showsFullHelpLabel: true,
+                                              minimumTouchTarget: PizzaLayoutRules.minimumTouchTarget)
+            }
+            return PizzaActionBarDecision(layout: .stacked, directActions: actions,
+                                          showsFullHelpLabel: false,
+                                          minimumTouchTarget: PizzaLayoutRules.minimumTouchTarget)
+        }
+        if availableWidth >= horizontalMinWidth {
+            return PizzaActionBarDecision(layout: .horizontal, directActions: actions,
+                                          showsFullHelpLabel: true,
+                                          minimumTouchTarget: PizzaLayoutRules.minimumTouchTarget)
+        }
+        return PizzaActionBarDecision(layout: .stacked, directActions: actions,
+                                      showsFullHelpLabel: false,
+                                      minimumTouchTarget: PizzaLayoutRules.minimumTouchTarget)
+    }
 }
 
 public struct PizzaLayoutRect: Equatable, Sendable {
