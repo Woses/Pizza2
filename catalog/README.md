@@ -2,6 +2,10 @@
 
 Die Apple-Apps lesen die öffentliche UTF-8-Datei [pizza-prices.txt](pizza-prices.txt) über GitHub Pages (`https://woses.github.io/Pizza2/catalog/pizza-prices.txt`, JSON, kein Server und keine Anmeldung). Sie laden beim Öffnen bzw. beim Zurückkehren in die App asynchron und zeigen bei Netzfehlern den letzten gültigen Download. Eigene Angebote, Backups, Favoriten, persönliche Sterne-Bewertungen und die Watch-Schnellvergleichswerte bleiben getrennt. GitHub erhält technisch notwendige Daten des Dateiabrufs (z. B. IP), aber keine Angebote aus der App.
 
+## Sortierung und PLZ-Suche
+
+In der App lässt sich der öffentliche Katalog nach **Preis pro dm²**, **Ort** oder **Pizza** sortieren. Die freie Suche bleibt in jeder Sortierung erhalten (z. B. „Berlin Funghi“ findet alle Berliner Einträge mit Funghi). Optional filtert eine **PLZ-Suche** exakt nach im `branch` genannter Postleitzahl oder im Umkreis um eine PLZ. Grundlage ist der gebündelte PLZ-Index `Sources/PizzaCore/Resources/postal-codes-de.json` (10.814 PLZ, Quelle GeoNames DE, CC BY 4.0). PLZ über Bundeslandgrenzen behalten alle Bundesländer; die Nähe wird aus PLZ-Zentren und Ortsnamen bestimmt, nicht aus geschätzten Koordinaten. Einträge ohne PLZ im `branch` erscheinen über den Ortsnamen, wenn er zur Umkreissuche passt.
+
 ## Preis vorschlagen
 
 Auf iPhone, iPad und Mac: Steuerungsmenü **Daten & Hilfe → Öffentliche Preise → Preis vorschlagen**. Optional ein eigenes Angebot übernehmen, Stadt, Filiale und öffentliche HTTPS-Quelle ergänzen, dann als JSON exportieren. Die Datei selbst als [Issue](https://github.com/Woses/Pizza2/issues/new?template=pizza-price.yml) einreichen (JSON in den Text kopieren) oder als Grundlage für eine Änderung der Katalogdatei im Pull Request verwenden. Die App sendet nichts automatisch. Eine Korrektur aus einer vorhandenen Katalogkarte übernimmt ihre ID als replacesID. Ein privates Backup ist **kein** öffentlicher Import.

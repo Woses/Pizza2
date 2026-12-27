@@ -76,4 +76,48 @@ final class PublicPizzaCatalogTests: XCTestCase {
         let fields = try XCTUnwrap(object["pizza"] as? [String: Any])
         XCTAssertEqual(Set(fields.keys), ["variety", "shop", "city", "branch", "size", "priceCents", "source"])
     }
+
+    func testSortByCityKeepsFreeTextSearch() throws {
+        let a = PublicPizzaDetails(variety: "Funghi", shop: "A", city: "Berlin", branch: "Mitte 10115",
+                                   size: try PizzaSize(shape: .round, widthCM: 28), priceCents: 700,
+                                   source: URL(string: "https://example.org/a")!)
+        let b = PublicPizzaDetails(variety: "Margherita", shop: "B", city: "Bonn", branch: "Zentrum 53111",
+                                   size: try PizzaSize(shape: .round, widthCM: 28), priceCents: 600,
+                                   source: URL(string: "https://example.org/b")!)
+        let c = PublicPizzaDetails(variety: "Funghi", shop: "C", city: "Bonn", branch: "Süd 53115",
+                                   size: try PizzaSize(shape: .round, widthCM: 28), priceCents: 650,
+                                   source: URL(string: "https://example.org/c")!)
+        let catalog = try feed([entry("b", b), entry("a", a), entry("c", c)])
+        XCTAssertEqual(catalog.visible(at: start, matching: "", sort: .city).map(\.id), ["a", "c", "b"])
+        XCTAssertEqual(catalog.visible(at: start, matching: "", sort: .variety).map(\.id), ["a", "c", "b"])
+        XCTAssertEqual(catalog.visible(at: start, matching: "Berlin Funghi").map(\.id), ["a"])
+        XCTAssertEqual(catalog.visible(at: start, matching: "Funghi", sort: .city).map(\.id), ["a", "c"])
+        XCTAssertEqual(catalog.visible(at: start).map(\.id), ["b", "c", "a"])
+    }
+
+    func testPostalCodeExactAndProximity() throws {
+        let index = PostalCodeIndex.bundled
+        XCTAssertNotNil(index, "PLZ-Ressource muss im Modul-Bundle liegen")
+        XCTAssertEqual(index?.entry(for: "10115")?.places.contains("Berlin"), true)
+        // 10115 und 10117 liegen beide in Berlin-Mitte, wenige hundert Meter auseinander.
+        let radius = index?.postalCodes(within: 5, of: "10115") ?? []
+        XCTAssertTrue(radius.contains("10117"))
+        XCTAssertFalse(radius.contains("80331"))
+        let nearbyPlaces = index?.normalizedPlaces(within: 5, of: "10115") ?? []
+        XCTAssertTrue(nearbyPlaces.contains("berlin"))
+        XCTAssertEqual(PostalCodeIndex.normalizedPlace("München"), "munchen")
+        _ = PostalCodeIndex.distanceKM(lat1: 52.532, lon1: 13.384, lat2: 52.517, lon2: 13.389)
+
+        let berlin = PublicPizzaDetails(variety: "Funghi", shop: "A", city: "Berlin", branch: "Mitte 10115",
+                                         size: try PizzaSize(shape: .round, widthCM: 28), priceCents: 700,
+                                         source: URL(string: "https://example.org/a")!)
+        let munich = PublicPizzaDetails(variety: "Funghi", shop: "B", city: "München", branch: "Altstadt 80331",
+                                        size: try PizzaSize(shape: .round, widthCM: 28), priceCents: 900,
+                                        source: URL(string: "https://example.org/b")!)
+        let catalog = try feed([entry("berlin", berlin), entry("munich", munich)])
+        XCTAssertEqual(catalog.visible(at: start, postalCode: "10115", sort: .city).map(\.id), ["berlin"])
+        XCTAssertEqual(catalog.visible(at: start, postalCode: "10117", radiusKM: 10, index: index).map(\.id), ["berlin"])
+        XCTAssertTrue(catalog.visible(at: start, postalCode: "99999", radiusKM: 10, index: index).isEmpty)
+        XCTAssertEqual(catalog.visible(at: start, postalCode: "10117", radiusKM: 0, index: index).map(\.id), [])
+    }
 }
