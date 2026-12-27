@@ -120,7 +120,7 @@ if CommandLine.arguments.count > 2, CommandLine.arguments[1] == "--verify-backup
 }
 let examples = try PizzaExamples.makeOffers().map { offer in
     try PizzaOffer(id: stableID(offer), variety: offer.variety, shop: offer.shop, size: offer.size,
-                   priceCents: offer.priceCents, isExample: true, exampleSnapshot: offer.exampleSnapshot, isFavorite: offer.isFavorite)
+                   priceCents: offer.priceCents, isExample: true, exampleSnapshot: offer.exampleSnapshot, isFavorite: offer.isFavorite, rating: offer.rating)
 }
 let vectors = try ([24.0, 26, 28, 28.5, 30, 32, 34, 36, 40, 45, 48].map {
     try PizzaSize(shape: .round, widthCM: $0)
