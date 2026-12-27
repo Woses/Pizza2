@@ -133,6 +133,13 @@ struct ComparisonView: View {
                 isAccessibilityTextSize: dynamicTypeSize.isAccessibilitySize)
             NavigationStack {
                 actionPlacement(layout, actionBar: actionBar, viewport: geometry.size)
+                    .navigationTitle("Pizza²")
+                    #if os(iOS)
+                    // Keine Navigationstitelleiste auf iOS: Sie liegt sonst über dem
+                    // Kopfbereich und ihr Ein-/Ausblenden beim Scrollen könnte das
+                    // Safe-Area-Layout der rechten Leiste verschieben.
+                    .toolbar(.hidden, for: .navigationBar)
+                    #endif
                     .sheet(item: $editorRequest) { request in OfferEditor(offer: request.offer, asTemplate: request.asTemplate, initialVariety: request.initialVariety).environmentObject(store) }
                     .navigationDestination(isPresented: $showMath) { CalculationView() }
                     .navigationDestination(isPresented: $showData) { DataManagementView().environmentObject(store) }
@@ -158,14 +165,21 @@ struct ComparisonView: View {
                                  actionBar: PizzaActionBarDecision,
                                  viewport: CGSize) -> some View {
         ZStack(alignment: .topLeading) {
-            mainScroll
-                .safeAreaInset(edge: .bottom, spacing: 0) {
-                    if layout.placement == .bottom {
-                        bottomActions(actionBar)
-                    }
+            // Der komplette untere Bereich (Vergleichsauswahl und Aktionsleiste)
+            // liegt als Geschwister der ScrollView in einem VStack. Früher hing
+            // die Leiste per `.safeAreaInset` an der ScrollView und wanderte beim
+            // Gummiband-Scrollen (Pull-to-Refresh, Zurückfedern) mit; so bleibt
+            // sie pixelgenau an derselben Stelle. Die ScrollView erhält die
+            // verbleibende Höhe und wird nicht von der Leiste verdeckt.
+            VStack(spacing: 0) {
+                mainScroll
+                comparisonBar
+                if layout.placement == .bottom {
+                    bottomActions(actionBar)
                 }
-                .frame(width: layout.contentRegion.width, height: layout.contentRegion.height, alignment: .topLeading)
-                .offset(x: layout.contentRegion.x, y: layout.contentRegion.y)
+            }
+            .frame(width: layout.contentRegion.width, height: layout.contentRegion.height, alignment: .topLeading)
+            .offset(x: layout.contentRegion.x, y: layout.contentRegion.y)
             if layout.placement == .rail, let rail = layout.railRegion {
                 railActions(actionBar)
                     .padding(12)
@@ -402,11 +416,6 @@ struct ComparisonView: View {
                 Button { showMath = true } label: { Label("Wie wird gerechnet?", systemImage: "function") }.font(.subheadline)
             }.padding(20).frame(maxWidth: 860).frame(maxWidth: .infinity)
         }.foregroundStyle(PizzaTheme.ink).background(PizzaTheme.canvas)
-            #if os(iOS)
-            .toolbar(.hidden, for: .navigationBar)
-            #endif
-            .navigationTitle("Pizza²")
-            .safeAreaInset(edge: .bottom) { comparisonBar }
     }
     @ViewBuilder private var libraryContent: some View {
         if store.loadFailed {
