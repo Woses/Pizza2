@@ -50,7 +50,13 @@ Eine Pizza mit 30 cm Durchmesser hat etwa 7,07 dm². Bei 9 € ergibt das **1,27
 
 Die mitgelieferten Menübeispiele haben neutrale Geschäftsnamen und ein Abrufdatum. Sie sind keine Live-Angebote. Beleger-Kombinationen werden aus Basispreis und ausgewählten Zuschlägen berechnet; sie sind keine unveränderten Menüartikel. Alle Quellen und Grenzen stehen in [EXAMPLE_SOURCES.md](EXAMPLE_SOURCES.md).
 
-Belagmenge, Dicke, Rand, Geschmack und Qualität werden nicht bewertet. Mindestbestellwert, Rabatte und gemischte Warenkörbe sind nicht enthalten. Die Watch hat einen eigenständigen Schnellvergleich; beim Beleger wird dort der vollständige Preis einschließlich Zutaten eingetragen.
+Belagmenge, Dicke, Rand, Geschmack und Qualität werden nicht bewertet. Mindestbestellwert, Rabatte und gemischte Warenkörbe sind nicht enthalten. Die Watch hat einen eigenständigen Schnellvergleich ohne privaten Sync; beim Beleger wird dort der vollständige Preis einschließlich Zutaten eingetragen.
+
+### Öffentliche Preise (Apple-Apps)
+
+**Daten & Hilfe → Öffentliche Preise** auf iPhone/iPad und Mac, bzw. **Öffentlicher Katalog** auf der Watch. Der getrennte Katalog liest eine Textdatei von GitHub und zeigt offline die letzte gültige Kopie. Preise aus zeitlich begrenzten Angeboten werden nach Ablauf ausgeblendet. Auf iPhone/iPad und Mac kannst du einen öffentlichen Vorschlag gezielt als JSON exportieren und ihn selbst auf GitHub einreichen. [Katalog und Redaktionsregeln](catalog/README.md).
+
+Katalog, Direktvergleich und Hilfe sind normale SwiftUI-Navigationsziele mit System-Zurück. Der Angebotseditor bleibt ein modales Formular und schützt ungespeicherte Eingaben vor versehentlichem Schließen.
 
 ## 💡 Wie die Idee entstanden ist
 
@@ -135,6 +141,6 @@ docker run --rm -e PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
   bash -lc 'mkdir -p pw && cd pw && npm init -y >/dev/null 2>&1 && npm install playwright@1.55.0 --no-audit --no-fund >/dev/null 2>&1 && cp /check.mjs ./check.mjs && WEB_ROOT=/workspace/build/web node check.mjs'
 ```
 
-Linux-Swift: Das Paket baut und testet auch außerhalb von macOS (`swift:6.0`-Container; `swift run PizzaWebExport` erzeugt denselben `catalog.json`). Dafür sind bedingte `canImport`-Zweige in `PizzaLayout.swift`, `OfferStore.swift` und `WebExport/main.swift`; Apple-Plattformen nutzen weiterhin `CoreGraphics`, `Combine` und `CryptoKit`. Der aktuelle Swift-Testlauf umfasst 44 Tests ohne Fehler. Die SwiftUI-/Xcode-App wird separat für macOS 14 und iOS 17 typgeprüft und für iOS gebaut.
+Linux-Swift: Das Paket baut und testet auch außerhalb von macOS (`swift:6.0`-Container; `swift run PizzaWebExport` erzeugt denselben `catalog.json`). Dafür sind bedingte `canImport`-Zweige in `PizzaLayout.swift`, `OfferStore.swift` und `WebExport/main.swift`; Apple-Plattformen nutzen weiterhin `CoreGraphics`, `Combine` und `CryptoKit`. Die SwiftPM-Tests decken auch das öffentliche Katalogformat ab; die Apple-Ziele werden separat in CI gebaut.
 
 Grenzen: Echte Faltgeräte-Segmente hängen vom Browser/System ab und wurden hier nicht auf Hardware geprüft; ein WebKit- oder Playwright-Lauf ist kein iPhone-Test. Die native Segment-/Faltenerkennung ist weiterhin nicht an eine Geräte-API angebunden (`ComparisonView(segments:)` ist optional). Automatisiert geprüft sind Layoutentscheidungen, direkte Aktionsverträge und Touchziele; den Zustandserhalt beim Layoutwechsel sichern die stabile `mainScroll`-Identität, der zentrale `@State`-Besitz sowie die außenliegenden Sheets und der `@FocusState`. Eine interaktive Sichtprüfung von Liquid Glass, Rotation, Split View, VoiceOver und sehr großen Systemschriftstufen auf Simulator und physischem iPhone steht in dieser Umgebung aus. Sichtbare Auswahl ist nicht nur Farbe (`aria-expanded`, Unterstreichung, Rahmen; native Labels/Werte), Ziele sind mindestens 44 × 44 CSS-Pixel/px, Safe Areas und Tastatur-Abstand werden über `env(safe-area-inset-*)` und `--keyboard-inset` berücksichtigt.

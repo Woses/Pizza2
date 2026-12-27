@@ -25,6 +25,14 @@ struct OfferEditor: View {
     @State private var ingredientWidth: CGFloat = 0
     @State private var presetID = ""
     @State private var validationMessage: String?
+    @State private var startingFields: [String]?
+    @State private var confirmDiscard = false
+
+    private var currentFields: [String] {
+        [String(isBuilder), variety, shop, shape.rawValue, width, height, price, presetID]
+            + toppings.flatMap { [$0.name, $0.price, String($0.included)] }
+    }
+    private var hasChanges: Bool { startingFields.map { $0 != currentFields } ?? false }
     private var suggestions: [PizzaNameSuggestion] { PizzaIngredients.suggestions(offers: store.offers) }
     private var matchingName: PizzaNameSuggestion? { PizzaIngredients.match(variety, in: suggestions) }
     private var filteredSuggestions: [PizzaNameSuggestion] {
@@ -123,7 +131,11 @@ struct OfferEditor: View {
                 }
                 .navigationTitle(original == nil ? "Neues Angebot" : "Angebot bearbeiten")
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Abbrechen") {
+                            if hasChanges { confirmDiscard = true } else { dismiss() }
+                        }
+                    }
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Speichern") {
                             do { if store.save(try makeOffer()) { dismiss() } }
@@ -131,6 +143,12 @@ struct OfferEditor: View {
                         }.disabled(draft == nil)
                     }
                 }
+        }
+        .onAppear { if startingFields == nil { startingFields = currentFields } }
+        .interactiveDismissDisabled(hasChanges)
+        .confirmationDialog("Änderungen verwerfen?", isPresented: $confirmDiscard, titleVisibility: .visible) {
+            Button("Änderungen verwerfen", role: .destructive) { dismiss() }
+            Button("Weiter bearbeiten", role: .cancel) {}
         }
         #if os(macOS)
         .frame(width: 600, height: 720)

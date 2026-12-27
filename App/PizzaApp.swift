@@ -9,6 +9,7 @@ struct PizzaApp: App {
     var body: some Scene {
         WindowGroup {
             ComparisonView()
+                .modifier(PublicCatalogProvider())
                 .environmentObject(store)
                 .tint(PizzaTheme.tomato)
                 .preferredColorScheme(appearance == "light" ? .light : appearance == "dark" ? .dark : nil)

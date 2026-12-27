@@ -4,7 +4,7 @@ import PizzaCore
 @main
 struct PizzaWatchApp: App {
     var body: some Scene {
-        WindowGroup { WatchComparisonView().tint(.orange) }
+        WindowGroup { WatchComparisonView().modifier(PublicCatalogProvider()).tint(.orange) }
     }
 }
 
@@ -58,6 +58,13 @@ struct WatchComparisonView: View {
                     NavigationLink {
                         WatchOfferEditor(name: "Pizza B", variety: $varietyB, diameter: $diameterB, tray: $trayB, cents: $centsB, quantity: $quantityB, delivery: $deliveryB)
                     } label: { summary(orderB, name: "Pizza B") }
+                }
+                Section("Öffentlicher Katalog") {
+                    NavigationLink {
+                        PublicCatalogView()
+                    } label: {
+                        Label("Öffentliche Preise", systemImage: "globe.europe.africa")
+                    }
                 }
                 Text("Tippe auf eine Pizza für Größe, Preis, Stückzahl und Lieferkosten. Die Werte bleiben auf dieser Watch gespeichert.")
                     .font(.footnote).foregroundStyle(.secondary)

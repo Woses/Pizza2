@@ -4,7 +4,6 @@ import PizzaCore
 struct DirectComparisonView: View {
     let first: PizzaOffer
     let second: PizzaOffer
-    let onClose: () -> Void
     @State private var countA = 1
     @State private var countB = 1
     @State private var deliveryA = "0"
@@ -34,67 +33,41 @@ struct DirectComparisonView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    Text("Zwei Angebote, ein fairer Maßstab.").font(.title2.bold())
-                    Text("Pro Bestellung kannst du mehrere Pizzen derselben Größe und einmalige Lieferkosten einrechnen. Die gespeicherten Angebote bleiben unverändert.")
-                        .foregroundStyle(PizzaTheme.muted)
-                    ViewThatFits(in: .horizontal) {
-                        HStack(alignment: .top, spacing: 16) {
-                            orderCard(first, name: "A", count: $countA, delivery: $deliveryA, order: a).frame(minWidth: 250)
-                            orderCard(second, name: "B", count: $countB, delivery: $deliveryB, order: b).frame(minWidth: 250)
-                        }
-                        VStack(spacing: 16) {
-                            orderCard(first, name: "A", count: $countA, delivery: $deliveryA, order: a)
-                            orderCard(second, name: "B", count: $countB, delivery: $deliveryB, order: b)
-                        }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                Text("Zwei Angebote, ein fairer Maßstab.").font(.title2.bold())
+                Text("Pro Bestellung kannst du mehrere Pizzen derselben Größe und einmalige Lieferkosten einrechnen. Die gespeicherten Angebote bleiben unverändert.")
+                    .foregroundStyle(PizzaTheme.muted)
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .top, spacing: 16) {
+                        orderCard(first, name: "A", count: $countA, delivery: $deliveryA, order: a).frame(minWidth: 250)
+                        orderCard(second, name: "B", count: $countB, delivery: $deliveryB, order: b).frame(minWidth: 250)
                     }
-                    Text(resultText).font(.headline).padding(20).frame(maxWidth: .infinity, alignment: .leading)
-                        .foregroundStyle(.white).background(PizzaTheme.basil, in: RoundedRectangle(cornerRadius: 18))
-                    geometry
-                    Text("Gesamtfläche = Stückzahl × Fläche einer Pizza\nGesamtpreis = Stückzahl × Einzelpreis + Lieferkosten\nFlächenpreis = Gesamtpreis ÷ Gesamtfläche")
-                        .font(.footnote.monospaced()).foregroundStyle(PizzaTheme.muted).textSelection(.enabled)
-                    if first.variety != second.variety || first.recipe?.toppings.map(\.name) != second.recipe?.toppings.map(\.name) {
-                        Label("Du vergleichst unterschiedliche Sorten oder Beläge.", systemImage: "info.circle").font(.footnote)
+                    VStack(spacing: 16) {
+                        orderCard(first, name: "A", count: $countA, delivery: $deliveryA, order: a)
+                        orderCard(second, name: "B", count: $countB, delivery: $deliveryB, order: b)
                     }
-                    Text("Belagmenge, Dicke, Rand, Geschmack und Mindestbestellwert sind nicht berücksichtigt. Prozentwerte beziehen sich auf den Flächenpreis, nicht auf denselben Einkaufsbetrag.")
-                        .font(.footnote).foregroundStyle(PizzaTheme.muted)
-                    ShareLink(item: shareText) { Label("Vergleich teilen", systemImage: "square.and.arrow.up") }
-                        .disabled(a == nil || b == nil)
-                }.padding(20)
-            }.foregroundStyle(PizzaTheme.ink).background(PizzaTheme.canvas)
-                .safeAreaInset(edge: .top, spacing: 0) {
-                    HStack {
-                        Button {
-                            deliveryFocused = false
-                            onClose()
-                        } label: {
-                            Label("Zur Übersicht", systemImage: "chevron.left")
-                                .frame(minHeight: 44)
-                                .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.bordered)
-                        .accessibilityIdentifier("returnToOffers")
-                        #if os(macOS)
-                        .keyboardShortcut(.cancelAction)
-                        #endif
-                        Spacer()
-                    }
-                    .padding(.horizontal, 20).padding(.vertical, 8)
-                    .background(PizzaTheme.surface)
-                    .overlay(alignment: .bottom) { Divider() }
                 }
-                .navigationTitle("Direktvergleich")
-                #if os(iOS)
-                .navigationBarTitleDisplayMode(.inline)
-                .scrollDismissesKeyboard(.interactively)
-                .toolbar { ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Fertig") { deliveryFocused = false } } }
-                #endif
-        }
-        #if os(macOS)
-        .frame(minWidth: 620, idealWidth: 720, minHeight: 420, idealHeight: 680)
-        #endif
+                Text(resultText).font(.headline).padding(20).frame(maxWidth: .infinity, alignment: .leading)
+                    .foregroundStyle(.white).background(PizzaTheme.basil, in: RoundedRectangle(cornerRadius: 18))
+                geometry
+                Text("Gesamtfläche = Stückzahl × Fläche einer Pizza\nGesamtpreis = Stückzahl × Einzelpreis + Lieferkosten\nFlächenpreis = Gesamtpreis ÷ Gesamtfläche")
+                    .font(.footnote.monospaced()).foregroundStyle(PizzaTheme.muted).textSelection(.enabled)
+                if first.variety != second.variety || first.recipe?.toppings.map(\.name) != second.recipe?.toppings.map(\.name) {
+                    Label("Du vergleichst unterschiedliche Sorten oder Beläge.", systemImage: "info.circle").font(.footnote)
+                }
+                Text("Belagmenge, Dicke, Rand, Geschmack und Mindestbestellwert sind nicht berücksichtigt. Prozentwerte beziehen sich auf den Flächenpreis, nicht auf denselben Einkaufsbetrag.")
+                    .font(.footnote).foregroundStyle(PizzaTheme.muted)
+                ShareLink(item: shareText) { Label("Vergleich teilen", systemImage: "square.and.arrow.up") }
+                    .disabled(a == nil || b == nil)
+            }.padding(20)
+        }.foregroundStyle(PizzaTheme.ink).background(PizzaTheme.canvas)
+            .navigationTitle("Direktvergleich")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            .scrollDismissesKeyboard(.interactively)
+            .toolbar { ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Fertig") { deliveryFocused = false } } }
+            #endif
     }
 
     private func orderCard(_ offer: PizzaOffer, name: String, count: Binding<Int>, delivery: Binding<String>, order: PizzaOrder?) -> some View {

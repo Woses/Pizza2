@@ -95,6 +95,7 @@ struct ComparisonView: View {
     @State private var scope: OfferScope = .all
     @State private var budget = ""
     @State private var showData = false
+    @State private var showPublicPrices = false
     @State private var showDirect = false
     @State private var selectedIDs: [UUID] = []
     @State private var sort: OfferSort = .unitPrice
@@ -133,9 +134,12 @@ struct ComparisonView: View {
             NavigationStack {
                 actionPlacement(layout, actionBar: actionBar, viewport: geometry.size)
                     .sheet(item: $editorRequest) { request in OfferEditor(offer: request.offer, asTemplate: request.asTemplate, initialVariety: request.initialVariety).environmentObject(store) }
-                    .sheet(isPresented: $showMath) { CalculationView() }
-                    .sheet(isPresented: $showData) { DataManagementView().environmentObject(store) }
-                    .sheet(isPresented: $showDirect) { directSheet }
+                    .navigationDestination(isPresented: $showMath) { CalculationView() }
+                    .navigationDestination(isPresented: $showData) { DataManagementView().environmentObject(store) }
+                    .navigationDestination(isPresented: $showDirect) { directDestination }
+                    .navigationDestination(isPresented: $showPublicPrices) {
+                        PublicCatalogView(privateOffers: store.offers)
+                    }
                     .alert("Das hat nicht geklappt", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
                         Button("OK") { store.errorMessage = nil }
                     } message: { Text(store.errorMessage ?? "") }
@@ -308,15 +312,17 @@ struct ComparisonView: View {
 
     private func dataHelpAction(vertical: Bool, compact: Bool, fillsWidth: Bool) -> some View {
         let action = PizzaGlobalAction.dataHelp
-        return Button { showData = true } label: {
+        return Menu {
+            Button("Öffentliche Preise", systemImage: "globe.europe.africa") { showPublicPrices = true }
+            Button("Daten & Hilfe", systemImage: "gearshape") { showData = true }
+        } label: {
             actionLabel(action, vertical: vertical, fillsWidth: fillsWidth, compact: compact)
         }
         .frame(maxWidth: fillsWidth || vertical ? .infinity : nil)
         .modifier(PizzaActionButtonModifier(role: compact ? .compactNeutral : .neutral, usesNativeGlass: usesLiquidGlass))
         .focused($focusedAction, equals: action)
-        .accessibilityLabel(action.title)
+        .accessibilityLabel("Preise, Daten und Hilfe")
         .accessibilityIdentifier(action.accessibilityIdentifier)
-        .accessibilityValue(Text(showData ? "Geöffnet" : "Geschlossen"))
     }
 
     @ViewBuilder private func actionLabel(_ action: PizzaGlobalAction, vertical: Bool, fillsWidth: Bool, compact: Bool = false) -> some View {
@@ -354,14 +360,12 @@ struct ComparisonView: View {
         .foregroundStyle(foreground)
     }
 
-    @ViewBuilder private var directSheet: some View {
+    @ViewBuilder private var directDestination: some View {
         if selected.count == 2 {
-            DirectComparisonView(first: selected[0], second: selected[1], onClose: { showDirect = false })
+            DirectComparisonView(first: selected[0], second: selected[1])
         } else {
             VStack(spacing: 20) {
                 Text("Die gewählten Angebote sind nicht mehr vorhanden.")
-                Button("Zur Übersicht", systemImage: "chevron.left") { showDirect = false }
-                    .buttonStyle(.bordered).controlSize(.large)
             }.padding(30)
         }
     }
@@ -469,7 +473,10 @@ struct ComparisonView: View {
                 .multilineTextAlignment(.center).foregroundStyle(PizzaTheme.muted).frame(maxWidth: 420)
             Button("Erstes Angebot hinzufügen") { editorRequest = OfferEditorRequest() }.buttonStyle(.borderedProminent).foregroundStyle(PizzaTheme.onAccent)
             Button("Beleger zusammenstellen") { editorRequest = OfferEditorRequest(initialVariety: "Beleger") }
-            Button("Mit öffentlichen Preisbeispielen ausprobieren") { store.addExamples() }
+            Button("Öffentliche Preise ansehen", systemImage: "globe.europe.africa") { showPublicPrices = true }
+            Button("Mit gespeicherten Beispielen ausprobieren") { store.addExamples() }
+            Text("Beispiele sind keine aktuellen Preise und bleiben als solche gekennzeichnet.")
+                .font(.footnote).foregroundStyle(PizzaTheme.muted)
         }
         .padding(20).frame(maxWidth: .infinity)
         .background(PizzaTheme.surface, in: RoundedRectangle(cornerRadius: 24))
@@ -634,32 +641,25 @@ struct ComparisonView: View {
 }
 
 struct CalculationView: View {
-    @Environment(\.dismiss) private var dismiss
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    Text("Eine gemeinsame Größe: dm²").font(.title2.bold())
-                    Text("Ein Quadratdezimeter ist eine Fläche von 10 × 10 cm, also 100 cm².")
-                    Text("Der Durchmesser allein vergleicht keine Flächen. Pro cm² wären die Beträge oft nur etwa 0,01 oder 0,02 €. Mit zum Beispiel 1 bis 2 €/dm² lassen sich Unterschiede leichter einordnen. Außerdem steigen die Preise größerer Pizzen nicht immer im selben Verhältnis wie ihre Fläche. Genau deshalb gibt es diesen gemeinsamen Maßstab.")
-                    Group {
-                        Text("Runde Pizza").font(.headline)
-                        Text("Fläche in dm² = π × (Durchmesser in cm ÷ 2)² ÷ 100").monospaced()
-                        Text("Rechteckiges Blech").font(.headline)
-                        Text("Fläche in dm² = Breite in cm × Länge in cm ÷ 100").monospaced()
-                        Text("Dein Vergleichspreis").font(.headline)
-                        Text("€/dm² = Gesamtpreis in € ÷ Fläche in dm²").monospaced()
-                    }
-                    Text("Beispiel: Eine Pizza mit 30 cm Durchmesser hat etwa 7,07 dm². Bei 9 € ergibt das etwa 1,27 €/dm². Ein Blech mit 40 × 60 cm hat 24 dm².")
-                    Text("Für die Rangfolge rechnen wir mit ungerundeten Flächenpreisen. Die Anzeige wird auf zwei Nachkommastellen gerundet. Belag, Dicke, Rand, Lieferkosten und Qualität sind dabei nicht berücksichtigt.")
-                        .font(.footnote).foregroundStyle(PizzaTheme.muted)
-                }.padding(24)
-            }
-            .navigationTitle("Die Rechnung")
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() } } }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                Text("Eine gemeinsame Größe: dm²").font(.title2.bold())
+                Text("Ein Quadratdezimeter ist eine Fläche von 10 × 10 cm, also 100 cm².")
+                Text("Der Durchmesser allein vergleicht keine Flächen. Pro cm² wären die Beträge oft nur etwa 0,01 oder 0,02 €. Mit zum Beispiel 1 bis 2 €/dm² lassen sich Unterschiede leichter einordnen. Außerdem steigen die Preise größerer Pizzen nicht immer im selben Verhältnis wie ihre Fläche. Genau deshalb gibt es diesen gemeinsamen Maßstab.")
+                Group {
+                    Text("Runde Pizza").font(.headline)
+                    Text("Fläche in dm² = π × (Durchmesser in cm ÷ 2)² ÷ 100").monospaced()
+                    Text("Rechteckiges Blech").font(.headline)
+                    Text("Fläche in dm² = Breite in cm × Länge in cm ÷ 100").monospaced()
+                    Text("Dein Vergleichspreis").font(.headline)
+                    Text("€/dm² = Gesamtpreis in € ÷ Fläche in dm²").monospaced()
+                }
+                Text("Beispiel: Eine Pizza mit 30 cm Durchmesser hat etwa 7,07 dm². Bei 9 € ergibt das etwa 1,27 €/dm². Ein Blech mit 40 × 60 cm hat 24 dm².")
+                Text("Für die Rangfolge rechnen wir mit ungerundeten Flächenpreisen. Die Anzeige wird auf zwei Nachkommastellen gerundet. Belag, Dicke, Rand, Lieferkosten und Qualität sind dabei nicht berücksichtigt.")
+                    .font(.footnote).foregroundStyle(PizzaTheme.muted)
+            }.padding(24)
         }
-        #if os(macOS)
-        .frame(width: 560, height: 600)
-        #endif
+        .navigationTitle("Die Rechnung")
     }
 }

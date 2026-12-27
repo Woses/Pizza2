@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		876B197E54F14112AA010202 /* PublicCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 876B197E54F14112AA010200 /* PublicCatalogView.swift */; };
+		876B197E54F14112AA010203 /* PublicCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 876B197E54F14112AA010200 /* PublicCatalogView.swift */; };
+		876B197E54F14112AA010204 /* PublicCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 876B197E54F14112AA010200 /* PublicCatalogView.swift */; };
 		106209A31F8149471CDD65F7 /* DataManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8364A2CD476E530CC7233D27 /* DataManagementView.swift */; };
 		158ADDD7B27B7EA38D3C2DE9 /* PizzaStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 4A4477BD9506E2A001E5892F /* PizzaStorage */; };
 		1BEDDB0972F3AB53EA779C6F /* DataManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8364A2CD476E530CC7233D27 /* DataManagementView.swift */; };
@@ -61,6 +64,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		876B197E54F14112AA010200 /* PublicCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicCatalogView.swift; sourceTree = "<group>"; };
 		04BAF6AD2B2A2CDA05C12EB7 /* Pizza2-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "Pizza2-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		13C9E2A566DFE17DE81B9659 /* EditorInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorInfo.swift; sourceTree = "<group>"; };
 		2175C7BB31FA424E8CCD87BC /* Pizza2 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Pizza2; path = .; sourceTree = SOURCE_ROOT; };
@@ -107,6 +111,7 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		876B197E54F14112AA010201 /* Shared */ = {isa = PBXGroup; children = (876B197E54F14112AA010200 /* PublicCatalogView.swift */, ); path = Shared; sourceTree = "<group>"; };
 		149D6A90EAFB1559A57C1FB2 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -123,6 +128,7 @@
 				B87E7EE7A926590676F42F2B /* Assets.xcassets */,
 				A296596C169FFB878DE167AF /* PrivacyInfo.xcprivacy */,
 				F57E09BB55E25AAD46BAF9E8 /* App */,
+				876B197E54F14112AA010201 /* Shared */,
 				8A35CDE08FAE42A3B09AE6EC /* Packages */,
 				CF50DE797B54408AACDB4986 /* Watch */,
 				149D6A90EAFB1559A57C1FB2 /* Products */,
@@ -309,6 +315,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7F78A494C316010E30B0A0AB /* ComparisonView.swift in Sources */,
+				876B197E54F14112AA010202 /* PublicCatalogView.swift in Sources */,
 				106209A31F8149471CDD65F7 /* DataManagementView.swift in Sources */,
 				262EADB119ECE4011F965289 /* DirectComparisonView.swift in Sources */,
 				82FBF88193C7AD4769B4B9CE /* EditorInfo.swift in Sources */,
@@ -323,6 +330,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E73E1FF725516D6F1FD83D21 /* PizzaWatchApp.swift in Sources */,
+				876B197E54F14112AA010203 /* PublicCatalogView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -331,6 +339,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C2F188C326580D889DF80212 /* ComparisonView.swift in Sources */,
+				876B197E54F14112AA010204 /* PublicCatalogView.swift in Sources */,
 				1BEDDB0972F3AB53EA779C6F /* DataManagementView.swift in Sources */,
 				9CC2A5C6FE4635E3323F5083 /* DirectComparisonView.swift in Sources */,
 				3BB9A784B7A231498A49EC3E /* EditorInfo.swift in Sources */,
