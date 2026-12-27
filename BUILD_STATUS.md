@@ -7,11 +7,13 @@ Stand: 27. Dezember 2026. Alle Targets teilen `MARKETING_VERSION 1.5.1` und `CUR
 | Prüfung | Ergebnis |
 | --- | --- |
 | Swift-Paket | `swift test --disable-sandbox` im Container `swift:6.0`: **90 Tests, 0 Fehler** |
-| Web | `node --test web/tests/*.test.mjs`: **56 Tests, 0 Fehler** |
+| Web | `node --test web/tests/*.test.mjs`: **56 Tests, 0 Fehler**; `node tools/build-web.mjs` baut `build/web` mit Katalog (Offline-Cache erzeugt) |
 | Katalog | `catalog/pizza-prices.txt`: **2.873 Einträge aus 21 Städten**, 1.400.773 Bytes (Limit 2.000.000) |
-| Apple-Builds | auf dem Mac über `xcodebuild` für Mac, iOS/iPadOS und Watch zu verifizieren |
+| Apple-Builds | auf dem Mac (`xcodebuild`, Xcode 26.3): Mac, Watch und iOS/iPadOS **BUILD SUCCEEDED**, jeweils `CFBundleShortVersionString`/`CFBundleVersion` = `1.5.1` |
 | Version | Alle Targets `MARKETING_VERSION 1.5.1`, `CURRENT_PROJECT_VERSION 1.5.1` |
-| Offen | Gerätetests auf dem Mac (iPhone, iPad, Watch), Web-Build, Release-Tag `v1.5.1` |
+| Release | Tag `v1.5.1` gesetzt; CI `Tests and build checks` und `Build and release` grün; Release `Pizza² v1.5.1` mit DMG, macOS-ZIP, iOS- und watchOS-Archiv, `SHA256SUMS.txt` veröffentlicht; Pages liefert den Katalog mit 2.873 Einträgen (HTTP 200) |
+| Simulator | iOS-Simulator-Build (`Debug-iphonesimulator`) erfolgreich; iPhone-Simulator startet die App (`de.woses.pizza2`, PID 59972), Screenshot `/tmp/p2-iphone.png` |
+| Offen | Physische Gerätetests (iPhone-Touch/Overscroll, iPad quer, Watch), iPhone-Duo-Installation (Intel-Mac, Xcode 26.3; iOS 27/Xcode 27.1 fehlen) |
 
 # Verifikation für Version 1.5.0
 
