@@ -36,10 +36,10 @@ final class PizzaRatingsVertragTests: XCTestCase {
     }
 
     func testVertragFavoritBleibtUnabhaengigVonBewertung() throws {
-        var offer = try offer(rating: 4)
-        offer.isFavorite = true
-        XCTAssertEqual(offer.rating, 4)
-        XCTAssertTrue(offer.isFavorite)
+        var rated = try offer(rating: 4)
+        rated.isFavorite = true
+        XCTAssertEqual(rated.rating, 4)
+        XCTAssertTrue(rated.isFavorite)
         var unrated = try offer()
         unrated.isFavorite = true
         XCTAssertNil(unrated.rating)
