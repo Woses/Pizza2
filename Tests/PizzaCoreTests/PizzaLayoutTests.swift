@@ -135,4 +135,44 @@ final class PizzaLayoutTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(PizzaLayoutRules.bottomActionClearance, 14)
         XCTAssertGreaterThan(PizzaLayoutRules.bottomActionClearance, PizzaLayoutRules.actionSpacing)
     }
+
+    /// Die Aktionsleiste darf nicht als `.safeAreaInset` an der ScrollView hängen:
+    /// Dort würde sie beim Gummiband-Scrollen (Pull-to-Refresh, Zurückfedern) mit
+    /// wandern. Sie muss Geschwister der ScrollView sein und deren Inhalt einen
+    /// unteren Inset geben, damit nichts dauerhaft verdeckt wird.
+    func testActionBarIsFixedSiblingOfScrollViewNotAScrollViewInset() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let source = try String(contentsOf: root.appendingPathComponent("App/ComparisonView.swift"), encoding: .utf8)
+        let placement = try XCTUnwrap(source.range(of: "private func actionPlacement"))
+        let end = try XCTUnwrap(source.range(of: "private func railActions", range: placement.upperBound..<source.endIndex))
+        let body = String(source[placement.lowerBound..<end.lowerBound])
+
+        XCTAssertNil(body.range(of: "safeAreaInset(edge: .bottom, spacing: 0) {"), "Leiste liegt nicht mehr in einem safeAreaInset der ScrollView")
+        XCTAssertNotNil(body.range(of: "VStack(spacing: 0)"), "ScrollView und Aktionsleiste liegen als Geschwister in einem VStack")
+        XCTAssertNotNil(body.range(of: "bottomActions(actionBar)"), "Aktionsleiste bleibt als Geschwister erhalten")
+        XCTAssertNotNil(body.range(of: "comparisonBar"), "Vergleichsauswahl bleibt außerhalb der ScrollView")
+
+        let mainScroll = try XCTUnwrap(source.range(of: "private var mainScroll"))
+        let scrollEnd = try XCTUnwrap(source.range(of: "private var libraryContent", range: mainScroll.upperBound..<source.endIndex))
+        let scroll = String(source[mainScroll.lowerBound..<scrollEnd.lowerBound])
+        XCTAssertNil(scroll.range(of: "safeAreaInset"), "Die ScrollView bekommt keinen eigenen unteren Leisten-Inset mehr")
+        XCTAssertNotNil(source.range(of: ".navigationTitle(\"Pizza²\")"), "Der native Titel bleibt erhalten")
+    }
+
+    func testBottomPlacementKeepsFullContentHeightAboveTheBars() {
+        for viewport in [PizzaLayoutSize(width: 390, height: 844), PizzaLayoutSize(width: 768, height: 339)] {
+            let layout = PizzaLayoutEngine.decide(viewport: viewport)
+            XCTAssertEqual(layout.placement, .bottom)
+            // Der Inhaltsbereich bleibt die volle Entscheidungsfläche; der untere
+            // Bereich wird darin als VStack-Geschwister abgezogen, nicht als Overlay
+            // über den Inhalt gelegt.
+            XCTAssertEqual(layout.contentRegion.height, layout.height)
+            XCTAssertEqual(layout.contentRegion.y, 0)
+        }
+        let rail = PizzaLayoutEngine.decide(viewport: PizzaLayoutSize(width: 1024, height: 768))
+        XCTAssertEqual(rail.placement, .rail)
+        XCTAssertEqual(rail.railRegion?.height, rail.height)
+        XCTAssertEqual(rail.railRegion?.y, 0)
+    }
 }
