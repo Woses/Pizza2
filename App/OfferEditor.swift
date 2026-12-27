@@ -325,9 +325,9 @@ struct OfferEditor: View {
         let cents = try recipe?.priceCents ?? PizzaInput.cents(price)
         let offer = try PizzaOffer(id: original?.id ?? UUID(), variety: (isBuilder ? matchingName?.name : nil) ?? variety, shop: shop, size: size, priceCents: cents,
             isExample: original?.isExample == true && recipe == nil, exampleSnapshot: nil,
-            isFavorite: original?.isFavorite ?? false, recipe: recipe)
+            isFavorite: original?.isFavorite ?? false, rating: original?.rating, recipe: recipe)
         if let original, original.variety == offer.variety, original.shop == offer.shop, original.size == offer.size,
-           original.priceCents == offer.priceCents, original.recipe == offer.recipe { return original }
+           original.priceCents == offer.priceCents, original.rating == offer.rating, original.recipe == offer.recipe { return original }
         return offer
     }
 }
