@@ -1,6 +1,6 @@
 # Änderungen
 
-## Noch nicht veröffentlicht
+## 1.5.0
 
 - Die Pizzen werden anhand ihrer tatsächlich sichtbaren Bildfläche auf dieselbe Größe normiert. Im Editor sind Beleger- und Angebotsvorschau dadurch exakt gleich groß und gegenüber der ersten Angleichung noch einmal um 50 % vergrößert (210 pt in der Apple-App, 225 px im Web); Angebotskarten und Direktvergleich nutzen dieselbe Normierung.
 - Die globale Bedienleiste der Apple-App zeigt „Angebot hinzufügen“ und „Beleger zusammenstellen“ jetzt direkt statt in einem Zwischenmenü. „Angebot hinzufügen“ bleibt die führende Tomatenaktion, „Beleger zusammenstellen“ eine klare Sekundäraktion; „Daten & Hilfe“ bleibt erhalten. Schmale Flächen nutzen zwei Zeilen, sehr große Dynamic-Type-Stufen drei vollständig beschriftete Zeilen, breite Flächen eine Reihe. In der rechten Leiste steht das Dock unter „Aktionen“; die Vergleichsauswahl bleibt eine schwebende Karte. Auswahl-, Fokus-, Dialog- und Scrollzustand bleiben beim Layoutwechsel erhalten. Der untere Abstand wurde auf 16 pt erhöht, damit „Beleger zusammenstellen“ und das Hilfe-/Einstellungssymbol an abgerundeten iPhone-Ecken nicht mehr angeschnitten werden.
@@ -8,6 +8,11 @@
 - Spinat, Champignons, Brokkoli, Ananas, Thunfisch, Hähnchenfilet, Zwiebeln und Schinken im bisherigen Illustrationsstil als eigenständige Vektormotive nachgezeichnet. Die Zutatenliste und Beleger-Vorschau zeigen dadurch transparente Konturen ohne gelbe Reste aus den Pizza-Ausschnitten.
 - Direktvergleich mit dauerhaft sichtbarem „Zur Übersicht“-Button auf iPhone und Mac, auf dem Mac zusätzlich per Escape schließbar. Die Angebotsauswahl bleibt erhalten; das Mac-Fenster kann sich kleineren Bildschirmen anpassen.
 - Im Browser heißt der Rückweg oben „Zurück“ und unten „Zur Übersicht“. Die Kopfzeile bleibt auch auf schmalen Displays bedienbar.
+- **Öffentlicher Preiskatalog**, getrennt von eigenen Angeboten, Favoriten und Sicherungen: Die Apple-Apps und die Watch lesen `catalog/pizza-prices.txt` über GitHub Pages und zeigen offline die letzte gültige Kopie. Der Katalog enthält 785 Menüpreise aus 12 Städten mit nachvollziehbaren Quellen; abgelaufene Aktionen werden automatisch ausgeblendet. Über **Daten & Hilfe → Öffentliche Preise → Preis vorschlagen** lässt sich ein eigener Vorschlag als JSON exportieren und als GitHub-Issue einreichen. Die App sendet nichts automatisch, Freigabe und Merge bleiben beim Maintainer.
+- Zwei weitere Standardsorten, **Cipolla** und **Tonno e Cipolla**, mit eigenen Illustrationen. Sie sind nur als Sorten aufgenommen, ohne eigene Preiszeilen.
+- Die Apple-Navigation folgt den Systemmustern: SwiftUI-Navigationsziele mit System-Zurück, die iOS-Randgeste als zusätzlicher Rückweg, ein dauerhaft sichtbarer „Zur Übersicht“-Button im Direktvergleich und native macOS-Einstellungen. Die Watch gliedert den Schnellvergleich in Ergebnis, Pizzen und Katalog.
+- **Alleinige Lizenz** (alle Rechte vorbehalten): private und nicht-kommerzielle Nutzung erlaubt, kommerzielle Nutzung nur durch den Urheber, Weitergabe und Bearbeitung nur mit Namensnennung. Das Repository ist öffentlich.
+- 51 Swift-Tests und 33 Webtests grün; öffentliches Katalogformat und Katalog-UI werden von den Swift-Tests mitgeprüft.
 
 ## 1.4.2
 
