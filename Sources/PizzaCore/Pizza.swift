@@ -1,13 +1,14 @@
 import Foundation
 
 public enum PizzaError: LocalizedError {
-    case invalidSize, invalidPrice, missingName
+    case invalidSize, invalidPrice, missingName, invalidRating
 
     public var errorDescription: String? {
         switch self {
         case .invalidSize: return "Bitte gib Maße zwischen 0,1 und 1.000 cm ein."
         case .invalidPrice: return "Bitte gib einen Preis zwischen 0,01 € und 100.000 € mit höchstens zwei Nachkommastellen ein."
         case .missingName: return "Bitte gib eine Pizzasorte und ein Geschäft an."
+        case .invalidRating: return "Bitte vergib 1 bis 5 Sterne oder keine Bewertung."
         }
     }
 }
@@ -61,15 +62,18 @@ public struct PizzaOffer: Codable, Identifiable, Hashable, Sendable {
     public let isExample: Bool
     public let exampleSnapshot: String?
     public var isFavorite: Bool
+    /// Integer stars from 1 to 5, or `nil` when the offer has not been rated.
+    public var rating: Int?
     public let recipe: PizzaRecipe?
 
     public init(id: UUID = UUID(), variety: String, shop: String, size: PizzaSize,
-                priceCents: Int, isExample: Bool = false, exampleSnapshot: String? = nil, isFavorite: Bool = false, recipe: PizzaRecipe? = nil) throws {
+                priceCents: Int, isExample: Bool = false, exampleSnapshot: String? = nil, isFavorite: Bool = false, rating: Int? = nil, recipe: PizzaRecipe? = nil) throws {
         let variety = variety.trimmingCharacters(in: .whitespacesAndNewlines)
         let shop = shop.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !variety.isEmpty, !shop.isEmpty else { throw PizzaError.missingName }
         guard priceCents > 0, priceCents <= 10_000_000 else { throw PizzaError.invalidPrice }
         guard recipe == nil || recipe?.priceCents == priceCents else { throw PizzaError.invalidPrice }
+        if let rating { guard (1...5).contains(rating) else { throw PizzaError.invalidRating } }
         self.recipe = recipe
         self.id = id
         self.variety = variety
@@ -77,6 +81,7 @@ public struct PizzaOffer: Codable, Identifiable, Hashable, Sendable {
         self.size = size
         self.priceCents = priceCents
         self.isFavorite = isFavorite
+        self.rating = rating
         self.isExample = isExample
         self.exampleSnapshot = isExample ? exampleSnapshot : nil
     }
@@ -94,6 +99,7 @@ public struct PizzaOffer: Codable, Identifiable, Hashable, Sendable {
                       isExample: c.decode(Bool.self, forKey: .isExample),
                       exampleSnapshot: c.decodeIfPresent(String.self, forKey: .exampleSnapshot),
                       isFavorite: c.decodeIfPresent(Bool.self, forKey: .isFavorite) ?? false,
+                      rating: c.decodeIfPresent(Int.self, forKey: .rating),
                       recipe: c.decodeIfPresent(PizzaRecipe.self, forKey: .recipe))
     }
 }
@@ -114,7 +120,8 @@ public enum OfferSort: String, CaseIterable, Identifiable {
 
 public enum PizzaComparison {
     public static func ranked(_ offers: [PizzaOffer], variety: String? = nil, shop: String? = nil, query: String = "", favoritesOnly: Bool = false,
-                              scope: OfferScope = .all, maximumPriceCents: Int? = nil, sort: OfferSort = .unitPrice) -> [PizzaOffer] {
+                              scope: OfferScope = .all, maximumPriceCents: Int? = nil, sort: OfferSort = .unitPrice,
+                              minimumRating: Int? = nil) -> [PizzaOffer] {
         let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
         return offers.filter {
             (variety == nil || $0.variety.localizedCaseInsensitiveCompare(variety!) == .orderedSame)
@@ -122,6 +129,7 @@ public enum PizzaComparison {
                 && (!favoritesOnly || $0.isFavorite)
                 && (scope == .all || (scope == .examples ? $0.isExample : !$0.isExample))
                 && (maximumPriceCents == nil || $0.priceCents <= maximumPriceCents!)
+                && (minimumRating == nil || ($0.rating.map { $0 >= minimumRating! } ?? false))
                 && (query.isEmpty || ($0.variety + " " + $0.shop + " " + ($0.recipe?.summary ?? "")).range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil)
         }.sorted {
             if sort == .totalPrice && $0.priceCents != $1.priceCents { return $0.priceCents < $1.priceCents }
