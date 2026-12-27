@@ -398,10 +398,13 @@ struct ComparisonView: View {
     @ViewBuilder private var results: some View {
         if let best {
             bestValue(best)
-            HStack {
-                Text("Deine Angebote").font(.title2.bold())
-                Spacer()
-                Text(ranked.count == 1 ? "1 Angebot" : "\(ranked.count) Angebote").foregroundStyle(PizzaTheme.muted)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text("Deine Angebote").font(.title2.bold())
+                    Spacer()
+                    Text(ranked.count == 1 ? "1 Angebot" : "\(ranked.count) Angebote").foregroundStyle(PizzaTheme.muted)
+                }
+                ratingSummaryLine()
             }
             LazyVStack(spacing: 12) {
                 ForEach(Array(ranked.enumerated()), id: \.element.id) { index, offer in
@@ -616,6 +619,7 @@ struct ComparisonView: View {
                     #endif
                     .frame(width: 44, height: 44)
             }
+            ratingControl(offer)
             ViewThatFits(in: .horizontal) {
                 HStack { metrics(offer); Spacer(); unitPrice(offer) }
                 VStack(alignment: .leading, spacing: 10) { metrics(offer); unitPrice(offer) }
@@ -633,6 +637,79 @@ struct ComparisonView: View {
         .padding(18).background(PizzaTheme.surface, in: RoundedRectangle(cornerRadius: 18))
         .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(PizzaTheme.border))
     }
+    private func ratingSummaryLine() -> some View {
+        let summary = PizzaRatings.summary(for: store.offers, shop: shop.isEmpty ? nil : shop)
+        let hasRating = summary.average != nil
+        let countText = summary.count == 1 ? "1 Pizza bewertet" : "\(summary.count) Pizzen bewertet"
+        let text: String
+        let accessibilityText: String
+        if let average = summary.average {
+            text = (shop.isEmpty ? "" : shop + ": ") + PizzaFormat.rating(average) + " ★ · " + countText
+            accessibilityText = "Durchschnittliche Bewertung" + (shop.isEmpty ? "" : " für \(shop)") + ": " + PizzaFormat.rating(average) + " von 5 Sternen, " + countText
+        } else {
+            text = "Noch keine Bewertung"
+            accessibilityText = "Noch keine Bewertung"
+        }
+        return HStack(spacing: 6) {
+            Image(systemName: hasRating ? "star.fill" : "star")
+                .font(.footnote)
+                .foregroundStyle(hasRating ? PizzaTheme.tomato : PizzaTheme.muted)
+                .accessibilityHidden(true)
+            Text(text)
+                .font(.subheadline)
+                .foregroundStyle(hasRating ? PizzaTheme.ink : PizzaTheme.muted)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(accessibilityText)
+    }
+
+    private func ratingControl(_ offer: PizzaOffer) -> some View {
+        let currentRating = offer.rating ?? 0
+        return VStack(alignment: .leading, spacing: 2) {
+            Text("Deine Bewertung")
+                .font(.caption)
+                .foregroundStyle(PizzaTheme.muted)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 0) {
+                    ratingStars(offer, currentRating: currentRating, stars: 1...5)
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack(spacing: 0) {
+                        ratingStars(offer, currentRating: currentRating, stars: 1...3)
+                    }
+                    HStack(spacing: 0) {
+                        ratingStars(offer, currentRating: currentRating, stars: 4...5)
+                    }
+                }
+            }
+            .accessibilityElement(children: .contain)
+        }
+    }
+
+    private func ratingStars(_ offer: PizzaOffer, currentRating: Int, stars: ClosedRange<Int>) -> some View {
+        ForEach(stars, id: \.self) { star in
+            Button {
+                setRating(offer, star: star)
+            } label: {
+                Image(systemName: star <= currentRating ? "star.fill" : "star")
+                    .font(.title3)
+                    .foregroundStyle(star <= currentRating ? PizzaTheme.tomato : PizzaTheme.muted)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(star == currentRating ? "Bewertung entfernen" : "Mit \(star) von 5 Sternen bewerten")
+            .accessibilityValue(currentRating == 0 ? "Nicht bewertet" : "\(currentRating) von 5 Sternen")
+            .accessibilityHint(star == currentRating
+                               ? "Entfernt die Bewertung dieses Angebots."
+                               : "Setzt die Bewertung auf \(star) von 5 Sternen.")
+        }
+    }
+
+    private func setRating(_ offer: PizzaOffer, star: Int) {
+        store.setRating(offer, to: offer.rating == star ? nil : star)
+    }
+
     private func toggleSelection(_ offer: PizzaOffer) {
         if let index = selectedIDs.firstIndex(of: offer.id) { selectedIDs.remove(at: index) }
         else if selectedIDs.count < 2 { selectedIDs.append(offer.id) }
