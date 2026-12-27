@@ -20,6 +20,10 @@ Beide PNGs wurden mit dem integrierten Bildgenerierungswerkzeug erzeugt, ohne ex
 
 15 einzelne transparente Illustrationen, erstellt mit dem eingebauten Imagegen-Tool. Stilreferenz: Pizza2-Logo-transparent.png. Prompt pro Sorte: „Single centered round pizza directly from above, flat warm outlined style matching reference, golden crust, cheese, eight clearly cut slices, toppings matching variety, transparent background, 85 percent canvas, no text, number, badge or plate.“ Beläge entsprechen den Katalogsorten, Chicken verwendet Hähnchen, Brokkoli und Hollandaise. Assets liegen in Assets.xcassets/Pizza*.imageset. Illustrationen sind symbolisch und kein Nachweis der genauen Restaurantbeläge.
 
+## Sortenillustrationen Cipolla und Tonno e Cipolla, 27.12.2026
+
+`PizzaCipolla` und `PizzaTonnoECipolla` ergänzen die Sorten um zwei eigene transparente Illustrationen im gleichen Stil (1254 × 1254, Web-Export 320 × 320). Sie wurden nicht per Bildgenerierung erzeugt (das Imagegen-Tool meldete am 27.12.2026 ein OpenAI-Nutzungslimit), sondern mit `scripts/render-pizza-variety.mjs` aus den vorhandenen Zutaten-Vektormotiven (`PizzaIngredientGlyphs`, Zwiebel beziehungsweise Thunfisch und Zwiebel) auf Kruste, Tomatensauce und Käse gerendert. Die Darstellung ist symbolisch: Cipolla mit Zwiebeln, Tonno e Cipolla mit Thunfisch und Zwiebeln, jeweils ohne weitere Beläge.
+
 Für watchOS wird ein separates App-Icon-Set `WatchAppIcon` aus dem vorhandenen deckenden Logo erzeugt. Web-PNGs sind verkleinerte Exporte derselben Illustrationen, keine neuen Motive.
 
 Die Beleger-Vorschau verwendet Ausschnitte der bestehenden Pizza-Illustrationen. Die Quellbilder bleiben unverändert. Masken und Ausschnitte stehen in `PizzaIngredientArtwork.swift` und werden für das Web exportiert. Teig, Schnittlinien und Saucenspuren werden in SwiftUI beziehungsweise CSS/SVG gezeichnet. Die Darstellung zeigt die Auswahl symbolisch, keine Zutatenmengen.

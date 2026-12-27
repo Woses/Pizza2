@@ -66,9 +66,13 @@ final class PizzaCoreTests: XCTestCase {
 
     func testRealMenuExamplesHaveNeutralNamesAndKnownSizes() throws {
         let offers = try PizzaExamples.makeOffers()
-        XCTAssertEqual(offers.count, 51)
-        XCTAssertEqual(Set(offers.map(\.shop)).count, 6)
-        XCTAssertTrue(offers.allSatisfy { $0.isExample && $0.exampleSnapshot == PizzaExamples.snapshotDate })
+        let legacy = offers.filter { $0.exampleSnapshot == PizzaExamples.snapshotDate }
+        let additions = offers.filter { $0.exampleSnapshot == PizzaExamples.researchedSnapshotDate }
+        XCTAssertEqual(legacy.count, 51)
+        XCTAssertEqual(Set(legacy.map(\.shop)).count, 6)
+        XCTAssertFalse(additions.isEmpty)
+        XCTAssertEqual(additions.count, PizzaExamples.researchedMenuRows.count)
+        XCTAssertTrue(offers.allSatisfy { $0.isExample && $0.exampleSnapshot != nil })
         XCTAssertTrue(offers.allSatisfy { $0.shop.hasPrefix("Beispiel Pizzeria ") && $0.eurosPerDM2.isFinite })
         XCTAssertTrue(offers.contains { $0.size.shape == .round && $0.size.widthCM == 24 })
         XCTAssertTrue(offers.contains { $0.size.shape == .round && $0.size.widthCM == 34 })
@@ -80,9 +84,9 @@ final class PizzaCoreTests: XCTestCase {
         let own = try PizzaOffer(variety: "Eigene Pizza", shop: "Mein Laden", size: PizzaSize(shape: .round, widthCM: 34), priceCents: 1250)
         let first = try PizzaExamples.replacingExamples(in: [own])
         let refreshed = try PizzaExamples.replacingExamples(in: first)
-        XCTAssertEqual(refreshed.count, 52)
+        XCTAssertEqual(refreshed.count, try PizzaExamples.makeOffers().count + 1)
         XCTAssertEqual(refreshed.first, own)
-        XCTAssertEqual(Set(refreshed.map(\.id)).count, 52)
+        XCTAssertEqual(Set(refreshed.map(\.id)).count, refreshed.count)
     }
 
     func testOlderSavedOffersStillLoadWithoutExampleSnapshot() throws {

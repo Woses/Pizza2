@@ -130,7 +130,7 @@ let vectors = try ([24.0, 26, 28, 28.5, 30, 32, 34, 36, 40, 45, 48].map {
                   priceCents: offer.priceCents, areaDM2: size.areaDM2, eurosPerDM2: offer.eurosPerDM2)
 }
 let artwork = Dictionary(uniqueKeysWithValues: PizzaCatalog.varieties.map { ($0, PizzaCatalog.artwork(for: $0)) })
-let catalog = Catalog(snapshotDate: PizzaExamples.snapshotDate, diameters: PizzaCatalog.diameters,
+let catalog = Catalog(snapshotDate: PizzaExamples.latestSnapshotDate, diameters: PizzaCatalog.diameters,
                       varieties: PizzaCatalog.varieties, artwork: artwork, examples: examples, vectors: vectors,
                       builderPresets: try PizzaBuilderCatalog.presets(), suggestedToppings: PizzaBuilderCatalog.suggestedToppings, ingredientGroups: PizzaIngredients.groups, editorHelp: PizzaEditorHelp.topics, sauceStyles: PizzaSauces.styles, sauceDrizzle: PizzaSauces.drizzle, ingredientGlyphs: PizzaIngredientGlyphs.items, ingredientArtwork: PizzaIngredientArt.items, nameSuggestions: PizzaIngredients.suggestions, builderSnapshot: PizzaBuilderCatalog.snapshotDate)
 let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]

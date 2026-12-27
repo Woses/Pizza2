@@ -7,7 +7,7 @@ public enum PizzaCatalog {
     public static let varieties = [
         "Margherita", "Salami", "Prosciutto", "Funghi", "Tonno", "Hawaii",
         "Vegetariana", "Quattro Formaggi", "Quattro Stagioni", "Diavola",
-        "Sucuk", "Spinaci", "Napoli", "Frutti di Mare", chicken, "Beleger"
+        "Sucuk", "Spinaci", "Napoli", "Frutti di Mare", chicken, "Cipolla", "Tonno e Cipolla", "Beleger"
     ]
 
     public struct ArtworkBounds: Sendable, Equatable {
@@ -36,13 +36,15 @@ public enum PizzaCatalog {
         "PizzaHawaii": .init(sourceSize: nativeArtworkSize, minX: 116, minY: 121, width: 1012, height: 1011),
         "PizzaQuattroFormaggi": .init(sourceSize: nativeArtworkSize, minX: 118, minY: 119, width: 1009, height: 1019),
         "PizzaTonno": .init(sourceSize: nativeArtworkSize, minX: 121, minY: 123, width: 1004, height: 1015),
-        "PizzaProsciutto": .init(sourceSize: nativeArtworkSize, minX: 124, minY: 114, width: 996, height: 1014)
+        "PizzaProsciutto": .init(sourceSize: nativeArtworkSize, minX: 124, minY: 114, width: 996, height: 1014),
+        "PizzaCipolla": .init(sourceSize: nativeArtworkSize, minX: 112, minY: 115, width: 1020, height: 1020),
+        "PizzaTonnoECipolla": .init(sourceSize: nativeArtworkSize, minX: 112, minY: 115, width: 1020, height: 1020)
     ]
 
     public static func artwork(for variety: String) -> String {
         let assets = ["Margherita", "Salami", "Prosciutto", "Funghi", "Tonno", "Hawaii",
                       "Vegetariana", "QuattroFormaggi", "QuattroStagioni", "Diavola", "Sucuk",
-                      "Spinaci", "Napoli", "FruttiDiMare", "Chicken", "Margherita"]
+                      "Spinaci", "Napoli", "FruttiDiMare", "Chicken", "Cipolla", "TonnoECipolla", "Margherita"]
         guard let index = varieties.firstIndex(where: { $0.localizedCaseInsensitiveCompare(variety) == .orderedSame }) else { return "PizzaLogo" }
         return "Pizza" + assets[index]
     }
@@ -54,6 +56,10 @@ public enum PizzaCatalog {
 
 public enum PizzaExamples {
     public static let snapshotDate = "14.12.2026"
+
+    public static var latestSnapshotDate: String {
+        researchedMenuRows.isEmpty ? snapshotDate : researchedSnapshotDate
+    }
 
     /// Curated public menu facts. Original business names and contacts never enter the app.
     /// See EXAMPLE_SOURCES.md for source links, retrieval date and limitations.
@@ -103,6 +109,11 @@ public enum PizzaExamples {
                                                  priceCents: price, isExample: true, exampleSnapshot: snapshotDate, isFavorite: row.variety == PizzaCatalog.chicken))
                 }
             }
+        }
+        for row in researchedMenuRows {
+            let size = try PizzaSize(shape: row.height == 0 ? .round : .rectangle, widthCM: row.width, heightCM: row.height)
+            offers.append(try PizzaOffer(variety: row.variety, shop: row.shop, size: size,
+                                         priceCents: row.priceCents, isExample: true, exampleSnapshot: researchedSnapshotDate))
         }
         return offers
     }

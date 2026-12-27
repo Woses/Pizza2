@@ -1,6 +1,7 @@
 {
   "artwork" : {
     "Beleger" : "PizzaMargherita",
+    "Cipolla" : "PizzaCipolla",
     "Diavola" : "PizzaDiavola",
     "Frutti di Mare" : "PizzaFruttiDiMare",
     "Funghi" : "PizzaFunghi",
@@ -15,6 +16,7 @@
     "Spinaci" : "PizzaSpinaci",
     "Sucuk" : "PizzaSucuk",
     "Tonno" : "PizzaTonno",
+    "Tonno e Cipolla" : "PizzaTonnoECipolla",
     "Vegetariana" : "PizzaVegetariana"
   },
   "builderPresets" : [
@@ -1021,6 +1023,888 @@
         "widthCM" : 40
       },
       "variety" : "Hähnchen Brokkoli Hollandaise"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "C497F889-AB9A-8F38-A0C0-EF50C4CA65A9",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 940,
+      "shop" : "Beispiel Pizzeria R01",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Pizza Funghi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "F23B1343-66FE-803C-BAD8-040EE84A9630",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 990,
+      "shop" : "Beispiel Pizzeria R01",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Pizza Hawaii"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "166DA27F-F090-8EB4-95F0-7BB5071CF1B8",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 840,
+      "shop" : "Beispiel Pizzeria R01",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Pizza Margherita"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "9A892586-26AB-82AB-884D-FCC37B8603D3",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 940,
+      "shop" : "Beispiel Pizzeria R01",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Pizza Prosciutto"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "7F193D3D-61A2-8541-A43A-0FB8875F9E12",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1090,
+      "shop" : "Beispiel Pizzeria R01",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Pizza Quattro Formaggi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "6AA4EE8B-1E2A-860A-BC71-CBF3B9E5E627",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1090,
+      "shop" : "Beispiel Pizzeria R01",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Pizza Quattro Stagioni"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "4229D616-A598-8C99-BA81-87DF9C4187E8",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 940,
+      "shop" : "Beispiel Pizzeria R01",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Pizza Salami"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "5C4A8BB3-89FB-82A6-88E6-517B5474E0CC",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria R02",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Funghi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "47C7F4FE-9846-8B3C-BC60-A40D7F620390",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 950,
+      "shop" : "Beispiel Pizzeria R02",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Hawaii"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "6E79EF0C-48AD-8F6B-8420-BA1FD9101B29",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 800,
+      "shop" : "Beispiel Pizzeria R02",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Margherita"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "A3E07D76-A3B1-8EBE-8424-597F72F3D8DD",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria R02",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Prosciutto"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "0B63C2B6-5142-889D-B551-160BFEAC1DF2",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1200,
+      "shop" : "Beispiel Pizzeria R02",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Quattro Formaggi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "EE0B4AC0-58C0-88BC-9231-68A285C227A2",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1000,
+      "shop" : "Beispiel Pizzeria R02",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Quattro Stagioni"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "787CA337-97B1-88D3-8F5E-4588FC8151CD",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria R02",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Salami"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "1282A42A-241F-84EC-B92A-ADBA8DE7A533",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 850,
+      "shop" : "Beispiel Pizzeria R03",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Funghi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "13B54F4A-AAF7-8C05-82B6-741156131642",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria R03",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Hawaii"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "0BE5C118-8011-890E-8AFC-DCBC758F7A64",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 750,
+      "shop" : "Beispiel Pizzeria R03",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Margherita"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "A823A503-3308-892C-BAA5-6CC0616DFF73",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 850,
+      "shop" : "Beispiel Pizzeria R03",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Prosciutto"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "029671D1-0EA3-89EE-BEC1-3D586EFF5EB5",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1100,
+      "shop" : "Beispiel Pizzeria R03",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Quattro Formaggi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "3C2801E2-119F-8F88-A6CE-63CD9D13F202",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1100,
+      "shop" : "Beispiel Pizzeria R03",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Quattro Stagioni"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "38CEC4A5-D690-8295-B469-A44E59D90097",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 850,
+      "shop" : "Beispiel Pizzeria R03",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 24
+      },
+      "variety" : "Pizza Salami"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "28428596-B322-8B31-873D-4641BCEFDFFD",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1190,
+      "shop" : "Beispiel Pizzeria R04",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "7C0619F4-E712-8103-8EA5-631B850C627B",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1340,
+      "shop" : "Beispiel Pizzeria R04",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Hawaii"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "DA105550-EA74-842F-AC8D-77279657116D",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1240,
+      "shop" : "Beispiel Pizzeria R04",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Prosciutto"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "67D64A33-1955-8E36-8007-9B630CB46872",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 800,
+      "shop" : "Beispiel Pizzeria R05",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Pizza Funghi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "75206BA7-2E93-8C7E-8403-381FBD10DC22",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria R05",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Pizza Hawaii"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "18556ABE-3643-87A2-BFC6-D29AA28B77F6",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 750,
+      "shop" : "Beispiel Pizzeria R05",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Pizza Margherita"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "E29CB96C-52F4-86BE-962D-E0139C4F34EC",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 800,
+      "shop" : "Beispiel Pizzeria R05",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Pizza Prosciutto"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "62C05CF2-A082-88BD-B3CE-7BEA9325DF32",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1430,
+      "shop" : "Beispiel Pizzeria R06",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 34
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "7FEE62FF-875D-804E-9D7F-C439F77866FA",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1190,
+      "shop" : "Beispiel Pizzeria R06",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 34
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "93BACB23-58A4-8909-91A7-94CC2B647A78",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1710,
+      "shop" : "Beispiel Pizzeria R06",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 34
+      },
+      "variety" : "Quattro Formaggi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "EFAEA0CC-671F-899C-B84C-1D410426678F",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1490,
+      "shop" : "Beispiel Pizzeria R06",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 34
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "1F9C5C90-138D-8F99-80A0-9F23415DA2AA",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1510,
+      "shop" : "Beispiel Pizzeria R06",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 34
+      },
+      "variety" : "Vegetariana"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "6FEEFEBF-1E96-82B1-A2C7-117272D512D7",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria R07",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "EF4FE137-7F8D-89EB-998C-32A048C34357",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1000,
+      "shop" : "Beispiel Pizzeria R07",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Hawaii"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "4C07D987-33D8-88BF-862F-5846B183BC57",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 800,
+      "shop" : "Beispiel Pizzeria R07",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "FCF6DF66-DA2C-867B-BC19-9E7FBF71A7C8",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria R07",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Prosciutto"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "89B25E25-D3EC-8C71-A495-D27A013B4C72",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1100,
+      "shop" : "Beispiel Pizzeria R07",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Quattro Formaggi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "BFDE09B9-210E-8942-974B-8E6A74D30056",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1100,
+      "shop" : "Beispiel Pizzeria R07",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Quattro Stagioni"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "3C5F1030-CEF2-863C-A7B2-F0EB1C86FABD",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria R07",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "8C3516E5-D949-871D-9949-39E1926C7BDD",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 620,
+      "shop" : "Beispiel Pizzeria R08",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 20
+      },
+      "variety" : "Pizza Funghi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "3ABCF4E0-78EC-84DD-BCF7-CF01D64E4DA5",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 710,
+      "shop" : "Beispiel Pizzeria R08",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 20
+      },
+      "variety" : "Pizza Hawaii"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "F1623003-7E6B-8B85-80E3-223B895F8B2C",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 540,
+      "shop" : "Beispiel Pizzeria R08",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 20
+      },
+      "variety" : "Pizza Margherita"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "19A24213-82ED-8F91-959C-26B119E12065",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 620,
+      "shop" : "Beispiel Pizzeria R08",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 20
+      },
+      "variety" : "Pizza Prosciutto"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "B53E3D19-E7B0-8581-B848-1A590916F280",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 890,
+      "shop" : "Beispiel Pizzeria R08",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 20
+      },
+      "variety" : "Pizza Quattro Formaggi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "FA25A999-58F8-8B16-9D0C-F665F98B1485",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 800,
+      "shop" : "Beispiel Pizzeria R08",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 20
+      },
+      "variety" : "Pizza Quattro Stagioni"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "6EAB4D6C-AEF4-8244-91CD-067D144E7393",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria R09",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Funghi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "D5F99A54-2A6B-8686-ADC5-2B550E6E272B",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 920,
+      "shop" : "Beispiel Pizzeria R09",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Hawaii"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "134B4C6F-27A8-80ED-981B-86FD56B1D57E",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 800,
+      "shop" : "Beispiel Pizzeria R09",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Margherita"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "95352A2E-9284-82A4-8BB2-46A03F43F456",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria R09",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Prosciutto"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "C04CE2CD-8160-8238-9FFB-783339CFD962",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 980,
+      "shop" : "Beispiel Pizzeria R09",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Quattro Stagioni"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "7077A119-4B4F-8D82-90D0-50145B84C5DA",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 900,
+      "shop" : "Beispiel Pizzeria R09",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 28
+      },
+      "variety" : "Salami"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "FDFB14F2-EDCC-8AEB-8CD1-88BE8F437252",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 750,
+      "shop" : "Beispiel Pizzeria R10",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Pizza Hawaii"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "3D428AA4-3598-8676-B208-0C823B7B3BA6",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 650,
+      "shop" : "Beispiel Pizzeria R10",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Pizza Margherita"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "38FB4559-1038-884A-99A3-0014BBBF89CC",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 770,
+      "shop" : "Beispiel Pizzeria R10",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Pizza Quattro Formaggi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "7EB0D26B-3ECD-8F0C-9744-1F1C9E70A413",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 720,
+      "shop" : "Beispiel Pizzeria R10",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 26
+      },
+      "variety" : "Pizza Quattro Stagioni"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "00A42619-A719-81D5-B229-63133557180E",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1350,
+      "shop" : "Beispiel Pizzeria R11",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 40
+      },
+      "variety" : "Pizza Funghi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "E9DD2F97-4A13-8304-A178-14BB7553D4F4",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1400,
+      "shop" : "Beispiel Pizzeria R11",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 40
+      },
+      "variety" : "Pizza Hawaii"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "F2B4A6B8-5134-84B7-8682-11DC3CA02542",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1000,
+      "shop" : "Beispiel Pizzeria R11",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 40
+      },
+      "variety" : "Pizza Margherita"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "3805C2E7-6F82-8E7F-A8A7-F6FD32359585",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1350,
+      "shop" : "Beispiel Pizzeria R11",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 40
+      },
+      "variety" : "Pizza Prosciutto"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "41ABEA82-E8AB-829D-81A7-BD0E147DB6C0",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1750,
+      "shop" : "Beispiel Pizzeria R11",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 40
+      },
+      "variety" : "Pizza Quattro Formaggi"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "B2944356-E78B-8FAD-B649-DBFC36D414FD",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1790,
+      "shop" : "Beispiel Pizzeria R11",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 40
+      },
+      "variety" : "Pizza Quattro Stagioni"
+    },
+    {
+      "exampleSnapshot" : "27.12.2026",
+      "id" : "9FD3A0A5-3F20-86B9-AE1C-EC7B58136026",
+      "isExample" : true,
+      "isFavorite" : false,
+      "priceCents" : 1350,
+      "shop" : "Beispiel Pizzeria R11",
+      "size" : {
+        "heightCM" : 0,
+        "shape" : "round",
+        "widthCM" : 40
+      },
+      "variety" : "Pizza Salami"
     }
   ],
   "ingredientArtwork" : {
@@ -2249,6 +3133,616 @@
         "Sauce Hollandaise"
       ],
       "name" : "Hähnchen Brokkoli Hollandaise"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Zwiebeln"
+      ],
+      "name" : "Cipolla"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Thunfisch",
+        "Zwiebeln"
+      ],
+      "name" : "Tonno e Cipolla"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Speck",
+        "Champignons",
+        "Zwiebeln",
+        "Paprika"
+      ],
+      "name" : "Rustikale Dorfpfanne"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Cherrytomaten",
+        "Basilikum",
+        "Oliven"
+      ],
+      "name" : "Kirschtomaten-Garten"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Artischocken",
+        "Oliven",
+        "Knoblauch"
+      ],
+      "name" : "Artischockenklassiker"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Schinken",
+        "Champignons",
+        "Zwiebeln"
+      ],
+      "name" : "Traditionsstube"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Sardellen",
+        "Artischocken",
+        "Parmesan"
+      ],
+      "name" : "Römerstraße"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Parmaschinken",
+        "Rucola",
+        "Parmesan"
+      ],
+      "name" : "Parma-Rucola-Rolle"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Salami",
+        "Zwiebeln",
+        "Paprika"
+      ],
+      "name" : "Feierabend-Runde"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Spinat",
+        "Cherrytomaten",
+        "Knoblauch"
+      ],
+      "name" : "Grüne Klassik"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Champignons",
+        "Parmesan",
+        "Knoblauch",
+        "Rucola"
+      ],
+      "name" : "Waldkante"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Cherrytomaten",
+        "Oliven",
+        "Sardellen"
+      ],
+      "name" : "Sizilianische Insel"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Brokkoli",
+        "Pesto",
+        "Zucchini",
+        "Feta"
+      ],
+      "name" : "Brokkoli-Pesto"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Zucchini",
+        "Aubergine",
+        "Paprika",
+        "Oliven",
+        "Feta"
+      ],
+      "name" : "Mediterrane Melange"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Spinat",
+        "Brokkoli",
+        "Cherrytomaten",
+        "Basilikum"
+      ],
+      "name" : "Grüne Woge"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Artischocken",
+        "Rucola",
+        "Zucchini",
+        "Feta"
+      ],
+      "name" : "Artischocken-Rucola-Bett"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Mais",
+        "Zucchini",
+        "Feta",
+        "Knoblauch"
+      ],
+      "name" : "Mais-Zucchini-Pfanne"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Champignons",
+        "Zucchini",
+        "Paprika",
+        "Knoblauch"
+      ],
+      "name" : "Pilz-Zucchini"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Aubergine",
+        "Cherrytomaten",
+        "Parmesan",
+        "Basilikum"
+      ],
+      "name" : "Auberginen-Parmigiana"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Spinat",
+        "Feta",
+        "Zwiebeln",
+        "Knoblauch"
+      ],
+      "name" : "Spinat-Feta-Rolle"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Spiegelei",
+        "Spinat",
+        "Champignons",
+        "Paprika"
+      ],
+      "name" : "Spiegelei-Garten"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Pesto",
+        "Aubergine",
+        "Zucchini",
+        "Cherrytomaten",
+        "Basilikum"
+      ],
+      "name" : "Pesto-Melanzane"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Speck",
+        "Ei",
+        "Zwiebeln",
+        "Cheddar"
+      ],
+      "name" : "Speck-Frühstück"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Hähnchenbrustfilet",
+        "Pesto",
+        "Cherrytomaten",
+        "Rucola"
+      ],
+      "name" : "Hähnchen im Pesto"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Sucuk",
+        "Spinat",
+        "Knoblauch",
+        "Parmesan"
+      ],
+      "name" : "Sucuk-Spinat"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Dönerfleisch",
+        "Zwiebeln",
+        "Tomaten",
+        "Joghurtsauce"
+      ],
+      "name" : "Döner-Komposition"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Rinderhack",
+        "Aubergine",
+        "Zwiebeln",
+        "Paprika"
+      ],
+      "name" : "Hack-Melanzane"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Parmaschinken",
+        "Brokkoli",
+        "Cherrytomaten",
+        "Parmesan"
+      ],
+      "name" : "Parma & Brokkoli"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Salami",
+        "Spinat",
+        "Cherrytomaten",
+        "Rucola"
+      ],
+      "name" : "Salami mit Spinat"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Hähnchenbrustfilet",
+        "Paprika",
+        "Zwiebeln",
+        "Cheddar"
+      ],
+      "name" : "Hähnchen-Paprika"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Schinken",
+        "Artischocken",
+        "Cherrytomaten",
+        "Parmesan"
+      ],
+      "name" : "Schinken mit Artischocke"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Rinderhack",
+        "Rucola",
+        "Tomaten",
+        "Zwiebeln"
+      ],
+      "name" : "Rinderhack mit Rucola"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Lachs",
+        "Spinat",
+        "Cherrytomaten",
+        "Parmesan"
+      ],
+      "name" : "Lachs-Spinat"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Lachs",
+        "Sauce Hollandaise",
+        "Brokkoli",
+        "Knoblauch"
+      ],
+      "name" : "Lachs Hollandaise"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Thunfisch",
+        "Oliven",
+        "Artischocken",
+        "Cherrytomaten"
+      ],
+      "name" : "Thunfisch-Mediterran"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Krabben",
+        "Knoblauch",
+        "Cherrytomaten",
+        "Rucola"
+      ],
+      "name" : "Krabben-Knoblauch"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Muscheln",
+        "Pesto",
+        "Cherrytomaten",
+        "Knoblauch"
+      ],
+      "name" : "Muscheln mit Pesto"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Calamari",
+        "Feta",
+        "Cherrytomaten",
+        "Oliven"
+      ],
+      "name" : "Calamari mit Feta"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Sardellen",
+        "Rucola",
+        "Cherrytomaten",
+        "Parmesan"
+      ],
+      "name" : "Sardellen-Rucola"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Thunfisch",
+        "Feta",
+        "Oliven",
+        "Zwiebeln"
+      ],
+      "name" : "Thunfisch mit Feta"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Krabben",
+        "Spinat",
+        "Zucchini",
+        "Knoblauch"
+      ],
+      "name" : "Krabben im Grünen"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Krabben",
+        "Calamari",
+        "Muscheln",
+        "Knoblauch",
+        "Peperoni"
+      ],
+      "name" : "Meeresfrüchte-Feuer"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Sucuk",
+        "Jalapeños",
+        "Feta",
+        "Cherrytomaten"
+      ],
+      "name" : "Sucuk-Feuer"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Rinderhack",
+        "Jalapeños",
+        "Zwiebeln",
+        "Cheddar"
+      ],
+      "name" : "Hack-Chili"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Krabben",
+        "Peperoni",
+        "Zucchini",
+        "Feta"
+      ],
+      "name" : "Peperoni-Krabben"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Spinat",
+        "Jalapeños",
+        "Knoblauch",
+        "Oliven"
+      ],
+      "name" : "Chili-Spinat"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Hähnchenbrustfilet",
+        "BBQ-Sauce",
+        "Zwiebeln",
+        "Jalapeños"
+      ],
+      "name" : "BBQ-Hähnchen"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Dönerfleisch",
+        "Peperoni",
+        "Paprika",
+        "Joghurtsauce"
+      ],
+      "name" : "Döner-Scharf"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Paprika",
+        "Jalapeños",
+        "Sucuk",
+        "Oliven"
+      ],
+      "name" : "Paprika-Flamme"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Aubergine",
+        "Chilisauce",
+        "Knoblauch",
+        "Cherrytomaten"
+      ],
+      "name" : "Aubergine-Chili"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Mais",
+        "Jalapeños",
+        "Cheddar",
+        "Paprika"
+      ],
+      "name" : "Mais-Chili-Cheddar"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Sardellen",
+        "Peperoni",
+        "Knoblauch",
+        "Oliven"
+      ],
+      "name" : "Sardellen-Chili"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Spinat",
+        "Sauce Hollandaise",
+        "Champignons",
+        "Ei"
+      ],
+      "name" : "Hollandaise-Spinat"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Gorgonzola",
+        "Champignons",
+        "Zwiebeln",
+        "Rucola"
+      ],
+      "name" : "Gorgonzola-Milde"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Gorgonzola",
+        "Parmesan",
+        "Spinat",
+        "Zwiebeln"
+      ],
+      "name" : "Käsewolke"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Hähnchenbrustfilet",
+        "Knoblauchsauce",
+        "Champignons",
+        "Spinat"
+      ],
+      "name" : "Hähnchen mit Knoblauchsauce"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Hähnchenbrustfilet",
+        "Joghurtsauce",
+        "Spinat",
+        "Cherrytomaten"
+      ],
+      "name" : "Joghurt-Hähnchen"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Cheddar",
+        "Champignons",
+        "Brokkoli",
+        "Zwiebeln"
+      ],
+      "name" : "Cheddar-Milde"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Spiegelei",
+        "Sauce Hollandaise",
+        "Cherrytomaten",
+        "Champignons"
+      ],
+      "name" : "Spiegelei Hollandaise"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Gorgonzola",
+        "Rucola",
+        "Artischocken",
+        "Cherrytomaten"
+      ],
+      "name" : "Gorgonzola-Rucola"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Feta",
+        "Ei",
+        "Spinat",
+        "Cherrytomaten"
+      ],
+      "name" : "Milder Feta-Traum"
+    },
+    {
+      "hasRecipe" : true,
+      "ingredients" : [
+        "Knoblauchsauce",
+        "Champignons",
+        "Brokkoli",
+        "Parmesan"
+      ],
+      "name" : "Knoblauch-Cremosa"
     }
   ],
   "sauceDrizzle" : [
@@ -2416,7 +3910,7 @@
     }
   },
   "schema" : 1,
-  "snapshotDate" : "14.12.2026",
+  "snapshotDate" : "27.12.2026",
   "suggestedToppings" : [
     "Salami",
     "Schinken",
@@ -2482,6 +3976,8 @@
     "Napoli",
     "Frutti di Mare",
     "Hähnchen Brokkoli Hollandaise",
+    "Cipolla",
+    "Tonno e Cipolla",
     "Beleger"
   ],
   "vectors" : [

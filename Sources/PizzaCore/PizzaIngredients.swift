@@ -76,8 +76,10 @@ public enum PizzaIngredients {
         .init(name: "Hawaii", ingredients: ["Ananas", "Schinken"]),
         .init(name: "Vegetariana", ingredients: ["Brokkoli", "Champignons", "Paprika"]),
         .init(name: "Spinaci", ingredients: ["Spinat"]),
-        .init(name: PizzaCatalog.chicken, ingredients: ["Hähnchenbrustfilet", "Brokkoli", "Sauce Hollandaise"])
-    ]
+        .init(name: PizzaCatalog.chicken, ingredients: ["Hähnchenbrustfilet", "Brokkoli", "Sauce Hollandaise"]),
+        .init(name: "Cipolla", ingredients: ["Zwiebeln"]),
+        .init(name: "Tonno e Cipolla", ingredients: ["Thunfisch", "Zwiebeln"])
+    ] + builderIdeas
     public static func suggestions(offers: [PizzaOffer]) -> [PizzaNameSuggestion] {
         var result = suggestions
         // The latest own recipe takes precedence, prices are never copied between businesses.

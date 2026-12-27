@@ -78,7 +78,7 @@ export function decodeBackup(text) {
   if (new TextEncoder().encode(text).length > MAX_BYTES) throw Error('Die Sicherung darf höchstens 5 MB groß sein.');
   let data; try { data = JSON.parse(text); } catch { throw Error('Die Datei enthält keine gültige JSON-Sicherung.'); }
   if (Array.isArray(data)) return validateOffers(data);
-  if (data?.format !== 'Pizza2' || data?.version !== 1) throw Error('Das ist keine unterstützte Pizza²-Sicherung.');
+  if (data?.format !== 'Pizza2' || data?.version !== 1 || typeof data?.createdAt !== 'string') throw Error('Das ist keine unterstützte Pizza²-Sicherung.');
   return validateOffers(data.offers);
 }
 export function encodeBackup(offers) {

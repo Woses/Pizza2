@@ -56,6 +56,8 @@ Belagmenge, Dicke, Rand, Geschmack und Qualität werden nicht bewertet. Mindestb
 
 **Daten & Hilfe → Öffentliche Preise** auf iPhone/iPad und Mac, bzw. **Öffentlicher Katalog** auf der Watch. Der getrennte Katalog liest eine Textdatei von GitHub und zeigt offline die letzte gültige Kopie. Preise aus zeitlich begrenzten Angeboten werden nach Ablauf ausgeblendet. Auf iPhone/iPad und Mac kannst du einen öffentlichen Vorschlag gezielt als JSON exportieren und ihn selbst auf GitHub einreichen. [Katalog und Redaktionsregeln](catalog/README.md).
 
+Der Beleger bietet **71 Rezeptideen**. Die Rezeptauswahl übernimmt nur Zutaten; Grundpreis und Aufpreise bleiben getrennte Eingaben.
+
 Katalog, Direktvergleich und Hilfe sind normale SwiftUI-Navigationsziele mit System-Zurück. Auf iOS kommt die systemeigene Randgeste als zusätzlicher Rückweg hinzu. Im Direktvergleich bleibt „Zur Übersicht“ sichtbar; in Daten & Hilfe und der Rechnung gibt es weiterhin „Fertig“. Der Angebotseditor bleibt ein modales Formular und schützt ungespeicherte Eingaben vor versehentlichem Schließen. Die Watch gliedert den Schnellvergleich in Ergebnis, Pizzen und Katalog; ihre Eingaben bleiben lokal.
 
 ## 💡 Wie die Idee entstanden ist

@@ -1,6 +1,6 @@
 # Öffentliche Preisbeispiele
 
-Abruf der Speisekarten: **14.12.2026**. Die App enthält einen kuratierten Ausschnitt mit 51 Größen-/Preis-Paaren für sechs neutral benannte Beispielgeschäfte.
+Grundbestand: **14.12.2026**, 51 Größen-/Preis-Paare für sechs neutral benannte Beispielgeschäfte. Dazu kommt eine Auswahl aus der Preisrecherche vom **27.12.2026**. Neue Testangebote zeigen ihr eigenes Abrufdatum und neutrale Geschäftslabels. Treffernachweise mit echten Filialnamen liegen getrennt im öffentlichen Katalog  catalog/pizza-prices.txt.
 
 ## Darstellung in der App
 
@@ -29,7 +29,11 @@ Quelle: [Öffentliche Speisekarte von Pizza Sky, PDF](https://cdn.website.dish.c
 
 Die öffentlich erreichbare PDF nennt kein verlässliches Gültigkeitsdatum. Das Abrufdatum ist deshalb keine Zusage, dass diese Preise heute im Geschäft gelten. Lieferkosten, Abholrabatte und Aktionen wurden nicht übernommen.
 
-## Beleger-Vorlagen, Abruf 15.12.2026
+## Beleger-Rezeptideen und Preisvorlagen
+
+Der Beleger bietet 71 Rezeptideen (elf bisherige Sortenvorschläge und 60 redaktionelle Kombinationen). Sie übernehmen nur die ausgewählten Zutaten, nicht deren Preise. Diese Auswahl ist getrennt von den folgenden Preisvorlagen.
+
+### Preisvorlagen, Abruf 15.12.2026
 
 Die Vorlagen dienen dem Rechnen mit einer Margherita-Basis und einzelnen Aufpreisen. Die Kombination ist synthetisch aus veröffentlichten Menüpreisen berechnet und kein unveränderter Menüartikel. Es werden keine Marktmittelwerte und keine proportional hochgerechneten Zutatenpreise verwendet.
 
