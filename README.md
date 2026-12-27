@@ -94,6 +94,7 @@ Sichere wichtige Listen zusätzlich als Datei. Das Löschen von Browserdaten, ei
 - [Beispielquellen](EXAMPLE_SOURCES.md)
 - [Änderungen](CHANGELOG.md)
 - [Logo und Illustrationen](Branding/README.md)
+- [Lizenz](LICENSE) – alle Rechte beim Urheber; kommerzielle Nutzung nur mit seiner Erlaubnis, Weitergabe nur mit Namensnennung
 
 Das Repository heißt technisch `Pizza2`, die App **Pizza²**.
 
