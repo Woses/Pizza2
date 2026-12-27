@@ -52,13 +52,15 @@ struct WatchComparisonView: View {
                         }
                     } else { Text("Bitte für beide Pizzen einen Preis größer als 0 € einstellen.") }
                 }
-                Section("Pizzen bearbeiten") {
+                Section {
                     NavigationLink {
                         WatchOfferEditor(name: "Pizza A", variety: $varietyA, diameter: $diameterA, tray: $trayA, cents: $centsA, quantity: $quantityA, delivery: $deliveryA)
                     } label: { summary(orderA, name: "Pizza A") }
                     NavigationLink {
                         WatchOfferEditor(name: "Pizza B", variety: $varietyB, diameter: $diameterB, tray: $trayB, cents: $centsB, quantity: $quantityB, delivery: $deliveryB)
                     } label: { summary(orderB, name: "Pizza B") }
+                } header: {
+                    Text("Pizzen bearbeiten")
                 } footer: {
                     Text("Tippe auf Pizza A oder B. Die Eingaben bleiben auf dieser Watch.")
                 }
