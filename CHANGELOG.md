@@ -1,5 +1,14 @@
 # Änderungen
 
+## Unreleased
+
+- **Sterne-Bewertung** für Angebote: Jede Pizza lässt sich zusätzlich zum Favoriten mit 1 bis 5 Sternen bewerten. Ein erneutes Antippen des gewählten Sterns entfernt die Bewertung wieder; Favorit und Bewertung bleiben unabhängig voneinander. Ungültige Werte (0, 6, Zwischenwerte, Text) werden abgelehnt, bestehende Angebote ohne Bewertung bleiben lesbar und gelten als „nicht bewertet“.
+- **Laden- und Gesamtbewertung** als ungewichteter Durchschnitt über alle bewerteten Pizzen eines Geschäfts. Nicht bewertete Angebote zählen nicht mit. Die Anzeige nennt den Durchschnitt mit einer Nachkommastelle (z. B. 4,3 ★ · 15 Pizzen bewertet) und die Anzahl; ohne Bewertungen steht „Noch keine Bewertung“. Beispiel: 10×4★ + 5×5★ ergibt 65/15 = 4,3.
+- **Beispieldaten mit Beispielbewertungen**: Die mitgelieferten Menübeispiele enthalten die neue Bewertung, damit Durchschnitt und Anzahl direkt sichtbar sind. Eigene Bewertungen und Favoriten bleiben beim Aktualisieren der Beispiele erhalten.
+- **Editor-Sortenauswahl**: Die Auswahl der Pizzasorte nutzt die gebündelte Vorlagenliste (Standardsorten und über 60 Beleger-Vorschläge), nach Namen dedupliziert und alphabetisch sortiert. Jeder Eintrag zeigt Name und Zutaten; die Suche findet Name und Zutat. Ein Lupensymbol (SF Symbol) in der Zeile öffnet denselben wiederverwendeten Vorlagenpicker wie „Vorlage auswählen“; die bisherige doppelte Auswahl entfällt.
+- **Pull-to-Refresh**: „Pizza²“-Titel erscheint nicht mehr über dem Pizza-Logo, sondern nutzt die nativen SwiftUI-Mittel. Die untere Aktionsleiste bleibt auf iPhone und iPad (auch quer) an fester Position und wandert nicht mehr unter den Bildschirmrand; normale Inhalte werden nicht dauerhaft verdeckt.
+- Bewertungen werden in JSON-Sicherungen mitgeführt und beim Zusammenführen samt Import-Deduplizierung berücksichtigt; die Web-Vorlage validiert, speichert und mittelt Bewertungen genauso wie die Apple-App.
+
 ## 1.5.0
 
 - Die Pizzen werden anhand ihrer tatsächlich sichtbaren Bildfläche auf dieselbe Größe normiert. Im Editor sind Beleger- und Angebotsvorschau dadurch exakt gleich groß und gegenüber der ersten Angleichung noch einmal um 50 % vergrößert (210 pt in der Apple-App, 225 px im Web); Angebotskarten und Direktvergleich nutzen dieselbe Normierung.
