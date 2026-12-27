@@ -70,6 +70,32 @@ private struct FloatingComparisonSurfaceModifier: ViewModifier {
     }
 }
 
+/// Ein Segment des zusammengebauten Beleger-Elements. Die gemeinsame Fläche
+/// liefert der umgebende Container; hier bleibt nur die Press-Rückmeldung.
+private struct BuilderSegmentButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(configuration.isPressed ? 0.55 : 1)
+            .contentShape(Rectangle())
+    }
+}
+
+/// Gemeinsame Fläche für „Beleger zusammenstellen“ und das zugehörige
+/// Info-Symbol, damit beide als ein Element erkennbar sind.
+private struct BelegerActionSurfaceModifier: ViewModifier {
+    let usesNativeGlass: Bool
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if #available(iOS 26.0, macOS 26.0, *), usesNativeGlass {
+            content.glassEffect(.regular, in: RoundedRectangle(cornerRadius: 16))
+        } else {
+            content
+                .background(PizzaTheme.canvas, in: RoundedRectangle(cornerRadius: 16))
+                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(PizzaTheme.border))
+        }
+    }
+}
+
 private struct OfferEditorRequest: Identifiable {
     let id = UUID()
     var offer: PizzaOffer? = nil
@@ -315,30 +341,46 @@ struct ComparisonView: View {
         let action = PizzaGlobalAction.assembleBuilder
         let button = Button { editorRequest = OfferEditorRequest(initialVariety: "Beleger") } label: {
             actionLabel(action, vertical: vertical, fillsWidth: fillsWidth)
+                .padding(.horizontal, vertical ? 0 : 10)
+                .padding(.vertical, vertical ? 0 : 4)
+                .contentShape(Rectangle())
         }
+        .buttonStyle(BuilderSegmentButtonStyle())
         .frame(maxWidth: fillsWidth ? .infinity : nil)
-        .modifier(PizzaActionButtonModifier(role: .secondary, usesNativeGlass: usesLiquidGlass))
         .focused($focusedAction, equals: action)
         .accessibilityLabel(action.title)
         .accessibilityHint("Öffnet den Editor mit vorausgewählter Beleger-Zusammenstellung.")
         .accessibilityIdentifier(action.accessibilityIdentifier)
-        if vertical {
-            // Die Rail ist mit 168 Pt schmal. Das Info-Symbol steht unter dem Button, damit dessen Text lesbar bleibt.
-            VStack(spacing: 0) {
-                button
+        // Button und Info teilen sich eine Fläche und sind nur durch einen
+        // Trennschnabel getrennt, damit das Info-Symbol sichtbar zum Beleger gehört.
+        Group {
+            if vertical {
+                // Die Rail ist mit 168 Pt schmal. Der Info-Bereich sitzt unter
+                // dem Button in derselben Fläche, damit dessen Text lesbar bleibt.
+                VStack(spacing: 0) {
+                    button
+                    Rectangle()
+                        .fill(PizzaTheme.border)
+                        .frame(height: 1)
+                        .padding(.horizontal, 8)
+                    HStack(spacing: 0) {
+                        Spacer(minLength: 0)
+                        builderInfoButton
+                    }
+                }
+            } else {
                 HStack(spacing: 0) {
-                    Spacer()
+                    button
+                    Rectangle()
+                        .fill(PizzaTheme.border)
+                        .frame(width: 1)
+                        .padding(.vertical, 6)
                     builderInfoButton
                 }
             }
-            .frame(maxWidth: .infinity)
-        } else {
-            HStack(spacing: 4) {
-                button
-                builderInfoButton
-            }
-            .frame(maxWidth: fillsWidth ? .infinity : nil)
         }
+        .frame(maxWidth: fillsWidth ? .infinity : nil)
+        .modifier(BelegerActionSurfaceModifier(usesNativeGlass: usesLiquidGlass))
     }
 
     private var builderInfoButton: some View {
