@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Favorit als Herz:** Favoriten werden in App und Web mit einem Herz (♥) statt einem Stern markiert, damit sie nicht mit der Sterne-Bewertung verwechselt werden.
 - **Sterne-Bewertung** für Angebote: Jede Pizza lässt sich zusätzlich zum Favoriten mit 1 bis 5 Sternen bewerten. Ein erneutes Antippen des gewählten Sterns entfernt die Bewertung wieder; Favorit und Bewertung bleiben unabhängig voneinander. Ungültige Werte (0, 6, Zwischenwerte, Text) werden abgelehnt, bestehende Angebote ohne Bewertung bleiben lesbar und gelten als „nicht bewertet“.
 - **Laden- und Gesamtbewertung** als ungewichteter Durchschnitt über alle bewerteten Pizzen eines Geschäfts. Nicht bewertete Angebote zählen nicht mit. Die Anzeige nennt den Durchschnitt mit einer Nachkommastelle (z. B. 4,3 ★ · 15 Pizzen bewertet) und die Anzahl; ohne Bewertungen steht „Noch keine Bewertung“. Beispiel: 10×4★ + 5×5★ ergibt 65/15 = 4,3.
 - **Beispieldaten mit Beispielbewertungen**: Die mitgelieferten Menübeispiele enthalten die neue Bewertung, damit Durchschnitt und Anzahl direkt sichtbar sind. Eigene Bewertungen und Favoriten bleiben beim Aktualisieren der Beispiele erhalten.

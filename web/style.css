@@ -64,14 +64,14 @@ html[data-layout="rail"] .toast{left:calc(var(--content-left,0px) + var(--conten
 @media(max-width:700px){.order-card .offer-head .pizza-thumbnail{width:56px;height:56px;flex-basis:56px}}
 @media(max-width:440px){.offer-head .pizza-thumbnail{width:64px;height:64px;flex-basis:64px}}
 
-/* Bewertungen: fünf antippbare Sterne mit 44-px-Trefferflächen, Favorit bleibt daneben. */
+/* Bewertungen: fünf antippbare Sterne mit 44-px-Trefferflächen; Favorit ist ein Herz daneben. */
 .rating-row{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
 .rating-stars{display:flex;align-items:center;gap:0;min-width:0}
 .rating-star{min-width:44px;width:44px;min-height:44px;height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:1.35rem;line-height:1;font-weight:400}
 .rating-star:hover{background:var(--soft);color:var(--tomato)}
 .rating-star.filled{color:var(--tomato)}
 .rating-star[aria-pressed=true]{background:var(--soft);color:var(--tomato);font-weight:700}
-.favorite-star{flex:0 0 48px}
+.favorite-star{flex:0 0 48px;color:var(--tomato)}
 .shop-rating{font-size:.78rem;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
 .rating-overview{font-size:.88rem;margin-top:2px}
 .section-title>div{min-width:0}
