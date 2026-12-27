@@ -33,6 +33,8 @@ Die öffentlich erreichbare PDF nennt kein verlässliches Gültigkeitsdatum. Das
 
 Der Beleger bietet 71 Rezeptideen (elf bisherige Sortenvorschläge und 60 redaktionelle Kombinationen). Sie übernehmen nur die ausgewählten Zutaten, nicht deren Preise. Diese Auswahl ist getrennt von den folgenden Preisvorlagen.
 
+Die Beispieldaten enthalten zusätzlich Beispielbewertungen von 1 bis 5 Sternen. Sie dienen nur der Demonstration und sind keine Aussage über die Qualität der genannten Läden; eigene Bewertungen bleiben beim Aktualisieren der Beispiele erhalten.
+
 ### Preisvorlagen, Abruf 15.12.2026
 
 Die Vorlagen dienen dem Rechnen mit einer Margherita-Basis und einzelnen Aufpreisen. Die Kombination ist synthetisch aus veröffentlichten Menüpreisen berechnet und kein unveränderter Menüartikel. Es werden keine Marktmittelwerte und keine proportional hochgerechneten Zutatenpreise verwendet.

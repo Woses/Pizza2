@@ -1,6 +1,6 @@
 # Öffentliche Pizza-Preise
 
-Die Apple-Apps lesen die öffentliche UTF-8-Datei [pizza-prices.txt](pizza-prices.txt) über GitHub Pages (`https://woses.github.io/Pizza2/catalog/pizza-prices.txt`, JSON, kein Server und keine Anmeldung). Sie laden beim Öffnen bzw. beim Zurückkehren in die App asynchron und zeigen bei Netzfehlern den letzten gültigen Download. Eigene Angebote, Backups, Favoriten und die Watch-Schnellvergleichswerte bleiben getrennt. GitHub erhält technisch notwendige Daten des Dateiabrufs (z. B. IP), aber keine Angebote aus der App.
+Die Apple-Apps lesen die öffentliche UTF-8-Datei [pizza-prices.txt](pizza-prices.txt) über GitHub Pages (`https://woses.github.io/Pizza2/catalog/pizza-prices.txt`, JSON, kein Server und keine Anmeldung). Sie laden beim Öffnen bzw. beim Zurückkehren in die App asynchron und zeigen bei Netzfehlern den letzten gültigen Download. Eigene Angebote, Backups, Favoriten, persönliche Sterne-Bewertungen und die Watch-Schnellvergleichswerte bleiben getrennt. GitHub erhält technisch notwendige Daten des Dateiabrufs (z. B. IP), aber keine Angebote aus der App.
 
 ## Preis vorschlagen
 

@@ -38,6 +38,7 @@ Eine Pizza mit 30 cm Durchmesser hat etwa 7,07 dm². Bei 9 € ergibt das **1,27
 - Klassische Sorten, Hähnchen mit Brokkoli und Hollandaise sowie eigene Sorten und Geschäfte.
 - **Beleger:** Margherita als Basis, Zutaten auswählen, Aufpreise eingeben und den Gesamtpreis vergleichen. Recherchierte Vorlagen zeigen unterschiedliche Preise nach Anbieter und Größe. 47 vorgeschlagene Zutaten, eigene Zutaten und kostenlose Extras sind möglich. Namen wie Hawaii oder Hähnchen Brokkoli Hollandaise wählen passende Zutaten aus; eigene gespeicherte Rezepte liefern weitere Vorschläge. Der Name bleibt mit fertigen Angeboten vergleichbar, die Kennzeichnung „Beleger, selbst zusammengestellt“ bleibt sichtbar. Eine dynamische Vorschau zeigt Zutaten und obenauf verteilte Saucen. Die Zutaten sind nach Gruppen sortiert, bei ausreichender Breite stehen zwei nebeneinander. Kleine Info-Symbole erklären die Felder bei Bedarf.
 - Suche, Favoriten, Preislimit und Sortierung nach Flächenpreis, Gesamtpreis oder Fläche.
+- **Sterne-Bewertung:** Jede Pizza lässt sich zusätzlich zum Favoriten mit 1 bis 5 Sternen bewerten. Die Laden- bzw. Gesamtbewertung ist der ungewichtete Durchschnitt über alle bewerteten Pizzen eines Geschäfts, mit einer Nachkommastelle und der Anzahl (z. B. `4,3 ★ · 15 Pizzen bewertet`); ohne Bewertungen steht „Noch keine Bewertung“. Die Bewertung ist eine persönliche Einschätzung, keine objektive Qualitätsprüfung.
 - Direktvergleich für zwei Angebote, mit Stückzahlen und einmaligen Lieferkosten.
 - Lokale Sicherungen mit Importvorschau, Rückgängig und Wiederherstellung. JSON-Dateien können zwischen Web, iPhone und Mac ausgetauscht werden.
 - Helles, dunkles oder systemabhängiges Design mit symbolischen Pizza-Illustrationen.
@@ -50,13 +51,13 @@ Eine Pizza mit 30 cm Durchmesser hat etwa 7,07 dm². Bei 9 € ergibt das **1,27
 
 Die mitgelieferten Menübeispiele haben neutrale Geschäftsnamen und ein Abrufdatum. Sie sind keine Live-Angebote. Beleger-Kombinationen werden aus Basispreis und ausgewählten Zuschlägen berechnet; sie sind keine unveränderten Menüartikel. Alle Quellen und Grenzen stehen in [EXAMPLE_SOURCES.md](EXAMPLE_SOURCES.md).
 
-Belagmenge, Dicke, Rand, Geschmack und Qualität werden nicht bewertet. Mindestbestellwert, Rabatte und gemischte Warenkörbe sind nicht enthalten. Die Watch hat einen eigenständigen Schnellvergleich ohne privaten Sync; beim Beleger wird dort der vollständige Preis einschließlich Zutaten eingetragen.
+Belagmenge, Dicke, Rand, Geschmack und Qualität werden nicht objektiv bewertet. Eigene Sterne-Bewertungen sind persönliche Eindrücke und gehen nicht in den €/dm²-Preis ein. Mindestbestellwert, Rabatte und gemischte Warenkörbe sind nicht enthalten. Die Watch hat einen eigenständigen Schnellvergleich ohne privaten Sync; beim Beleger wird dort der vollständige Preis einschließlich Zutaten eingetragen.
 
 ### Öffentliche Preise (Apple-Apps)
 
 **Daten & Hilfe → Öffentliche Preise** auf iPhone/iPad und Mac, bzw. **Öffentlicher Katalog** auf der Watch. Der getrennte Katalog liest eine Textdatei von GitHub und zeigt offline die letzte gültige Kopie. Preise aus zeitlich begrenzten Angeboten werden nach Ablauf ausgeblendet. Auf iPhone/iPad und Mac kannst du einen öffentlichen Vorschlag gezielt als JSON exportieren und ihn selbst auf GitHub einreichen. [Katalog und Redaktionsregeln](catalog/README.md).
 
-Der Beleger bietet **71 Rezeptideen**. Die Rezeptauswahl übernimmt nur Zutaten; Grundpreis und Aufpreise bleiben getrennte Eingaben.
+Der Beleger bietet **71 Rezeptideen**. Die Rezeptauswahl übernimmt nur Zutaten; Grundpreis und Aufpreise bleiben getrennte Eingaben. Die Sortenauswahl im Editor verwendet dieselbe gebündelte Vorlagenliste (über 60 Beleger-Vorschläge plus Standardsorten), alphabetisch sortiert, mit Name und Zutaten; die Suche findet Name und Zutat. Das Lupensymbol öffnet denselben Vorlagenpicker.
 
 Katalog, Direktvergleich und Hilfe sind normale SwiftUI-Navigationsziele mit System-Zurück. Auf iOS kommt die systemeigene Randgeste als zusätzlicher Rückweg hinzu. Im Direktvergleich bleibt „Zur Übersicht“ sichtbar; in Daten & Hilfe und der Rechnung gibt es weiterhin „Fertig“. Der Angebotseditor bleibt ein modales Formular und schützt ungespeicherte Eingaben vor versehentlichem Schließen. Die Watch gliedert den Schnellvergleich in Ergebnis, Pizzen und Katalog; ihre Eingaben bleiben lokal.
 
@@ -85,7 +86,7 @@ Der Web-Build benötigt Node 26. Der Swift-Export hält Sorten, Preisvorlagen un
 
 ## 💾 Daten und weitere Hinweise
 
-Die Apple-Apps speichern lokal auf dem jeweiligen Gerät, die Web-Version im lokalen Browserspeicher. Es gibt keine automatische Synchronisierung. Unter **Daten & Hilfe** lässt sich eine JSON-Sicherung exportieren und auf einem anderen Gerät importieren. Vorhandene Angebote und Favoriten werden beim Zusammenführen nicht überschrieben.
+Die Apple-Apps speichern lokal auf dem jeweiligen Gerät, die Web-Version im lokalen Browserspeicher. Es gibt keine automatische Synchronisierung. Unter **Daten & Hilfe** lässt sich eine JSON-Sicherung exportieren und auf einem anderen Gerät importieren. Vorhandene Angebote, Favoriten und Bewertungen werden beim Zusammenführen nicht überschrieben. Die Beispieldaten haben eigene Beispielbewertungen, eigene Bewertungen bleiben beim Aktualisieren der Beispiele erhalten.
 
 Sichere wichtige Listen zusätzlich als Datei. Das Löschen von Browserdaten, ein privates Browserfenster oder Geräteverlust können lokale Daten entfernen. Beschädigte Angebotsdateien werden nicht still durch eine leere Liste ersetzt.
 
