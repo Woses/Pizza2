@@ -1,6 +1,6 @@
 import {ingredientGlyphSVG} from './ingredient-art.mjs';
 import {startLayout} from './layout.mjs';
-import {Library, area, unitPrice, sizeLabel, rank, cents, dimension, money, number, unit, escapeHTML as esc, validateOffer, validateOffers, decodeBackup, encodeBackup, importPlan, replaceExamples, order, validateRecipe, recipeTotal, recipeSummary, MAX_BYTES, ingredientFold, ingredientKey, nameSuggestions, matchPizzaName, selectRecipeIngredients, applyRecipePreset, ingredientGroup} from './core.mjs';
+import {Library, area, unitPrice, sizeLabel, rank, cents, dimension, money, number, unit, escapeHTML as esc, validateOffer, validateOffers, decodeBackup, encodeBackup, importPlan, replaceExamples, order, validateRecipe, recipeTotal, recipeSummary, MAX_BYTES, ingredientFold, ingredientKey, nameSuggestions, matchPizzaName, selectRecipeIngredients, applyRecipePreset, ingredientGroup, ratingSummary, formatRating} from './core.mjs';
 const $ = id => document.getElementById(id);
 const layout = startLayout(window);
 const storage = {getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)};
@@ -62,6 +62,20 @@ function change(offers, undo=false, message='Gespeichert.') {
   try { library.save(offers,undo); render(); notify(message); return true; }
   catch(error) { notify('Speichern fehlgeschlagen. Die bisherige Liste bleibt erhalten. '+error.message,true); return false; }
 }
+function ratingText(summary) {
+  if (!summary.count) return 'Noch keine Bewertung';
+  return `${formatRating(summary.average)} ★ · ${summary.count} ${summary.count===1?'Pizza bewertet':'Pizzen bewertet'}`;
+}
+function ratingStars(offer) {
+  const current = offer.rating ?? 0;
+  const groupLabel = `${offer.variety}, ${offer.shop}: ${offer.rating ? `${offer.rating} von 5 Sternen` : 'noch keine Bewertung'}`;
+  const stars = [1,2,3,4,5].map(stars=>{
+    const active = offer.rating === stars;
+    const label = active ? `${stars} von 5 Sternen, erneut antippen entfernt die Bewertung` : `Mit ${stars} ${stars===1?'Stern':'Sternen'} bewerten`;
+    return `<button type="button" class="rating-star${stars<=current?' filled':''}" data-action="rating" data-id="${offer.id}" data-stars="${stars}" aria-pressed="${active}" aria-label="${esc(label)}" title="${esc(label)}">${stars<=current?'★':'☆'}</button>`;
+  }).join('');
+  return `<div class="rating-stars" role="group" aria-label="${esc(groupLabel)}">${stars}</div>`;
+}
 function render() {
   const warning = library.error || catalogError;
   $('storage-warning').hidden = !warning;
@@ -79,20 +93,21 @@ function render() {
 }
 function renderResults() {
   const active = document.activeElement?.closest('#offers button');
-  const restoreFocus = active ? {action:active.dataset.action,id:active.dataset.id} : null;
+  const restoreFocus = active ? {action:active.dataset.action,id:active.dataset.id,stars:active.dataset.stars} : null;
   const offers = rank(library.offers,state), best = [...offers].sort((a,b)=>unitPrice(a)-unitPrice(b))[0];
   $('best').hidden = !best || library.failed;
   if (best) $('best').innerHTML=`<p class="best-label">✦ Günstigster Flächenpreis in deiner Auswahl</p><p class="best-price">${esc(unit(unitPrice(best)))}</p><p>${esc(best.variety)} · ${esc(best.shop)} · ${esc(sizeLabel(best.size))}</p>${best.recipe?`<p>Beleger · selbst zusammengestellt</p><p>${esc(recipeSummary(best.recipe))}</p>`:''}<p>Gesamtpreis ${esc(money(best.priceCents))} für ${number(area(best.size))} dm²</p>${new Set(offers.map(o=>o.variety)).size>1?'<p class="best-note">Du vergleichst verschiedene Sorten. Wähle eine Sorte, um ähnliche Pizzen zu vergleichen.</p>':''}`;
   $('result-count').textContent=offers.length===1?'1 Angebot':`${offers.length} Angebote`;
+  $('rating-overview').textContent=`${state.shop?'Ladenbewertung':'Alle Geschäfte'}: ${ratingText(ratingSummary(library.offers,state.shop||null))}`;
   $('offers').innerHTML=offers.length ? offers.map((offer,index)=>card(offer,index,best)).join('') : '<div class="empty-results"><h3>Keine passenden Angebote</h3><p>Ändere deine Filter oder füge ein passendes Angebot hinzu.</p><button data-action="reset">Filter zurücksetzen</button></div>';
   const count=[state.variety,state.shop,state.favorites,state.scope!=='all',$('budget-filter').value].filter(Boolean).length;
   $('filter-summary').textContent=count?`Filter · ${count} aktiv`:'Filter und Sortierung';
   renderBar();
-  if(restoreFocus) document.querySelector(`#offers button[data-action="${restoreFocus.action}"][data-id="${restoreFocus.id}"]`)?.focus({preventScroll:true});
+  if(restoreFocus) document.querySelector(`#offers button[data-action="${restoreFocus.action}"][data-id="${restoreFocus.id}"]${restoreFocus.stars?`[data-stars="${restoreFocus.stars}"]`:''}`)?.focus({preventScroll:true});
 }
 function card(o,index,best) {
   const selected=state.selected.includes(o.id), disabled=state.selected.length===2&&!selected;
-  return `<article class="offer-card${selected?' selected':''}"><div class="offer-head">${offerArtwork(o)}<div><p class="badge">${String(index+1).padStart(2,'0')}</p><h3>${esc(o.variety)}</h3><p>${esc(o.shop)}</p></div></div><div class="offer-toolbar"><button data-action="select" data-id="${o.id}" aria-pressed="${selected}" ${disabled?'disabled':''}>${selected?'✓ Ausgewählt':'⊕ Vergleichen'}</button><div class="offer-tools"><button class="icon-button quiet" data-action="favorite" data-id="${o.id}" aria-pressed="${o.isFavorite}" aria-label="${esc(o.variety)}, ${esc(o.shop)}: ${o.isFavorite?'aus Favoriten entfernen':'als Favorit merken'}">${o.isFavorite?'★':'☆'}</button><details class="offer-menu"><summary aria-label="Aktionen für ${esc(o.variety)}, ${esc(o.shop)}">⋯</summary><div class="menu-items"><button data-action="template" data-id="${o.id}">Als Vorlage verwenden</button><button data-action="edit" data-id="${o.id}">Bearbeiten</button><button class="danger" data-action="delete" data-id="${o.id}">Entfernen</button></div></details></div></div><div class="offer-metrics"><p>${esc(sizeLabel(o.size))} · ${number(area(o.size))} dm²</p><p class="total muted">Gesamt ${esc(money(o.priceCents))}</p><p class="price">${esc(unit(unitPrice(o)))}</p>${unitPrice(o)>unitPrice(best)?`<p class="fine">${number((unitPrice(o)/unitPrice(best)-1)*100)} % teurer pro dm² als das beste Angebot</p>`:''}${o.recipe?`<p class="fine">${esc(recipeSummary(o.recipe))}</p>`:''}${badge(o)}</div></article>`;
+  return `<article class="offer-card${selected?' selected':''}"><div class="offer-head">${offerArtwork(o)}<div><p class="badge">${String(index+1).padStart(2,'0')}</p><h3>${esc(o.variety)}</h3><p>${esc(o.shop)}</p><p class="shop-rating">Ladenbewertung: ${esc(ratingText(ratingSummary(library.offers,o.shop)))}</p></div></div><div class="rating-row">${ratingStars(o)}<button class="icon-button quiet favorite-star" data-action="favorite" data-id="${o.id}" aria-pressed="${o.isFavorite}" aria-label="${esc(o.variety)}, ${esc(o.shop)}: ${o.isFavorite?'aus Favoriten entfernen':'als Favorit merken'}">${o.isFavorite?'★':'☆'}</button></div><div class="offer-toolbar"><button data-action="select" data-id="${o.id}" aria-pressed="${selected}" ${disabled?'disabled':''}>${selected?'✓ Ausgewählt':'⊕ Vergleichen'}</button><div class="offer-tools"><details class="offer-menu"><summary aria-label="Aktionen für ${esc(o.variety)}, ${esc(o.shop)}">⋯</summary><div class="menu-items"><button data-action="template" data-id="${o.id}">Als Vorlage verwenden</button><button data-action="edit" data-id="${o.id}">Bearbeiten</button><button class="danger" data-action="delete" data-id="${o.id}">Entfernen</button></div></details></div></div><div class="offer-metrics"><p>${esc(sizeLabel(o.size))} · ${number(area(o.size))} dm²</p><p class="total muted">Gesamt ${esc(money(o.priceCents))}</p><p class="price">${esc(unit(unitPrice(o)))}</p>${unitPrice(o)>unitPrice(best)?`<p class="fine">${number((unitPrice(o)/unitPrice(best)-1)*100)} % teurer pro dm² als das beste Angebot</p>`:''}${o.recipe?`<p class="fine">${esc(recipeSummary(o.recipe))}</p>`:''}${badge(o)}</div></article>`;
 }
 function renderBar() {
   const selected=state.selected.length;
@@ -208,8 +223,8 @@ function saveEditor(event) {
   try {
     const original=modalState.original,draft=readEditor(),current=original?library.offers.find(o=>o.id===original.id):null;
     if(original&&JSON.stringify(current)!==JSON.stringify(original))throw Error('Dieses Angebot wurde in einem anderen Fenster geändert. Bitte öffne es erneut oder verwende eine neue Vorlage.');
-    let offer=validateOffer({...draft,id:original?.id??crypto.randomUUID(),variety:(builderMode()?matchPizzaName($('edit-variety').value,editorSuggestions())?.name:null)??$('edit-variety').value,shop:$('edit-shop').value,isExample:original?.isExample===true&&!draft.recipe,isFavorite:original?.isFavorite??false,exampleSnapshot:null});
-    if(original&&offer.variety===original.variety&&offer.shop===original.shop&&JSON.stringify(offer.size)===JSON.stringify(original.size)&&offer.priceCents===original.priceCents&&JSON.stringify(offer.recipe)===JSON.stringify(original.recipe))offer=original;
+    let offer=validateOffer({...draft,id:original?.id??crypto.randomUUID(),variety:(builderMode()?matchPizzaName($('edit-variety').value,editorSuggestions())?.name:null)??$('edit-variety').value,shop:$('edit-shop').value,isExample:original?.isExample===true&&!draft.recipe,isFavorite:original?.isFavorite??false,rating:original?.rating??null,exampleSnapshot:null});
+    if(original&&offer.variety===original.variety&&offer.shop===original.shop&&JSON.stringify(offer.size)===JSON.stringify(original.size)&&offer.priceCents===original.priceCents&&JSON.stringify(offer.recipe)===JSON.stringify(original.recipe)&&offer.rating===original.rating)offer=original;
     const updated=library.offers.some(o=>o.id===offer.id)?library.offers.map(o=>o.id===offer.id?offer:o):[...library.offers,offer];
     if(change(updated))closeModal();
   }catch(error){$('editor-error').textContent=error.message;}
@@ -273,6 +288,7 @@ async function action(name,id,value) {
     case 'editor-info':openEditorInfo(value);break;
     case 'recipe-name':$('edit-variety').value=value;applyNameMatch();updateEditor();break;
     case 'favorite':if(offer)change(library.offers.map(o=>o.id===id?{...o,isFavorite:!o.isFavorite}:o),false,offer.isFavorite?'Aus Favoriten entfernt.':'Als Favorit gespeichert.');break;
+    case 'rating':{if(!offer)break;const stars=Number(value);if(!Number.isInteger(stars)||stars<1||stars>5)break;const next=offer.rating===stars?null:stars;const message=next===null?`Bewertung für ${offer.variety} entfernt.`:`${offer.variety} mit ${next} ${next===1?'Stern':'Sternen'} bewertet.`;change(library.offers.map(o=>o.id===id?{...o,rating:next}:o),false,message);break;}
     case 'select':if(state.selected.includes(id))state.selected=state.selected.filter(v=>v!==id);else if(state.selected.length<2)state.selected.push(id);renderResults();break;
     case 'clear-selection':state.selected=[];renderResults();break;
     case 'compare':openComparison();break;
@@ -293,7 +309,7 @@ async function action(name,id,value) {
     case 'import':$('backup-file').click();break;
   }
 }
-document.addEventListener('click',event=>{const target=event.target.closest('button[data-action]');if(target&&!target.disabled)action(target.dataset.action,target.dataset.id,target.dataset.value).catch(error=>notify(error.message,true));});
+document.addEventListener('click',event=>{const target=event.target.closest('button[data-action]');if(target&&!target.disabled)action(target.dataset.action,target.dataset.id,target.dataset.action==='rating'?target.dataset.stars:target.dataset.value).catch(error=>notify(error.message,true));});
 $('new-offer').addEventListener('click',()=>openEditor());$('open-data').addEventListener('click',openData);$('reset-filters').addEventListener('click',resetFilters);
 $('search').addEventListener('input',()=>{state.query=$('search').value;renderResults();});
 for(const [id,key] of [['variety-filter','variety'],['shop-filter','shop'],['scope-filter','scope'],['sort-filter','sort']]) $(id).addEventListener('change',()=>{state[key]=$(id).value;renderResults();});
