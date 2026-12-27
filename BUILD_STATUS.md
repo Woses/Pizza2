@@ -1,3 +1,21 @@
+# Verifikation für Version 1.5.0
+
+Stand: 27. Dezember 2026, Xcode 26.3 / macOS, Linux-Container `swift:6.0`.
+
+## Arbeitsstand nach 1.5.0
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Swift-Paket | `swift test --disable-sandbox`: **86 Tests, 0 Fehler** (Sterne-Bewertung, Laden-/Gesamtdurchschnitt, 60+ Sorten, Beleger-Vorlagen, Layout) |
+| Web | `node --test web/tests/*.test.mjs`: **56 Tests, 0 Fehler**; Pages-URL `https://woses.github.io/Pizza2/` geprüft (200, enthält `rating-overview` und Bewertungslogik) |
+| iOS/iPadOS | `Pizza2-iOS` baut für iPhone **und iPad** (`TARGETED_DEVICE_FAMILY: "1,2"`); CI-Build grün; kein eigener iPad-Simulator-/Gerätetest |
+| Mac | CI-Build (`Pizza2-Mac`, generic/platform=macOS) grün |
+| Apple Watch | Watch-App nachgezogen (Sterne-Bewertung, Beleger-Vorschläge); Build in PR #6. Ein watchOS-Simulatorlauf auf dem Mac steht aus |
+| Version | Alle Targets `MARKETING_VERSION 1.5.0`, `CURRENT_PROJECT_VERSION 8` |
+| Offen | Aktionsleiste am unteren Rand im iPad-Querformat (`feature/qol-actionbar`), Watch-CI/PR #6, iPad-Test, Geräte-Touch-Test |
+
+Der Titelfix beim Pull-to-Refresh und die iOS/iPadOS-Aktionsleiste sind in eigenen Branches umgesetzt worden; der Titelfix ist auf `main`, der Aktionsleisten-Fix folgt separat.
+
 # Verifikation für Version 1.4.2
 
 Stand: 15. Dezember 2026, Xcode 26.3, macOS Sequoia auf Intel.

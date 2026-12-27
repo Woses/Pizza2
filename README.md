@@ -4,7 +4,7 @@
   <img src="Branding/Pizza2-Logo-transparent.png" width="160" alt="Pizza², eine in acht Stücke geschnittene Pizza mit hochgestellter Zwei">
 </p>
 
-**Mehr Pizza fürs Geld.** Vergleiche runde Pizzen und Bleche anhand von **Euro pro Quadratdezimeter (€/dm²)**, auf iPhone, Apple Watch, Mac und im Browser.
+**Mehr Pizza fürs Geld.** Vergleiche runde Pizzen und Bleche anhand von **Euro pro Quadratdezimeter (€/dm²)**, auf iPhone und iPad, Apple Watch, Mac und im Browser.
 
 **[Web-Rechner öffnen](https://woses.github.io/Pizza2/)**
 
@@ -68,6 +68,18 @@ An meiner Berufsschule haben wir damals oft Pizza gegessen. Ich wollte wissen, w
 Etwa 2021 funktionierte die App nach Änderungen rund um Android Studio ohne zusätzliche Überarbeitung nicht mehr. Die Zeit dafür habe ich damals nicht mehr reingesteckt. Bei Pizzabestellungen kam deshalb wieder der Taschenrechner zum Einsatz. Das dauerte aber jedes Mal zu lange. Bei einer weiteren Bestellung war klar: Ich brauche wieder eine App dafür.
 
 So bekommt Pizza² einen neuen Anlauf für Apple-Geräte und das Web.
+
+## 📱 Plattformen und Targets
+
+| Plattform | Xcode-Scheme | Abgedeckt |
+| --- | --- | --- |
+| iPhone | `Pizza2-iOS` | alle Funktionen |
+| iPad | `Pizza2-iOS` (dasselbe Target) | alle Funktionen; Hoch- und Querformat sowie Split View. `TARGETED_DEVICE_FAMILY` ist `"1,2"`, daher entstehen iPad- und iPhone-Variante aus denselben Quellen und werden gemeinsam gebaut. |
+| Mac | `Pizza2-Mac` | alle Funktionen |
+| Apple Watch | `Pizza2-Watch` | eigenständiger Schnellvergleich mit eigenem Speicherstand |
+| Web | `tools/build-web.mjs` / Pages | Browser-Rechner, ohne Installation |
+
+Ein iPad ist kein eigenes Xcode-Scheme: Es gibt nur `Pizza2-iOS` für iPhone und iPad. Alle Features (Sterne-Bewertung, Laden-/Gesamtbewertung, Editor mit über 60 Sorten samt Lupe, Beleger-Info, Titelfix) liegen in gemeinsamen Quellen und gelten damit auch auf dem iPad. Für das iPad-Querformat ist die Aktionsleiste noch in Arbeit (eigener Branch); ein eigener iPad-Simulator- bzw. Gerätetest steht aus (siehe [BUILD_STATUS.md](BUILD_STATUS.md)).
 
 ## 🛠️ Starten und entwickeln
 
