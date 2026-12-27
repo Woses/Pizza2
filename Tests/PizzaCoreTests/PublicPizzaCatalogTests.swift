@@ -56,6 +56,57 @@ final class PublicPizzaCatalogTests: XCTestCase {
         XCTAssertThrowsError(try PublicPizzaCatalog.decode(Data(#"{"schemaVersion":1,"entries":[],"privateBackup":{}}"#.utf8)))
     }
 
+    // The legacy file stays published unchanged so 1.5.1 apps (strict schemaVersion 1) keep loading it.
+    func testLegacyFeedStaysReadableForOlderApps() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let feed = try PublicPizzaCatalog.decode(Data(contentsOf: root.appendingPathComponent("catalog/pizza-prices.txt")))
+        XCTAssertEqual(feed.schemaVersion, 1)
+        XCTAssertFalse(feed.entries.isEmpty)
+    }
+
+    func testCompactFeedDecodesIntoTheSameEntries() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let data = try Data(contentsOf: root.appendingPathComponent("catalog/pizza-prices-v2.txt"))
+        let feed = try PublicPizzaCatalog.decode(data)
+        XCTAssertEqual(feed.schemaVersion, 2)
+        XCTAssertGreaterThan(feed.entries.count, 5000)
+        XCTAssertEqual(feed.entries.count, Set(feed.entries.map(\.pizza.identity)).count)
+        XCTAssertTrue(feed.entries.allSatisfy { $0.pizza.source.scheme == "https" && $0.addedAt <= $0.updatedAt })
+        XCTAssertGreaterThanOrEqual(Set(feed.entries.map { $0.pizza.city }).count, 50)
+    }
+
+    func testCompactFeedRejectsMalformedRows() throws {
+        let base: [String: Any] = [
+            "schemaVersion": 2,
+            "strings": ["id-1", "Margherita", "Shop", "Stadt", "Filiale", "https://example.org/menu", "Mozzarella"],
+            "dates": ["2026-12-27T15:00:00Z"],
+            "entries": [[0, 1, 2, 3, 4, 0, 28, 0, 850, 5, 0, 0, [6], NSNull()]],
+        ]
+        XCTAssertNoThrow(try PublicPizzaCatalog.decode(JSONSerialization.data(withJSONObject: base)))
+        var outOfRange = base
+        outOfRange["entries"] = [[0, 1, 2, 3, 4, 0, 28, 0, 850, 5, 0, 0, [99], NSNull()]]
+        XCTAssertThrowsError(try PublicPizzaCatalog.decode(JSONSerialization.data(withJSONObject: outOfRange)))
+        var wrongRow = base
+        wrongRow["entries"] = [[0, 1, 2, 3, 4, 0, 28, 0, 850, 5, 0, 0]]
+        XCTAssertThrowsError(try PublicPizzaCatalog.decode(JSONSerialization.data(withJSONObject: wrongRow)))
+        var extraKey = base
+        extraKey["privateBackup"] = [String: Any]()
+        XCTAssertThrowsError(try PublicPizzaCatalog.decode(JSONSerialization.data(withJSONObject: extraKey)))
+    }
+
+    func testIngredientLengthLimitIs125Characters() throws {
+        let original = try pizza()
+        let long = String(repeating: "a", count: 125)
+        let accepted = PublicPizzaDetails(variety: original.variety, shop: original.shop, city: original.city,
+                                         branch: original.branch, size: original.size, priceCents: original.priceCents,
+                                         source: original.source, ingredients: [long])
+        XCTAssertNoThrow(try feed([entry("accepted", accepted)]))
+        let tooLong = PublicPizzaDetails(variety: original.variety, shop: original.shop, city: original.city,
+                                        branch: original.branch, size: original.size, priceCents: original.priceCents,
+                                        source: original.source, ingredients: [String(repeating: "a", count: 126)])
+        XCTAssertThrowsError(try feed([entry("rejected", tooLong)]))
+    }
+
     func testOptionalMenuIngredientsAreValidatedAndDoNotDefineIdentity() throws {
         let original = try pizza()
         let sourced = PublicPizzaDetails(variety: original.variety, shop: original.shop, city: original.city,

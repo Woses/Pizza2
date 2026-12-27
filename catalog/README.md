@@ -1,6 +1,6 @@
 # Öffentliche Pizza-Preise
 
-Die Apple-Apps lesen die öffentliche UTF-8-Datei [pizza-prices.txt](pizza-prices.txt) über GitHub Pages (`https://woses.github.io/Pizza2/catalog/pizza-prices.txt`, JSON, kein Server und keine Anmeldung). Sie laden beim Öffnen bzw. beim Zurückkehren in die App asynchron und zeigen bei Netzfehlern den letzten gültigen Download. Eigene Angebote, Backups, Favoriten, persönliche Sterne-Bewertungen und die Watch-Schnellvergleichswerte bleiben getrennt. GitHub erhält technisch notwendige Daten des Dateiabrufs (z. B. IP), aber keine Angebote aus der App.
+Die Apple-Apps ab Version 1.5.2 lesen die öffentliche UTF-8-Datei [pizza-prices-v2.txt](pizza-prices-v2.txt) über GitHub Pages (`https://woses.github.io/Pizza2/catalog/pizza-prices-v2.txt`, JSON, kein Server und keine Anmeldung). [pizza-prices.txt](pizza-prices.txt) bleibt unverändert als Schema-v1-Fassung liegen, damit bereits installierte 1.5.1-Apps den Katalog weiter laden können. Sie laden beim Öffnen bzw. beim Zurückkehren in die App asynchron und zeigen bei Netzfehlern den letzten gültigen Download. Eigene Angebote, Backups, Favoriten, persönliche Sterne-Bewertungen und die Watch-Schnellvergleichswerte bleiben getrennt. GitHub erhält technisch notwendige Daten des Dateiabrufs (z. B. IP), aber keine Angebote aus der App.
 
 ## Sortierung und PLZ-Suche
 
@@ -16,7 +16,8 @@ Auf iPhone, iPad und Mac: Steuerungsmenü **Daten & Hilfe → Öffentliche Preis
 - Identität: normalisierte Stadt + Geschäft + Filiale + Sorte + Form/Maße + regulär oder Aktion. Ein eckiges Blech bleibt bei vertauschter Breite/Länge dasselbe. Stadt und Filiale unterscheiden Standorte; ein neuer Preis erzeugt keine neue ID. Eine reguläre Pizza und ihre Aktion dürfen nebeneinander stehen.
 - Bei Korrektur bestehende ID und addedAt beibehalten, updatedAt setzen. Eine Folgemeldung anhand der Kennwerte und Quelle prüfen; keine automatische Zusammenführung. Eine Nachfolgeaktion kann den Aktionsdatensatz aktualisieren. Die App blendet eine Aktion ab expiresAt auch offline aus; veraltete Datensätze können redaktionell entfernt werden, Git behält die Historie.
 - Zeitstempel im ISO-8601-Format mit Zeitzone, z. B. 2026-12-27T15:00:00Z. Aktionen benötigen expiresAt, reguläre Angebote nicht.
-- Tests prüfen das Format, nicht die Richtigkeit des Preises. Freigabe und Merge bleiben beim Maintainer. In GitHub unter **Settings → Rules → Rulesets** bei weiteren Schreibberechtigten einen PR, Pflichtchecks und passende Merge-Berechtigungen für main konfigurieren. Die App allein erzwingt keine GitHub-Rechte.
+- Tests prüfen das Format, nicht die Richtigkeit des Preises. Eine Zutat darf höchstens 125 Zeichen lang sein; längere optionale Zutatenlisten werden beim Import weggelassen, der Preis bleibt erhalten.
+- **Format:** `pizza-prices-v2.txt` nutzt `schemaVersion: 2` mit String- und Datumstabellen und einer Positionszeile pro Eintrag (`[id, variety, shop, city, branch, shape, widthCM, heightCM, priceCents, source, addedAt, updatedAt, ingredients, expiresAt]`). Die App liest weiterhin auch `schemaVersion: 1`; das kompakte Format hält den vollen Katalog unter dem 2-MB-Limit. Die eingefrorene v1-Datei enthält 2.873 Einträge aus 21 Städten, die v2-Datei 10.393 Einträge aus 56 Städten. Freigabe und Merge bleiben beim Maintainer. In GitHub unter **Settings → Rules → Rulesets** bei weiteren Schreibberechtigten einen PR, Pflichtchecks und passende Merge-Berechtigungen für main konfigurieren. Die App allein erzwingt keine GitHub-Rechte.
 
 ## Neue Sorten und Recherche
 

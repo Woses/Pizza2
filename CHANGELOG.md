@@ -1,5 +1,13 @@
 # Änderungen
 
+## 1.5.2 – 27.12.2026
+
+- **Katalog auf 56 Städte erweitert:** Der öffentliche Preiskatalog umfasst jetzt **10.393 Menüpreise aus 56 Städten** (230 Quellen). Damit sind alle Stadt-Bundles aus der Recherche vom 27.12.2026 eingearbeitet (z. B. Stuttgart 760, Leipzig 592, Potsdam 540, Mülheim an der Ruhr 470, Berlin 455, Köln 393 Einträge).
+- **Kompaktes Schema v2:** Die Datei `catalog/pizza-prices-v2.txt` nutzt `schemaVersion: 2` mit String-/Datumstabellen und Positionszeilen (1.739.098 Bytes, unter dem 2-MB-Limit). Die App liest weiterhin Schema v1.
+- **Duale Auslieferung:** `catalog/pizza-prices.txt` bleibt als eingefrorene v1-Fassung (2.873 Einträge, 21 Städte) unter der alten URL liegen, damit bereits installierte 1.5.1-Apps (streng `schemaVersion: 1`) weiter laden. Die 1.5.2-App und der Web-Build nutzen die neue v2-Datei.
+- **Zutaten bis 125 Zeichen:** Der öffentliche Validator akzeptiert Zutaten bis 125 Zeichen (vorher 80), passend zur Vorgabe. Zu lange optionale Zutatenlisten werden beim Import weggelassen; der Preis bleibt erhalten.
+- **Nicht übernommen:** 49 Rechteckangebote ohne `heightCM` (keine erfundene Höhe) und 5 ID-Kollisionen mit abweichendem Inhalt bleiben bewusst außen vor.
+
 ## 1.5.1 – 27.12.2026
 
 - **Katalog erweitert:** 2.088 zusätzliche Menüpreise aus neun Städten (Darmstadt, Frankfurt am Main, Freiburg, Karlsruhe, Kassel, Mainz, Mannheim, Stuttgart, Wiesbaden) sind eingearbeitet; der Katalog umfasst damit **2.873 Einträge aus 21 Städten**. Die Datei bleibt im kompakten Ein-Zeile-pro-Eintrag-Format unter dem 2-MB-Limit der App.

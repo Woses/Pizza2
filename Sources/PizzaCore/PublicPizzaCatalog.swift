@@ -67,7 +67,7 @@ public struct PublicPizzaDetails: Codable, Hashable, Sendable {
               ingredients.map({ list in
                   !list.isEmpty && list.count <= 32 && list.allSatisfy {
                       !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                      && $0.count <= 80 && $0.rangeOfCharacter(from: .controlCharacters) == nil
+                      && $0.count <= 125 && $0.rangeOfCharacter(from: .controlCharacters) == nil
                   }
               }) ?? true else {
             throw PublicPizzaCatalogError.invalidDetails
@@ -88,7 +88,7 @@ public enum PublicPizzaCatalogError: LocalizedError {
 }
 
 public struct PublicPizzaCatalog: Codable, Sendable {
-    public static let publishedURL = URL(string: "https://woses.github.io/Pizza2/catalog/pizza-prices.txt")!
+    public static let publishedURL = URL(string: "https://woses.github.io/Pizza2/catalog/pizza-prices-v2.txt")!
     public static let githubURL = URL(string: "https://github.com/Woses/Pizza2/issues/new?template=pizza-price.yml")!
     public static let guideURL = URL(string: "https://github.com/Woses/Pizza2/blob/main/catalog/README.md")!
     public static let maxBytes = 2_000_000
@@ -99,7 +99,25 @@ public struct PublicPizzaCatalog: Codable, Sendable {
     public static func decode(_ data: Data) throws -> Self {
         guard data.count <= maxBytes,
               let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
-              Set(root.keys) == ["schemaVersion", "entries"],
+              let version = root["schemaVersion"] as? Int else { throw PublicPizzaCatalogError.invalidFeed }
+        let feed = version == 2 ? try decodeCompact(root) : try decodeLegacy(root, data: data)
+        var ids = Set<String>()
+        var identities = Set<[String]>()
+        for entry in feed.entries {
+            try entry.pizza.validate()
+            guard entry.id.range(of: #"^[a-z0-9][a-z0-9-]{0,95}$"#, options: .regularExpression) == (entry.id.startIndex..<entry.id.endIndex),
+                  ids.insert(entry.id).inserted, identities.insert(entry.pizza.identity).inserted,
+                  entry.addedAt <= entry.updatedAt,
+                  entry.pizza.expiresAt.map({ $0 > entry.updatedAt }) ?? true else {
+                throw PublicPizzaCatalogError.invalidFeed
+            }
+        }
+        return feed
+    }
+
+    /// Schema v1: `{"schemaVersion":1,"entries":[{"id":…,"pizza":{…},"addedAt":…,"updatedAt":…}]}`.
+    private static func decodeLegacy(_ root: [String: Any], data: Data) throws -> Self {
+        guard Set(root.keys) == ["schemaVersion", "entries"],
               let rows = root["entries"] as? [[String: Any]] else { throw PublicPizzaCatalogError.invalidFeed }
         // Synthesize Codable only after rejecting unknown fields, including accidentally pasted private data.
         for row in rows {
@@ -113,18 +131,61 @@ public struct PublicPizzaCatalog: Codable, Sendable {
         decoder.dateDecodingStrategy = .iso8601
         let feed = try decoder.decode(Self.self, from: data)
         guard feed.schemaVersion == 1 else { throw PublicPizzaCatalogError.invalidFeed }
-        var ids = Set<String>()
-        var identities = Set<[String]>()
-        for entry in feed.entries {
-            try entry.pizza.validate()
-            guard entry.id.range(of: #"^[a-z0-9][a-z0-9-]{0,95}$"#, options: .regularExpression) == (entry.id.startIndex..<entry.id.endIndex),
-                  ids.insert(entry.id).inserted, identities.insert(entry.pizza.identity).inserted,
-                  entry.addedAt <= entry.updatedAt,
-                  entry.pizza.expiresAt.map({ $0 > entry.updatedAt }) ?? true else {
-                throw PublicPizzaCatalogError.invalidFeed
-            }
-        }
         return feed
+    }
+
+    /// Schema v2, compact catalog for the full city coverage: a string and date table plus positional rows.
+    /// Row: [id, variety, shop, city, branch, shape(0 round/1 rectangle), widthCM, heightCM, priceCents,
+    ///       source, addedAt, updatedAt, ingredients(string indices, [] = none), expiresAt(date index or null)]
+    private static func decodeCompact(_ root: [String: Any]) throws -> Self {
+        guard Set(root.keys) == ["schemaVersion", "strings", "dates", "entries"],
+              let strings = root["strings"] as? [String],
+              let dates = root["dates"] as? [String],
+              let rows = root["entries"] as? [[Any]],
+              strings.count <= 1_000_000, dates.count <= 1_000, rows.count <= 1_000_000 else {
+            throw PublicPizzaCatalogError.invalidFeed
+        }
+        let formatter = ISO8601DateFormatter()
+        let parsedDates = try dates.map { value -> Date in
+            guard let date = formatter.date(from: value) else { throw PublicPizzaCatalogError.invalidFeed }
+            return date
+        }
+        func string(_ value: Any) throws -> String {
+            guard let index = value as? Int, index >= 0, index < strings.count else { throw PublicPizzaCatalogError.invalidFeed }
+            return strings[index]
+        }
+        func date(_ value: Any) throws -> Date {
+            guard let index = value as? Int, index >= 0, index < parsedDates.count else { throw PublicPizzaCatalogError.invalidFeed }
+            return parsedDates[index]
+        }
+        var entries: [PublicPizzaEntry] = []
+        entries.reserveCapacity(rows.count)
+        for row in rows {
+            guard row.count == 14,
+                  let shapeValue = row[5] as? Int, shapeValue == 0 || shapeValue == 1,
+                  let width = row[6] as? Double, let height = row[7] as? Double,
+                  let price = row[8] as? Int,
+                  let ingredientIndices = row[12] as? [Int] else { throw PublicPizzaCatalogError.invalidFeed }
+            let size = try PizzaSize(shape: shapeValue == 1 ? .rectangle : .round, widthCM: width, heightCM: height)
+            var ingredients: [String]? = ingredientIndices.isEmpty ? nil : []
+            if !ingredientIndices.isEmpty {
+                ingredients = try ingredientIndices.map { index in
+                    guard index >= 0, index < strings.count else { throw PublicPizzaCatalogError.invalidFeed }
+                    return strings[index]
+                }
+            }
+            let sourceText = try string(row[9])
+            guard let source = URL(string: sourceText) else { throw PublicPizzaCatalogError.invalidFeed }
+            let expiryIndex = row[13]
+            let expiry: Date? = expiryIndex is NSNull ? nil : try date(expiryIndex)
+            let details = PublicPizzaDetails(variety: try string(row[1]), shop: try string(row[2]),
+                                            city: try string(row[3]), branch: try string(row[4]),
+                                            size: size, priceCents: price, source: source,
+                                            expiresAt: expiry, ingredients: ingredients)
+            entries.append(PublicPizzaEntry(id: try string(row[0]), pizza: details,
+                                            addedAt: try date(row[10]), updatedAt: try date(row[11])))
+        }
+        return PublicPizzaCatalog(schemaVersion: 2, entries: entries)
     }
 
     /// Optional sort order for the public catalog. Free-text matching always still applies.
