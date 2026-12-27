@@ -4,6 +4,7 @@ import PizzaCore
 struct DirectComparisonView: View {
     let first: PizzaOffer
     let second: PizzaOffer
+    @Environment(\.dismiss) private var dismiss
     @State private var countA = 1
     @State private var countB = 1
     @State private var deliveryA = "0"
@@ -62,6 +63,26 @@ struct DirectComparisonView: View {
                     .disabled(a == nil || b == nil)
             }.padding(20)
         }.foregroundStyle(PizzaTheme.ink).background(PizzaTheme.canvas)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                HStack {
+                    Button {
+                        deliveryFocused = false
+                        dismiss()
+                    } label: {
+                        Label("Zur Übersicht", systemImage: "chevron.left")
+                            .frame(minHeight: 44)
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("returnToOffers")
+                    #if os(macOS)
+                    .keyboardShortcut(.cancelAction)
+                    #endif
+                    Spacer()
+                }
+                .padding(.horizontal, 20).padding(.vertical, 8)
+                .background(PizzaTheme.surface)
+                .overlay(alignment: .bottom) { Divider() }
+            }
             .navigationTitle("Direktvergleich")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)

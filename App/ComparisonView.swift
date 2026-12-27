@@ -366,6 +366,8 @@ struct ComparisonView: View {
         } else {
             VStack(spacing: 20) {
                 Text("Die gewählten Angebote sind nicht mehr vorhanden.")
+                Button("Zur Übersicht", systemImage: "chevron.left") { showDirect = false }
+                    .buttonStyle(.bordered).controlSize(.large)
             }.padding(30)
         }
     }
@@ -641,6 +643,8 @@ struct ComparisonView: View {
 }
 
 struct CalculationView: View {
+    @Environment(\.dismiss) private var dismiss
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -661,5 +665,6 @@ struct CalculationView: View {
             }.padding(24)
         }
         .navigationTitle("Die Rechnung")
+        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() } } }
     }
 }

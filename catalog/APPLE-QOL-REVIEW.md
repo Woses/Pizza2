@@ -15,7 +15,7 @@ Review-Basis: c15082b. iPhone/iPad und Mac nutzen denselben Angebotseditor, Bele
 
 ## Apple-Abnahme (noch auf Simulator/Gerät auszuführen)
 
-- iPhone: Katalog, Direktvergleich und Daten & Hilfe aufrufen, vom linken Rand nach rechts wischen und per Systempfeil zurückgehen. Root-Filter und Vergleichsauswahl müssen erhalten bleiben. Angebotsentwurf ändern, dann Abbrechen bzw. Sheet herunterziehen: kein stiller Datenverlust.
+- iPhone: Katalog, Direktvergleich und Daten & Hilfe aufrufen, vom linken Rand nach rechts wischen und per Systempfeil zurückgehen. Zusätzlich die vertrauten Schaltflächen „Zur Übersicht“ und „Fertig“ testen. Root-Filter und Vergleichsauswahl müssen erhalten bleiben. Angebotsentwurf ändern, dann Abbrechen bzw. Sheet herunterziehen: kein stiller Datenverlust.
 - iPhone/iPad: Hoch-/Querformat, Split View, größte Schriftstufe, VoiceOver und „Transparenz reduzieren“; im Steuerungsmenü müssen alle Ziele erreichbar bleiben.
 - Mac: Menü, Vor-/Zurücknavigation, kleine Fenster, Tastaturfokus und natives Speichern eines Preisvorschlags prüfen.
 - Watch: Ortsfilter auf kleinem Display, Umschalten zwischen Schnellvergleich und Katalog, Aktualisieren und Offline-Stand testen.

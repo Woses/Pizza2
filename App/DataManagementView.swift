@@ -27,6 +27,7 @@ private struct PreparedImport: Identifiable {
 }
 
 struct DataManagementView: View {
+    @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var store: OfferStore
     @AppStorage("appearance") private var appearance = "system"
     @State private var document = PizzaBackupDocument()
@@ -95,6 +96,7 @@ struct DataManagementView: View {
         .formStyle(.grouped).scrollContentBackground(.hidden)
         .foregroundStyle(PizzaTheme.ink).background(PizzaTheme.canvas)
         .navigationTitle("Daten & Hilfe")
+        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() } } }
         .fileExporter(isPresented: $exportFile, document: document, contentType: .json,
                       defaultFilename: "Pizza2-Sicherung-" + String(ISO8601DateFormatter().string(from: Date()).prefix(10))) { result in
             switch result {
