@@ -297,9 +297,9 @@ struct ComparisonView: View {
         .accessibilityIdentifier(action.accessibilityIdentifier)
     }
 
-    private func assembleBuilderAction(vertical: Bool, fillsWidth: Bool) -> some View {
+    @ViewBuilder private func assembleBuilderAction(vertical: Bool, fillsWidth: Bool) -> some View {
         let action = PizzaGlobalAction.assembleBuilder
-        return Button { editorRequest = OfferEditorRequest(initialVariety: "Beleger") } label: {
+        let button = Button { editorRequest = OfferEditorRequest(initialVariety: "Beleger") } label: {
             actionLabel(action, vertical: vertical, fillsWidth: fillsWidth)
         }
         .frame(maxWidth: fillsWidth ? .infinity : nil)
@@ -308,6 +308,28 @@ struct ComparisonView: View {
         .accessibilityLabel(action.title)
         .accessibilityHint("Öffnet den Editor mit vorausgewählter Beleger-Zusammenstellung.")
         .accessibilityIdentifier(action.accessibilityIdentifier)
+        if vertical {
+            // Die Rail ist mit 168 Pt schmal. Das Info-Symbol steht unter dem Button, damit dessen Text lesbar bleibt.
+            VStack(spacing: 0) {
+                button
+                HStack(spacing: 0) {
+                    Spacer()
+                    builderInfoButton
+                }
+            }
+            .frame(maxWidth: .infinity)
+        } else {
+            HStack(spacing: 4) {
+                button
+                builderInfoButton
+            }
+            .frame(maxWidth: fillsWidth ? .infinity : nil)
+        }
+    }
+
+    private var builderInfoButton: some View {
+        EditorInfoButton(topic: "builder")
+            .accessibilityHint("Erklärt, was ein Beleger ist.")
     }
 
     private func dataHelpAction(vertical: Bool, compact: Bool, fillsWidth: Bool) -> some View {
@@ -482,7 +504,10 @@ struct ComparisonView: View {
             Text("Trag Sorte, Geschäft, Größe und Preis ein. Pizza² zeigt dir, wo du die meiste Fläche für dein Geld bekommst.")
                 .multilineTextAlignment(.center).foregroundStyle(PizzaTheme.muted).frame(maxWidth: 420)
             Button("Erstes Angebot hinzufügen") { editorRequest = OfferEditorRequest() }.buttonStyle(.borderedProminent).foregroundStyle(PizzaTheme.onAccent)
-            Button("Beleger zusammenstellen") { editorRequest = OfferEditorRequest(initialVariety: "Beleger") }
+            HStack(spacing: 4) {
+                Button("Beleger zusammenstellen") { editorRequest = OfferEditorRequest(initialVariety: "Beleger") }
+                builderInfoButton
+            }
             Button("Öffentliche Preise ansehen", systemImage: "globe.europe.africa") { showPublicPrices = true }
             Button("Mit gespeicherten Beispielen ausprobieren") { store.addExamples() }
             Text("Beispiele sind keine aktuellen Preise und bleiben als solche gekennzeichnet.")

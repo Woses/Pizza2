@@ -6,6 +6,7 @@ public struct PizzaEditorHelpTopic: Encodable, Sendable {
 }
 public enum PizzaEditorHelp {
     public static let topics: [String: PizzaEditorHelpTopic] = [
+        "builder": .init(title: "Beleger", text: "Ein Beleger ist eine Pizza, die du selbst aus einer Margherita-Basis und einzelnen Belägen zusammenstellst. Du trägst den Basispreis und die Aufpreise pro Belag ein. In der Liste ist sie als selbst zusammengestellt gekennzeichnet. Die Vorschau zeigt die Zutaten symbolisch."),
         "overview": .init(title: "Sorte und Geschäft", text: "Trag den Namen der Pizza und das Geschäft ein. Als Beleger stellst du die Pizza selbst aus einer Margherita-Basis und einzelnen Belägen zusammen. Im Vergleich bleibt sie als selbst zusammengestellt gekennzeichnet."),
         "name": .init(title: "Name deiner Pizza", text: "Der Name wird lokal mit bekannten Sorten und deinen Angeboten abgeglichen. Bekannte Rezepte wählen die Zutaten aus, etwa Ananas und Schinken für Hawaii. Aufpreise kommen aus der Vorlage oder von dir. Gleiche Namen lassen sich im Sortenfilter zusammen vergleichen."),
         "shop": .init(title: "Geschäft", text: "Trag ein, von welchem Geschäft der Preis stammt. Du kannst einen eigenen Namen verwenden. So erkennst du später, wo du das Angebot bekommst."),

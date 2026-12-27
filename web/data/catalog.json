@@ -276,6 +276,10 @@
     48
   ],
   "editorHelp" : {
+    "builder" : {
+      "text" : "Ein Beleger ist eine Pizza, die du selbst aus einer Margherita-Basis und einzelnen Belägen zusammenstellst. Du trägst den Basispreis und die Aufpreise pro Belag ein. In der Liste ist sie als selbst zusammengestellt gekennzeichnet. Die Vorschau zeigt die Zutaten symbolisch.",
+      "title" : "Beleger"
+    },
     "example" : {
       "text" : "Dieses Angebot bleibt ein Beispiel. Ändert sich ein Quellenpreis, entfällt das Abrufdatum. Für einen eigenen Ladenpreis kannst du das Angebot als Vorlage verwenden.",
       "title" : "Beispiel bearbeiten"
