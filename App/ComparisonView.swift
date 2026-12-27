@@ -568,7 +568,7 @@ struct ComparisonView: View {
     }
 
     private var favoriteFilter: some View {
-        Toggle(isOn: $favoritesOnly) { Label("Nur Favoriten", systemImage: "star.fill") }
+        Toggle(isOn: $favoritesOnly) { Label("Nur Favoriten", systemImage: "heart.fill") }
             .toggleStyle(.switch).fixedSize(horizontal: false, vertical: true)
     }
     private var budgetField: some View {
@@ -641,7 +641,7 @@ struct ComparisonView: View {
                                        : "Fügt dieses Angebot zum Direktvergleich hinzu.")
                 Spacer()
                 Button { store.toggleFavorite(offer) } label: {
-                    Image(systemName: offer.isFavorite ? "star.fill" : "star").font(.title3)
+                    Image(systemName: offer.isFavorite ? "heart.fill" : "heart").font(.title3)
                         .frame(width: 44, height: 44)
                 }.buttonStyle(.plain).foregroundStyle(PizzaTheme.tomato)
                     .accessibilityLabel(offer.isFavorite ? "Aus Favoriten entfernen" : "Als Favorit merken")
