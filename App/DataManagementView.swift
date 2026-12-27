@@ -27,9 +27,8 @@ private struct PreparedImport: Identifiable {
 }
 
 struct DataManagementView: View {
-    @EnvironmentObject private var store: OfferStore
     @Environment(\.dismiss) private var dismiss
-    @AppStorage("appearance") private var appearance = "system"
+    @EnvironmentObject private var store: OfferStore
     @State private var document = PizzaBackupDocument()
     @State private var exportFile = false
     @State private var importFile = false
@@ -38,92 +37,89 @@ struct DataManagementView: View {
     @State private var restore = false
     @State private var refreshExamples = false
     @State private var removeExamples = false
-    @State private var showMath = false
     @State private var message: String?
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section("Deine Angebote") {
-                    LabeledContent("Eigene Angebote", value: String(store.offers.filter { !$0.isExample }.count))
-                    LabeledContent("Beispiele", value: String(store.offers.filter(\.isExample).count))
-                    Button("Sicherung exportieren", systemImage: "square.and.arrow.up") { exportBackup() }
-                        .disabled(store.loadFailed)
-                    Button("Sicherung importieren", systemImage: "square.and.arrow.down") { importFile = true }
-                        .disabled(reading)
-                    Text("Die JSON-Datei enthält Angebote und Favoriten. Du kannst sie zum Sichern oder für die Übertragung zwischen iPhone und Mac verwenden. Beim Import bleiben vorhandene Angebote unverändert.")
-                        .font(.footnote).foregroundStyle(PizzaTheme.muted)
-                    if reading { ProgressView("Sicherung prüfen …") }
-                }
-                Section("Rückgängig und Wiederherstellung") {
-                    Button("Letzte Listenänderung rückgängig", systemImage: "arrow.uturn.backward") { store.undoRemoval() }
-                        .disabled(!store.canUndo)
-                    Button("Vorherigen Speicherstand wiederherstellen", systemImage: "clock.arrow.circlepath") { restore = true }
-                        .disabled(!store.hasPrevious)
-                    Text("Vor jedem Speichern bleibt ein vorheriger gültiger Stand auf diesem Gerät erhalten. Beim Wiederherstellen wird auch die aktuelle Datei separat gesichert. Ein exportiertes Backup schützt zusätzlich vor Geräteverlust.")
-                        .font(.footnote).foregroundStyle(PizzaTheme.muted)
-                }
-                Section("Beispielangebote") {
-                    Button("Beispiele hinzufügen oder aktualisieren") { refreshExamples = true }.disabled(store.loadFailed)
-                    Button("Beispiele entfernen", role: .destructive) { removeExamples = true }
-                        .disabled(!store.offers.contains(where: \.isExample) || store.loadFailed)
-                    Text("51 gespeicherte Menüpreise mit neutralen Geschäftsnamen, Abruf \(PizzaExamples.snapshotDate). Keine Live-Preise. Eigene Angebote bleiben beim Aktualisieren erhalten.")
-                        .font(.footnote).foregroundStyle(PizzaTheme.muted)
-                }
-                Section("Darstellung und Hilfe") {
-                    Picker("Darstellung", selection: $appearance) {
-                        Text("Wie das System").tag("system")
-                        Text("Hell").tag("light")
-                        Text("Dunkel").tag("dark")
-                    }
-                    Button("So funktioniert die Rechnung", systemImage: "function") { showMath = true }
-                    Text("Für einen Direktvergleich wählst du zwei Angebotskarten aus. Dort kannst du Stückzahlen und Lieferkosten unabhängig von den gespeicherten Preisen ausprobieren.")
-                        .font(.footnote).foregroundStyle(PizzaTheme.muted)
-                    Text("Alles bleibt lokal, ohne Anmeldung, Werbung oder Tracking. Es gibt keine automatische Synchronisierung. Die Watch hat einen eigenen Schnellrechner.")
-                        .font(.footnote).foregroundStyle(PizzaTheme.muted)
-                    LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0")
-                    Link("Projekt und neue Versionen", destination: URL(string: "https://github.com/Woses/Pizza2/releases")!)
-                }
-                if let message { Section { Text(message).textSelection(.enabled) } }
-                if let error = store.errorMessage { Section { Text(error).foregroundStyle(PizzaTheme.tomato) } }
+        Form {
+            Section("Deine Angebote") {
+                LabeledContent("Eigene Angebote", value: String(store.offers.filter { !$0.isExample }.count))
+                LabeledContent("Beispiele", value: String(store.offers.filter(\.isExample).count))
+                Button("Sicherung exportieren", systemImage: "square.and.arrow.up") { exportBackup() }
+                    .disabled(store.loadFailed)
+                Button("Sicherung importieren", systemImage: "square.and.arrow.down") { importFile = true }
+                    .disabled(reading)
+                Text("Die JSON-Datei enthält Angebote und Favoriten. Du kannst sie zum Sichern oder für die Übertragung zwischen iPhone und Mac verwenden. Beim Import bleiben vorhandene Angebote unverändert.")
+                    .font(.footnote).foregroundStyle(PizzaTheme.muted)
+                if reading { ProgressView("Sicherung prüfen …") }
             }
-            .formStyle(.grouped).scrollContentBackground(.hidden)
-            .foregroundStyle(PizzaTheme.ink).background(PizzaTheme.canvas)
-            .navigationTitle("Daten & Hilfe")
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() } } }
-            .fileExporter(isPresented: $exportFile, document: document, contentType: .json,
-                          defaultFilename: "Pizza2-Sicherung-" + String(ISO8601DateFormatter().string(from: Date()).prefix(10))) { result in
-                switch result {
-                case .success: message = "Die Sicherung wurde exportiert."
-                case .failure(let error): if (error as NSError).code != NSUserCancelledError { message = error.localizedDescription }
-                }
+            Section {
+                NavigationLink {
+                    PublicProposalView(offers: store.offers)
+                } label: { Label("Öffentlichen Preisvorschlag exportieren", systemImage: "globe.europe.africa") }
+            } footer: {
+                Text("Wähle ein Angebot aus, prüfe die öffentlichen Angaben und reiche es selbst auf GitHub ein. Deine Sicherung bleibt privat.")
+                    .font(.footnote)
             }
-            .fileImporter(isPresented: $importFile, allowedContentTypes: [.json]) { result in
-                switch result {
-                case .success(let url): readBackup(url)
-                case .failure(let error): if (error as NSError).code != NSUserCancelledError { message = error.localizedDescription }
-                }
+            Section("Rückgängig und Wiederherstellung") {
+                Button("Letzte Listenänderung rückgängig", systemImage: "arrow.uturn.backward") { store.undoRemoval() }
+                    .disabled(!store.canUndo)
+                Button("Vorherigen Speicherstand wiederherstellen", systemImage: "clock.arrow.circlepath") { restore = true }
+                    .disabled(!store.hasPrevious)
+                Text("Vor jedem Speichern bleibt ein vorheriger gültiger Stand auf diesem Gerät erhalten. Beim Wiederherstellen wird auch die aktuelle Datei separat gesichert. Ein exportiertes Backup schützt zusätzlich vor Geräteverlust.")
+                    .font(.footnote).foregroundStyle(PizzaTheme.muted)
             }
-            .sheet(item: $prepared) { item in
-                ImportReviewView(plan: item.plan, recovering: store.loadFailed) {
-                    let previousCount = store.offers.count
-                    if store.restoreBackup(item.backup) { message = "Import abgeschlossen. \(max(0, store.offers.count - previousCount)) neue Angebote übernommen."; prepared = nil }
-                }
+            Section("Beispielangebote") {
+                Button("Beispiele hinzufügen oder aktualisieren") { refreshExamples = true }.disabled(store.loadFailed)
+                Button("Beispiele entfernen", role: .destructive) { removeExamples = true }
+                    .disabled(!store.offers.contains(where: \.isExample) || store.loadFailed)
+                Text("Gespeicherte Menüpreise mit neutralen Geschäftsnamen, zuletzt geprüft am \(PizzaExamples.latestSnapshotDate). Keine Live-Preise. Eigene Angebote bleiben beim Aktualisieren erhalten.")
+                    .font(.footnote).foregroundStyle(PizzaTheme.muted)
             }
-            .sheet(isPresented: $showMath) { CalculationView() }
-            .confirmationDialog("Vorherigen Stand wiederherstellen?", isPresented: $restore, titleVisibility: .visible) {
-                Button("Wiederherstellen") { if store.restorePrevious() { message = "Der vorherige Stand ist wiederhergestellt." } }
-            } message: { Text("Die aktuelle Liste wird ersetzt. Die aktuelle Datei bleibt zusätzlich als lokale Wiederherstellungskopie erhalten.") }
-            .confirmationDialog("Beispiele aktualisieren?", isPresented: $refreshExamples, titleVisibility: .visible) {
-                Button("Aktualisieren") { store.addExamples() }
-            } message: { Text("Vorhandene Beispielpreise werden ersetzt. Eigene Angebote und Favoriten bleiben erhalten. Die Änderung lässt sich rückgängig machen.") }
-            .confirmationDialog("Beispiele entfernen?", isPresented: $removeExamples, titleVisibility: .visible) {
-                Button("Beispiele entfernen", role: .destructive) { store.removeExamples() }
-            } message: { Text("Eigene Angebote bleiben erhalten. Du kannst das Entfernen rückgängig machen.") }
+            Section("Darstellung und Hilfe") {
+                AppearancePicker()
+                NavigationLink { CalculationView() } label: { Label("So funktioniert die Rechnung", systemImage: "function") }
+                Text("Für einen Direktvergleich wählst du zwei Angebotskarten aus. Dort kannst du Stückzahlen und Lieferkosten unabhängig von den gespeicherten Preisen ausprobieren.")
+                    .font(.footnote).foregroundStyle(PizzaTheme.muted)
+                Text("Deine Angebote, Favoriten und Sicherungen bleiben lokal. Nur der getrennte öffentliche Katalog wird ohne Anmeldung von GitHub geladen. Die Watch hat einen eigenen Schnellrechner.")
+                    .font(.footnote).foregroundStyle(PizzaTheme.muted)
+                LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0")
+                Link("Projekt und neue Versionen", destination: URL(string: "https://github.com/Woses/Pizza2/releases")!)
+            }
+            if let message { Section { Text(message).textSelection(.enabled) } }
+            if let error = store.errorMessage { Section { Text(error).foregroundStyle(PizzaTheme.tomato) } }
         }
-        #if os(macOS)
-        .frame(width: 620, height: 720)
-        #endif
+        .formStyle(.grouped).scrollContentBackground(.hidden)
+        .foregroundStyle(PizzaTheme.ink).background(PizzaTheme.canvas)
+        .navigationTitle("Daten & Hilfe")
+        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() } } }
+        .fileExporter(isPresented: $exportFile, document: document, contentType: .json,
+                      defaultFilename: "Pizza2-Sicherung-" + String(ISO8601DateFormatter().string(from: Date()).prefix(10))) { result in
+            switch result {
+            case .success: message = "Die Sicherung wurde exportiert."
+            case .failure(let error): if (error as NSError).code != NSUserCancelledError { message = error.localizedDescription }
+            }
+        }
+        .fileImporter(isPresented: $importFile, allowedContentTypes: [.json]) { result in
+            switch result {
+            case .success(let url): readBackup(url)
+            case .failure(let error): if (error as NSError).code != NSUserCancelledError { message = error.localizedDescription }
+            }
+        }
+        .sheet(item: $prepared) { item in
+            ImportReviewView(plan: item.plan, recovering: store.loadFailed) {
+                let previousCount = store.offers.count
+                if store.restoreBackup(item.backup) { message = "Import abgeschlossen. \(max(0, store.offers.count - previousCount)) neue Angebote übernommen."; prepared = nil }
+            }
+        }
+        .confirmationDialog("Vorherigen Stand wiederherstellen?", isPresented: $restore, titleVisibility: .visible) {
+            Button("Wiederherstellen") { if store.restorePrevious() { message = "Der vorherige Stand ist wiederhergestellt." } }
+        } message: { Text("Die aktuelle Liste wird ersetzt. Die aktuelle Datei bleibt zusätzlich als lokale Wiederherstellungskopie erhalten.") }
+        .confirmationDialog("Beispiele aktualisieren?", isPresented: $refreshExamples, titleVisibility: .visible) {
+            Button("Aktualisieren") { store.addExamples() }
+        } message: { Text("Vorhandene Beispielpreise werden ersetzt. Eigene Angebote und Favoriten bleiben erhalten. Die Änderung lässt sich rückgängig machen.") }
+        .confirmationDialog("Beispiele entfernen?", isPresented: $removeExamples, titleVisibility: .visible) {
+            Button("Beispiele entfernen", role: .destructive) { store.removeExamples() }
+        } message: { Text("Eigene Angebote bleiben erhalten. Du kannst das Entfernen rückgängig machen.") }
     }
 
     private func exportBackup() {

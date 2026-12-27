@@ -25,6 +25,15 @@ struct OfferEditor: View {
     @State private var ingredientWidth: CGFloat = 0
     @State private var presetID = ""
     @State private var validationMessage: String?
+    @State private var startingFields: [String]?
+    @State private var confirmDiscard = false
+    @State private var showRecipeIdeas = false
+
+    private var currentFields: [String] {
+        [String(isBuilder), variety, shop, shape.rawValue, width, height, price, presetID]
+            + toppings.flatMap { [$0.name, $0.price, String($0.included)] }
+    }
+    private var hasChanges: Bool { startingFields.map { $0 != currentFields } ?? false }
     private var suggestions: [PizzaNameSuggestion] { PizzaIngredients.suggestions(offers: store.offers) }
     private var matchingName: PizzaNameSuggestion? { PizzaIngredients.match(variety, in: suggestions) }
     private var filteredSuggestions: [PizzaNameSuggestion] {
@@ -71,9 +80,9 @@ struct OfferEditor: View {
             Form {
                 Section {
                     Group {
-                        if isBuilder { RecipePizzaView(ingredients: toppings.filter(\.included).map(\.name)).frame(width: 150, height: 150) }
-                        else { Image(PizzaCatalog.artwork(for: variety)).resizable().scaledToFit().frame(height: 90) }
-                    }.frame(maxWidth: .infinity).accessibilityHidden(true)
+                        if isBuilder { RecipePizzaView(ingredients: toppings.filter(\.included).map(\.name)) }
+                        else { PizzaArtworkView(variety: variety, size: 210) }
+                    }.frame(width: 210, height: 210).frame(maxWidth: .infinity).accessibilityHidden(true)
                     Toggle("Als Beleger zusammenstellen", isOn: $isBuilder)
                     Menu("Pizzasorte auswählen") {
                         ForEach(PizzaCatalog.varieties, id: \.self) { name in Button(name) { variety = name } }
@@ -82,7 +91,10 @@ struct OfferEditor: View {
                         EditorInfoHeader(title: isBuilder ? "Name deiner Pizza" : "Pizzasorte", topic: "name")
                         TextField("Zum Beispiel Hawaii", text: $variety)
                     }
-                    if isBuilder { nameSuggestions }
+                    if isBuilder {
+                        Button("Beleger-Vorlage auswählen", systemImage: "list.bullet") { showRecipeIdeas = true }
+                        nameSuggestions
+                    }
                     VStack(alignment: .leading, spacing: 0) {
                         EditorInfoHeader(title: "Geschäft", topic: "shop")
                         TextField("Name des Geschäfts", text: $shop)
@@ -115,15 +127,23 @@ struct OfferEditor: View {
                 }
                 .onChange(of: presetID) { _, id in if let preset = presets.first(where: { $0.id == id }) { apply(preset) } }
                 .onChange(of: variety) { _, _ in
-                    if isBuilder, let match = matchingName, match.hasRecipe { selectIngredients(match.ingredients) }
+                    if isBuilder, !toppings.contains(where: \.included), let match = matchingName, match.hasRecipe {
+                        selectIngredients(match.ingredients)
+                    }
                 }
                 .onChange(of: isBuilder) { old, new in
-                    if new, let match = matchingName, match.hasRecipe { selectIngredients(match.ingredients) }
+                    if new, !toppings.contains(where: \.included), let match = matchingName, match.hasRecipe {
+                        selectIngredients(match.ingredients)
+                    }
                     if old && !new, let recipe = try? recipeValue() { price = Self.priceInput(recipe.priceCents); presetID = "" }
                 }
                 .navigationTitle(original == nil ? "Neues Angebot" : "Angebot bearbeiten")
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Abbrechen") {
+                            if hasChanges { confirmDiscard = true } else { dismiss() }
+                        }
+                    }
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Speichern") {
                             do { if store.save(try makeOffer()) { dismiss() } }
@@ -131,6 +151,18 @@ struct OfferEditor: View {
                         }.disabled(draft == nil)
                     }
                 }
+        }
+        .onAppear { if startingFields == nil { startingFields = currentFields } }
+        .interactiveDismissDisabled(hasChanges)
+        .sheet(isPresented: $showRecipeIdeas) {
+            BuilderRecipePicker { idea in
+                variety = idea.name
+                selectIngredients(idea.ingredients)
+            }
+        }
+        .confirmationDialog("Änderungen verwerfen?", isPresented: $confirmDiscard, titleVisibility: .visible) {
+            Button("Änderungen verwerfen", role: .destructive) { dismiss() }
+            Button("Weiter bearbeiten", role: .cancel) {}
         }
         #if os(macOS)
         .frame(width: 600, height: 720)
@@ -148,7 +180,7 @@ struct OfferEditor: View {
             }
             if let match = matchingName {
                 let count = store.offers.filter { PizzaIngredients.folded($0.variety) == PizzaIngredients.folded(match.name) }.count
-                Text(match.hasRecipe ? "✓ Zutaten ausgewählt · \(count) passende Angebote" : "Name erkannt · Beläge selbst auswählen").font(.footnote).foregroundStyle(PizzaTheme.muted)
+                Text(match.hasRecipe ? "Rezeptvorschlag · \(count) passende Angebote" : "Name erkannt · Beläge selbst auswählen").font(.footnote).foregroundStyle(PizzaTheme.muted)
             }
         }
     }
@@ -264,14 +296,57 @@ struct OfferEditor: View {
     private func makeOffer() throws -> PizzaOffer {
         let size = try sizeValue(), recipe = isBuilder ? try recipeValue() : nil
         let cents = try recipe?.priceCents ?? PizzaInput.cents(price)
-        let sourced = isBuilder && preset?.shop == shop
-        let unchangedSource = sourced && size == preset?.size && recipe?.basePriceCents == preset?.basePriceCents
-            && (recipe?.toppings.allSatisfy { topping in preset?.toppings.contains(topping) == true } ?? false)
         let offer = try PizzaOffer(id: original?.id ?? UUID(), variety: (isBuilder ? matchingName?.name : nil) ?? variety, shop: shop, size: size, priceCents: cents,
-            isExample: original?.isExample == true || sourced, exampleSnapshot: unchangedSource ? PizzaBuilderCatalog.snapshotDate : nil,
+            isExample: original?.isExample == true && recipe == nil, exampleSnapshot: nil,
             isFavorite: original?.isFavorite ?? false, recipe: recipe)
         if let original, original.variety == offer.variety, original.shop == offer.shop, original.size == offer.size,
            original.priceCents == offer.priceCents, original.recipe == offer.recipe { return original }
         return offer
+    }
+}
+
+private struct BuilderRecipePicker: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var query = ""
+    let select: (PizzaNameSuggestion) -> Void
+
+    private var matches: [PizzaNameSuggestion] {
+        let words = PizzaIngredients.folded(query).split(separator: " ")
+        return PizzaIngredients.suggestions.filter { item in
+            let description = PizzaIngredients.folded(([item.name] + item.ingredients).joined(separator: " "))
+            return words.allSatisfy { description.contains($0) }
+        }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Text("Eine Vorlage wählt Zutaten aus. Preise und Aufpreise legst du selbst fest.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                Section {
+                    if matches.isEmpty { Text("Keine passenden Vorlagen.") }
+                    ForEach(matches) { idea in
+                        Button {
+                            select(idea)
+                            dismiss()
+                        } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(idea.name).font(.headline)
+                                Text(idea.ingredients.isEmpty ? "Margherita-Basis" : idea.ingredients.joined(separator: ", "))
+                                    .font(.subheadline).foregroundStyle(.secondary)
+                            }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        }
+                    }
+                }
+            }
+            .searchable(text: $query, prompt: "Pizza oder Zutat")
+            .navigationTitle("Beleger-Vorlagen")
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } } }
+        }
+        #if os(macOS)
+        .frame(minWidth: 450, minHeight: 510)
+        #endif
     }
 }

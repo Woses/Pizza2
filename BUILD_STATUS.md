@@ -2,6 +2,20 @@
 
 Stand: 15. Dezember 2026, Xcode 26.3, macOS Sequoia auf Intel.
 
+## Direkte Aktionen und Liquid Glass (Arbeitsstand nach 1.4.2)
+
+Die globale Bedienleiste der nativen Apple-App zeigt „Angebot hinzufügen“ und „Beleger zusammenstellen“ direkt statt über ein Zwischenmenü. Die Aktionsleiste wählt ihre Anordnung unabhängig von Liquid Glass anhand von Breite, Höhe und Dynamic Type. Native Liquid-Glass-APIs werden erst unter iOS 26 beziehungsweise macOS 26 und nur ohne „Transparenz reduzieren“ oder „Kontrast erhöhen“ aktiviert; andernfalls greift der opake Fallback.
+
+| Prüfung | Nachweis |
+| --- | --- |
+| Swift-Paket | `swift test --disable-sandbox`: 44 Tests, 0 Fehler; neue Tests für direkte Aktionen, Labels/IDs, 320/390 pt, 680-pt-Schwelle, Dynamic Type, 768 × 339, 768 × 340, 768 × 500, 844 × 390, Segmentwechsel und 16-pt-Unterabstand |
+| macOS-SwiftUI | Typgeprüft mit Deploymentziel macOS 14.0 |
+| iOS-SwiftUI | Typgeprüft und als arm64-Executable für iOS 17.0 gelinkt; SDK 26.2, `LC_BUILD_VERSION` bestätigt `minos 17.0`; Liquid-Glass-Symbole sind schwach importiert |
+| Unsigned iPhone-IPA | `~/Downloads/Pizza2-iPhone-actions-glass-spacing-unsigned.ipa`, Version 1.4.2 (Build 7), arm64, Mindestversion iOS 17.0, SHA-256 `f6b30b3632d9d3069c92bf6377b9705463f2e9107e3656dd45992a16222a85fb`; der vorherige Stand bleibt als `Pizza2-iPhone-direct-actions-glass-unsigned.ipa` erhalten |
+| Quellenlage | Lokale offizielle Xcode-26.3-Liquid-Glass-Anleitung und iOS-26.2-SDK-Interfaces geprüft; öffentliche Apple-Seiten ohne Netzwerk nicht abrufbar; keine spezielle Apple-„iPhone Duo“-/Foldable-Doku gefunden |
+
+Nicht in dieser Umgebung ausführbar: Xcode-Simulator, physisches iPhone, CoreSimulator-VoiceOver-Lauf und visuelle Prüfung der nativen Liquid-Glass-Darstellung. Die direkte Auswahl, die Layoutwechsel, der Zustandserhalt der SwiftUI-Struktur und die Touchziele sind daher noch interaktiv auf Simulator/Gerät gegenzuprüfen; ein Versuch mit `ImageRenderer` auf dem Host konnte Asset-/Symbolauflösung außerhalb einer vollständigen App-Sitzung nicht abbilden und wurde nicht als visueller Nachweis gewertet.
+
 ## Navigationskorrektur nach 1.4.2
 
 Rückweg im Direktvergleich direkt an den Präsentationszustand der Angebotsübersicht angebunden. Ein feststehender Button bleibt beim Scrollen sichtbar; Escape schließt den Vergleich auf dem Mac. Auch bei inzwischen entfernten Vergleichsangeboten gibt es einen Rückweg. Der Browser zeigt beschriftete Schließen-Buttons und eine für schmale Displays umbrechende Kopfzeile.

@@ -1,0 +1,17 @@
+name: Öffentlichen Pizza-Preis vorschlagen
+description: Einen öffentlichen und nachprüfbaren Menüpreis melden
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Vorschlag
+      description: Füge den JSON-Export aus der App ein oder gib Sorte, Pizzeria, Stadt, Filiale, Maße, EUR-Preis, öffentlichen Quelllink und gegebenenfalls das Ablaufdatum an.
+    validations:
+      required: true
+  - type: checkboxes
+    id: public-data
+    attributes:
+      label: Veröffentlichung
+      options:
+        - label: Die Preisquelle ist öffentlich. Ich habe kein privates Backup oder persönliche Angaben beigefügt.
+          required: true

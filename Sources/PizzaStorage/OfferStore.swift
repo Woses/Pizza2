@@ -1,5 +1,18 @@
 import Foundation
+#if canImport(Combine)
 import Combine
+#else
+/// Minimal Linux shims so the persistence layer and its tests can build with
+/// SwiftPM on non-Apple hosts. Apple platforms continue to use Combine.
+public protocol ObservableObject: AnyObject {}
+
+@propertyWrapper
+public struct Published<Value> {
+    public var wrappedValue: Value
+    public init(wrappedValue: Value) { self.wrappedValue = wrappedValue }
+    public var projectedValue: Published<Value> { self }
+}
+#endif
 import PizzaCore
 
 @MainActor

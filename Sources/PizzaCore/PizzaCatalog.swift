@@ -7,19 +7,59 @@ public enum PizzaCatalog {
     public static let varieties = [
         "Margherita", "Salami", "Prosciutto", "Funghi", "Tonno", "Hawaii",
         "Vegetariana", "Quattro Formaggi", "Quattro Stagioni", "Diavola",
-        "Sucuk", "Spinaci", "Napoli", "Frutti di Mare", chicken, "Beleger"
+        "Sucuk", "Spinaci", "Napoli", "Frutti di Mare", chicken, "Cipolla", "Tonno e Cipolla", "Beleger"
     ]
+
+    public struct ArtworkBounds: Sendable, Equatable {
+        public let sourceSize: Double
+        public let minX: Double
+        public let minY: Double
+        public let width: Double
+        public let height: Double
+
+        public static let full = ArtworkBounds(sourceSize: 1, minX: 0, minY: 0, width: 1, height: 1)
+    }
+
+    private static let nativeArtworkSize = 1254.0
+    private static let artworkBoundsByAsset: [String: ArtworkBounds] = [
+        "PizzaSalami": .init(sourceSize: nativeArtworkSize, minX: 83, minY: 78, width: 1082, height: 1087),
+        "PizzaSucuk": .init(sourceSize: nativeArtworkSize, minX: 83, minY: 84, width: 1085, height: 1090),
+        "PizzaFunghi": .init(sourceSize: nativeArtworkSize, minX: 84, minY: 86, width: 1079, height: 1087),
+        "PizzaDiavola": .init(sourceSize: nativeArtworkSize, minX: 92, minY: 92, width: 1058, height: 1066),
+        "PizzaVegetariana": .init(sourceSize: nativeArtworkSize, minX: 102, minY: 95, width: 1041, height: 1060),
+        "PizzaQuattroStagioni": .init(sourceSize: nativeArtworkSize, minX: 104, minY: 96, width: 1044, height: 1062),
+        "PizzaNapoli": .init(sourceSize: nativeArtworkSize, minX: 104, minY: 100, width: 1042, height: 1054),
+        "PizzaFruttiDiMare": .init(sourceSize: nativeArtworkSize, minX: 106, minY: 100, width: 1038, height: 1053),
+        "PizzaChicken": .init(sourceSize: nativeArtworkSize, minX: 108, minY: 107, width: 1034, height: 1045),
+        "PizzaMargherita": .init(sourceSize: nativeArtworkSize, minX: 109, minY: 106, width: 1020, height: 1035),
+        "PizzaSpinaci": .init(sourceSize: nativeArtworkSize, minX: 111, minY: 112, width: 1022, height: 1036),
+        "PizzaHawaii": .init(sourceSize: nativeArtworkSize, minX: 116, minY: 121, width: 1012, height: 1011),
+        "PizzaQuattroFormaggi": .init(sourceSize: nativeArtworkSize, minX: 118, minY: 119, width: 1009, height: 1019),
+        "PizzaTonno": .init(sourceSize: nativeArtworkSize, minX: 121, minY: 123, width: 1004, height: 1015),
+        "PizzaProsciutto": .init(sourceSize: nativeArtworkSize, minX: 124, minY: 114, width: 996, height: 1014),
+        "PizzaCipolla": .init(sourceSize: nativeArtworkSize, minX: 112, minY: 115, width: 1020, height: 1020),
+        "PizzaTonnoECipolla": .init(sourceSize: nativeArtworkSize, minX: 112, minY: 115, width: 1020, height: 1020)
+    ]
+
     public static func artwork(for variety: String) -> String {
         let assets = ["Margherita", "Salami", "Prosciutto", "Funghi", "Tonno", "Hawaii",
                       "Vegetariana", "QuattroFormaggi", "QuattroStagioni", "Diavola", "Sucuk",
-                      "Spinaci", "Napoli", "FruttiDiMare", "Chicken", "Margherita"]
+                      "Spinaci", "Napoli", "FruttiDiMare", "Chicken", "Cipolla", "TonnoECipolla", "Margherita"]
         guard let index = varieties.firstIndex(where: { $0.localizedCaseInsensitiveCompare(variety) == .orderedSame }) else { return "PizzaLogo" }
         return "Pizza" + assets[index]
+    }
+
+    public static func artworkBounds(for variety: String) -> ArtworkBounds {
+        artworkBoundsByAsset[artwork(for: variety)] ?? .full
     }
 }
 
 public enum PizzaExamples {
     public static let snapshotDate = "14.12.2026"
+
+    public static var latestSnapshotDate: String {
+        researchedMenuRows.isEmpty ? snapshotDate : researchedSnapshotDate
+    }
 
     /// Curated public menu facts. Original business names and contacts never enter the app.
     /// See EXAMPLE_SOURCES.md for source links, retrieval date and limitations.
@@ -69,6 +109,11 @@ public enum PizzaExamples {
                                                  priceCents: price, isExample: true, exampleSnapshot: snapshotDate, isFavorite: row.variety == PizzaCatalog.chicken))
                 }
             }
+        }
+        for row in researchedMenuRows {
+            let size = try PizzaSize(shape: row.height == 0 ? .round : .rectangle, widthCM: row.width, heightCM: row.height)
+            offers.append(try PizzaOffer(variety: row.variety, shop: row.shop, size: size,
+                                         priceCents: row.priceCents, isExample: true, exampleSnapshot: researchedSnapshotDate))
         }
         return offers
     }

@@ -24,7 +24,7 @@ targets:
   Pizza2-iOS:
     type: application
     platform: iOS
-    sources: [App, Assets.xcassets, PrivacyInfo.xcprivacy]
+    sources: [App, Shared, Assets.xcassets, PrivacyInfo.xcprivacy]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.woses.pizza2
@@ -43,7 +43,7 @@ targets:
   Pizza2-Mac:
     type: application
     platform: macOS
-    sources: [App, Assets.xcassets, PrivacyInfo.xcprivacy]
+    sources: [App, Shared, Assets.xcassets, PrivacyInfo.xcprivacy]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.woses.pizza2.mac
@@ -57,7 +57,7 @@ targets:
   Pizza2-Watch:
     type: application
     platform: watchOS
-    sources: [Watch, Assets.xcassets, PrivacyInfo.xcprivacy]
+    sources: [Watch, Shared, Assets.xcassets, PrivacyInfo.xcprivacy]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.woses.pizza2.watchkitapp

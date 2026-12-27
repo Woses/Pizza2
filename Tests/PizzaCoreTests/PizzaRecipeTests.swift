@@ -43,6 +43,8 @@ final class PizzaRecipeTests: XCTestCase {
         XCTAssertEqual(match.name, PizzaCatalog.chicken)
         XCTAssertEqual(match.ingredients, ["Hähnchenbrustfilet", "Brokkoli", "Sauce Hollandaise"])
         XCTAssertEqual(PizzaIngredients.match(" hawaii ", in: PizzaIngredients.suggestions)?.ingredients, ["Ananas", "Schinken"])
+        XCTAssertEqual(PizzaIngredients.match("Cipolla", in: PizzaIngredients.suggestions)?.ingredients, ["Zwiebeln"])
+        XCTAssertEqual(PizzaIngredients.match(" tonno e cipolla ", in: PizzaIngredients.suggestions)?.ingredients, ["Thunfisch", "Zwiebeln"])
         XCTAssertEqual(PizzaIngredients.key("Hähnchenbrust"), PizzaIngredients.key("Hähnchenbrustfilet"))
         XCTAssertEqual(PizzaIngredients.key("Putenschinken"), PizzaIngredients.key("Schinken"))
         XCTAssertNotEqual(PizzaIngredients.key("Gorgonzola"), PizzaIngredients.key("Extra Käse"))

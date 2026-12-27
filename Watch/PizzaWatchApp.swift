@@ -4,7 +4,7 @@ import PizzaCore
 @main
 struct PizzaWatchApp: App {
     var body: some Scene {
-        WindowGroup { WatchComparisonView().tint(.orange) }
+        WindowGroup { WatchComparisonView().modifier(PublicCatalogProvider()).tint(.orange) }
     }
 }
 
@@ -37,7 +37,7 @@ struct WatchComparisonView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
+                Section("Ergebnis") {
                     if let a = orderA, let b = orderB {
                         if abs(a.eurosPerDM2 - b.eurosPerDM2) < 1e-10 {
                             Label("Gleicher Flächenpreis", systemImage: "equal.circle.fill").foregroundStyle(.green)
@@ -45,26 +45,42 @@ struct WatchComparisonView: View {
                             let best = a.eurosPerDM2 < b.eurosPerDM2 ? a : b
                             let name = a.eurosPerDM2 < b.eurosPerDM2 ? "Pizza A" : "Pizza B"
                             VStack(alignment: .leading, spacing: 5) {
-                                Text("\(name) lohnt sich mehr").font(.headline).foregroundStyle(.green)
+                                Label("\(name) pro Fläche günstiger", systemImage: "checkmark.circle.fill")
+                                    .font(.headline)
                                 Text(PizzaFormat.unitPrice(best.eurosPerDM2)).font(.title3.bold())
                             }
                         }
                     } else { Text("Bitte für beide Pizzen einen Preis größer als 0 € einstellen.") }
                 }
-                Section("Direkt vergleichen") {
+                Section {
                     NavigationLink {
                         WatchOfferEditor(name: "Pizza A", variety: $varietyA, diameter: $diameterA, tray: $trayA, cents: $centsA, quantity: $quantityA, delivery: $deliveryA)
                     } label: { summary(orderA, name: "Pizza A") }
                     NavigationLink {
                         WatchOfferEditor(name: "Pizza B", variety: $varietyB, diameter: $diameterB, tray: $trayB, cents: $centsB, quantity: $quantityB, delivery: $deliveryB)
                     } label: { summary(orderB, name: "Pizza B") }
+                } header: {
+                    Text("Pizzen bearbeiten")
+                } footer: {
+                    Text("Tippe auf Pizza A oder B. Die Eingaben bleiben auf dieser Watch.")
                 }
-                Text("Tippe auf eine Pizza für Größe, Preis, Stückzahl und Lieferkosten. Die Werte bleiben auf dieser Watch gespeichert.")
-                    .font(.footnote).foregroundStyle(.secondary)
-                Text("Lieferkosten zählen einmal pro Bestellung. Belagmenge und Qualität werden nicht bewertet.")
-                    .font(.footnote).foregroundStyle(.secondary)
-                if varietyA != varietyB {
-                    Text("Du vergleichst verschiedene Pizzasorten.").font(.footnote).foregroundStyle(.secondary)
+                Section("Öffentlicher Katalog") {
+                    NavigationLink {
+                        PublicCatalogView()
+                    } label: {
+                        Label("Öffentliche Preise", systemImage: "globe.europe.africa")
+                    }
+                }
+                Section {
+                    NavigationLink("So wird verglichen") {
+                        List {
+                            Text("Verglichen wird der Preis pro Fläche. Ein dm² entspricht 10 × 10 cm.")
+                            Text("Lieferkosten zählen einmal pro Bestellung. Belagmenge und Qualität werden nicht bewertet.")
+                        }
+                        .navigationTitle("Flächenpreis")
+                    }
+                } footer: {
+                    if varietyA != varietyB { Text("Du vergleichst verschiedene Pizzasorten.") }
                 }
             }
             .navigationTitle("Pizza²")
@@ -82,7 +98,7 @@ struct WatchComparisonView: View {
                 }
                 Text("\(order.quantity) × \(offer.size.label) · \(PizzaFormat.money(Double(order.totalCents) / 100)) gesamt").font(.caption)
                 Text(PizzaFormat.unitPrice(order.eurosPerDM2)).foregroundStyle(.orange)
-            } else { Text("Preis einstellen").font(.caption) }
+            } else { Text("Einzelpreis fehlt · tippen zum Bearbeiten").font(.caption) }
         }
     }
 }
@@ -98,31 +114,37 @@ struct WatchOfferEditor: View {
 
     var body: some View {
         Form {
-            Picker("Pizzasorte", selection: $variety) {
-                ForEach(PizzaCatalog.varieties, id: \.self) { Text($0).tag($0) }
-            }
-            if variety == "Beleger" { Text("Beim Beleger hier den Gesamtpreis der Margherita mit allen gewählten Zutaten eintragen.").font(.footnote) }
-            Toggle("Blech 40 × 60 cm", isOn: $tray)
-            if !tray {
-                Picker("Durchmesser", selection: $diameter) {
-                    ForEach(10...100, id: \.self) { Text("\($0) cm").tag($0) }
+            Section("Pizza") {
+                Picker("Pizzasorte", selection: $variety) {
+                    ForEach(PizzaCatalog.varieties, id: \.self) { Text($0).tag($0) }
+                }.pickerStyle(.navigationLink)
+                if variety == "Beleger" { Text("Beim Beleger hier den Gesamtpreis der Margherita mit allen gewählten Zutaten eintragen.").font(.footnote) }
+                Toggle("Blech 40 × 60 cm", isOn: $tray)
+                if !tray {
+                    Picker("Durchmesser", selection: $diameter) {
+                        ForEach(10...100, id: \.self) { Text("\($0) cm").tag($0) }
+                    }.pickerStyle(.navigationLink)
                 }
             }
-            Picker("Einzelpreis, Euro", selection: Binding(get: { cents / 100 }, set: { cents = $0 * 100 + cents % 100 })) {
-                ForEach(0...200, id: \.self) { Text("\($0) €").tag($0) }
+            Section("Einzelpreis") {
+                Picker("Einzelpreis, Euro", selection: Binding(get: { cents / 100 }, set: { cents = $0 * 100 + cents % 100 })) {
+                    ForEach(0...200, id: \.self) { Text("\($0) €").tag($0) }
+                }.pickerStyle(.navigationLink)
+                Picker("Einzelpreis, Cent", selection: Binding(get: { cents % 100 }, set: { cents = (cents / 100) * 100 + $0 })) {
+                    ForEach(0...99, id: \.self) { Text(String(format: "%02d ct", $0)).tag($0) }
+                }
+                Text("Einzelpreis: \(PizzaFormat.money(Double(cents) / 100))").font(.footnote)
             }
-            Picker("Einzelpreis, Cent", selection: Binding(get: { cents % 100 }, set: { cents = (cents / 100) * 100 + $0 })) {
-                ForEach(0...99, id: \.self) { Text(String(format: "%02d ct", $0)).tag($0) }
+            Section("Bestellung") {
+                Stepper("\(quantity) \(quantity == 1 ? "Pizza" : "Pizzen")", value: $quantity, in: 1...100)
+                Picker("Lieferkosten, Euro", selection: Binding(get: { delivery / 100 }, set: { delivery = $0 * 100 + delivery % 100 })) {
+                    ForEach(0...100, id: \.self) { Text("\($0) €").tag($0) }
+                }.pickerStyle(.navigationLink)
+                Picker("Lieferkosten, Cent", selection: Binding(get: { delivery % 100 }, set: { delivery = (delivery / 100) * 100 + $0 })) {
+                    ForEach(0...99, id: \.self) { Text(String(format: "%02d ct", $0)).tag($0) }
+                }
+                Text("Lieferkosten einmalig: \(PizzaFormat.money(Double(delivery) / 100))").font(.footnote)
             }
-            Stepper("\(quantity) \(quantity == 1 ? "Pizza" : "Pizzen")", value: $quantity, in: 1...100)
-            Picker("Lieferkosten, Euro", selection: Binding(get: { delivery / 100 }, set: { delivery = $0 * 100 + delivery % 100 })) {
-                ForEach(0...100, id: \.self) { Text("\($0) €").tag($0) }
-            }
-            Picker("Lieferkosten, Cent", selection: Binding(get: { delivery % 100 }, set: { delivery = (delivery / 100) * 100 + $0 })) {
-                ForEach(0...99, id: \.self) { Text(String(format: "%02d ct", $0)).tag($0) }
-            }
-            Text("Lieferkosten einmalig: \(PizzaFormat.money(Double(delivery) / 100))").font(.footnote)
-            Text("Einzelpreis: \(PizzaFormat.money(Double(cents) / 100))").font(.footnote)
         }.navigationTitle(name)
     }
 }

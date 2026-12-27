@@ -66,9 +66,13 @@ final class PizzaCoreTests: XCTestCase {
 
     func testRealMenuExamplesHaveNeutralNamesAndKnownSizes() throws {
         let offers = try PizzaExamples.makeOffers()
-        XCTAssertEqual(offers.count, 51)
-        XCTAssertEqual(Set(offers.map(\.shop)).count, 6)
-        XCTAssertTrue(offers.allSatisfy { $0.isExample && $0.exampleSnapshot == PizzaExamples.snapshotDate })
+        let legacy = offers.filter { $0.exampleSnapshot == PizzaExamples.snapshotDate }
+        let additions = offers.filter { $0.exampleSnapshot == PizzaExamples.researchedSnapshotDate }
+        XCTAssertEqual(legacy.count, 51)
+        XCTAssertEqual(Set(legacy.map(\.shop)).count, 6)
+        XCTAssertFalse(additions.isEmpty)
+        XCTAssertEqual(additions.count, PizzaExamples.researchedMenuRows.count)
+        XCTAssertTrue(offers.allSatisfy { $0.isExample && $0.exampleSnapshot != nil })
         XCTAssertTrue(offers.allSatisfy { $0.shop.hasPrefix("Beispiel Pizzeria ") && $0.eurosPerDM2.isFinite })
         XCTAssertTrue(offers.contains { $0.size.shape == .round && $0.size.widthCM == 24 })
         XCTAssertTrue(offers.contains { $0.size.shape == .round && $0.size.widthCM == 34 })
@@ -80,9 +84,9 @@ final class PizzaCoreTests: XCTestCase {
         let own = try PizzaOffer(variety: "Eigene Pizza", shop: "Mein Laden", size: PizzaSize(shape: .round, widthCM: 34), priceCents: 1250)
         let first = try PizzaExamples.replacingExamples(in: [own])
         let refreshed = try PizzaExamples.replacingExamples(in: first)
-        XCTAssertEqual(refreshed.count, 52)
+        XCTAssertEqual(refreshed.count, try PizzaExamples.makeOffers().count + 1)
         XCTAssertEqual(refreshed.first, own)
-        XCTAssertEqual(Set(refreshed.map(\.id)).count, 52)
+        XCTAssertEqual(Set(refreshed.map(\.id)).count, refreshed.count)
     }
 
     func testOlderSavedOffersStillLoadWithoutExampleSnapshot() throws {
@@ -120,6 +124,20 @@ final class PizzaCoreTests: XCTestCase {
         let chicken = refreshed.filter { $0.variety == PizzaCatalog.chicken }
         XCTAssertEqual(chicken.map(\.priceCents), [690, 950, 1350])
         XCTAssertEqual(chicken.map { $0.size.widthCM }, [28, 32, 40])
+    }
+
+    func testEveryPizzaArtworkHasMeasuredVisibleBounds() {
+        for variety in PizzaCatalog.varieties {
+            let bounds = PizzaCatalog.artworkBounds(for: variety)
+            XCTAssertNotEqual(bounds, .full, variety)
+            XCTAssertGreaterThan(bounds.width, 0, variety)
+            XCTAssertGreaterThan(bounds.height, 0, variety)
+            XCTAssertGreaterThanOrEqual(bounds.minX, 0, variety)
+            XCTAssertGreaterThanOrEqual(bounds.minY, 0, variety)
+            XCTAssertLessThanOrEqual(bounds.minX + bounds.width, bounds.sourceSize, variety)
+            XCTAssertLessThanOrEqual(bounds.minY + bounds.height, bounds.sourceSize, variety)
+        }
+        XCTAssertEqual(PizzaCatalog.artworkBounds(for: "Unbekannte Sorte"), .full)
     }
 
 }

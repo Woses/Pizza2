@@ -1,6 +1,8 @@
 import {ingredientGlyphSVG} from './ingredient-art.mjs';
+import {startLayout} from './layout.mjs';
 import {Library, area, unitPrice, sizeLabel, rank, cents, dimension, money, number, unit, escapeHTML as esc, validateOffer, validateOffers, decodeBackup, encodeBackup, importPlan, replaceExamples, order, validateRecipe, recipeTotal, recipeSummary, MAX_BYTES, ingredientFold, ingredientKey, nameSuggestions, matchPizzaName, selectRecipeIngredients, applyRecipePreset, ingredientGroup} from './core.mjs';
 const $ = id => document.getElementById(id);
+const layout = startLayout(window);
 const storage = {getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)};
 let library = new Library(storage);
 let catalog = {diameters:[24,26,28,30,32,34,40,48],varieties:['Margherita','Salami'],artwork:{},examples:[],snapshotDate:'',builderPresets:[],builderSnapshot:''};
@@ -10,7 +12,21 @@ catch { catalogError = 'Die Beispieldaten konnten nicht geladen werden. Eigene A
 const state = {query:'',variety:'',shop:'',favorites:false,scope:'all',maximum:null,sort:'unitPrice',selected:[]};
 let modalState = null, toastTimer;
 try { const theme = storage.getItem('pizza2.web.theme'); if (['light','dark'].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}
-const image = variety => `./assets/${Object.hasOwn(catalog.artwork,variety) ? catalog.artwork[variety] : 'PizzaLogo'}.png`;
+const artworkBounds = {
+  PizzaChicken:[27,27,264,267], PizzaDiavola:[23,23,271,273], PizzaFruttiDiMare:[27,25,265,269],
+  PizzaFunghi:[21,22,276,278], PizzaHawaii:[30,31,258,258], PizzaMargherita:[28,27,260,264],
+  PizzaNapoli:[26,26,267,269], PizzaProsciutto:[31,29,255,259], PizzaQuattroFormaggi:[30,30,258,261],
+  PizzaQuattroStagioni:[26,24,267,272], PizzaSalami:[21,20,276,277], PizzaSpinaci:[28,28,261,265],
+  PizzaSucuk:[21,21,277,279], PizzaTonno:[31,31,256,260], PizzaVegetariana:[26,24,266,271],
+  PizzaCipolla:[26,27,265,265], PizzaTonnoECipolla:[26,27,265,265]
+};
+const artworkAsset = variety => Object.hasOwn(catalog.artwork,variety) ? catalog.artwork[variety] : 'PizzaLogo';
+const artworkThumbnail = content => `<span class="pizza-thumbnail" aria-hidden="true">${content}</span>`;
+function artworkImage(variety) {
+  const asset=artworkAsset(variety),bounds=artworkBounds[asset];
+  const style=bounds?`left:${-bounds[0]/bounds[2]*100}%;top:${-bounds[1]/bounds[3]*100}%;width:${320/bounds[2]*100}%;height:${320/bounds[3]*100}%`:'left:0;top:0;width:100%;height:100%';
+  return `<img class="pizza-art" src="./assets/${asset}.png" loading="lazy" alt="" style="${style}">`;
+}
 const sauceColor=rgb=>`rgb(${rgb.map(c=>Math.round(c*255)).join(',')})`;
 function sauceSVG(key){
   const style=catalog.sauceStyles[key],points=catalog.sauceDrizzle;
@@ -30,7 +46,7 @@ function recipeArtwork(selected) {
   const count=names.length?Math.max(8,Math.min(50,names.length)):0;
   return `<span class="pizza-composition" aria-hidden="true"><span class="pizza-cheese"></span>${[0,45,90,135].map(d=>`<span class="pizza-cut" style="transform:rotate(${d}deg)"></span>`).join('')}${Array.from({length:count},(_,i)=>{const a=i*2.3999632297,r=i%3===0?17:32;return `<span class="pizza-topping" style="left:${50+Math.cos(a)*r}%;top:${50+Math.sin(a)*r}%;transform:translate(-50%,-50%) rotate(${i%5*16-24}deg)">${ingredientSymbol(names[i%names.length])}</span>`;}).join('')}${sauces.map((s,i)=>`<span class="pizza-sauce" style="transform:rotate(${i*13-5}deg)">${sauceSVG(ingredientKey(s))}</span>`).join('')}</span>`;
 }
-const offerArtwork = (o,size=72) => o.recipe?`<span class="recipe-thumbnail" style="width:${size}px;height:${size}px">${recipeArtwork(o.recipe.toppings.map(t=>t.name))}</span>`:`<img src="${image(o.variety)}" loading="lazy" width="${size}" height="${size}" alt="">`;
+const offerArtwork = o => artworkThumbnail(o.recipe?recipeArtwork(o.recipe.toppings.map(t=>t.name)):artworkImage(o.variety));
 const badge = o => (o.recipe?'<p class="badge builder-badge">BELEGER · SELBST ZUSAMMENGESTELLT</p>':'') + (o.isExample ? `<p class="badge">BEISPIEL · ${o.exampleSnapshot ? 'ABRUF '+esc(o.exampleSnapshot) : 'EIGENE WERTE'}</p>` : '<p class="badge">EIGENES ANGEBOT</p>');
 const options = (values, placeholder) => `<option value="">${placeholder}</option>` + values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
 function notify(message, error=false) {
@@ -82,6 +98,7 @@ function renderBar() {
   const selected=state.selected.length;
   $('selection-bar').hidden=!selected&&!library.undo;
   $('selection-bar').innerHTML=`<div class="bar-inner">${library.undo?'<button data-action="undo" class="quiet">↶ Letzte Listenänderung rückgängig</button>':''}${selected?`<span>${selected} von 2 gewählt</span><button class="primary" data-action="compare" ${selected!==2?'disabled':''}>Direktvergleich öffnen</button><button class="quiet" data-action="clear-selection">Auswahl leeren</button>`:''}</div>`;
+  if (typeof layout?.update === 'function') layout.update();
 }
 function resetFilters() {
   Object.assign(state,{query:'',variety:'',shop:'',favorites:false,scope:'all',maximum:null,sort:'unitPrice'});
@@ -96,10 +113,15 @@ function openModal(title,html,view) {
   close.setAttribute('aria-label',comparison?'Zur Angebotsübersicht':'Fenster schließen');
   if (!$('modal').open) $('modal').showModal();
   $('modal').scrollTop=0;
+  syncActionState();
 }
-function closeModal() { $('modal').close(); modalState=null; }
+function closeModal() { $('modal').close(); modalState=null; syncActionState(); }
+function syncActionState(){
+  $('open-data').setAttribute('aria-expanded',String(modalState?.type==='data'));
+  $('new-offer').setAttribute('aria-expanded',String(modalState?.type==='editor'));
+}
 $('close-dialog').addEventListener('click',closeModal);
-$('modal').addEventListener('close',()=>{modalState=null;});
+$('modal').addEventListener('close',()=>{modalState=null;syncActionState();});
 const infoButton = topic => `<button type="button" class="editor-info-button" data-action="editor-info" data-value="${topic}" aria-label="Information zu ${esc(catalog.editorHelp?.[topic]?.title??'diesem Feld')}"><span aria-hidden="true">ⓘ</span></button>`;
 const infoHeading = (title,topic) => `<span class="info-heading"><span>${title}</span>${infoButton(topic)}</span>`;
 function openEditorInfo(topic){
@@ -116,9 +138,18 @@ function openEditor(offer=null,asTemplate=false,startBuilder=false) {
   const common=catalog.suggestedToppings??[];
   for(const name of common)if(!drafts.some(t=>t.name===name))drafts.push({name,price:'',included:false});
   const base=offer?.recipe?.basePriceCents??offer?.priceCents;
-  openModal(original?'Angebot bearbeiten':'Neues Angebot',`<form id="offer-form" novalidate><fieldset><legend>${infoHeading('1 · Sorte und Geschäft','overview')}</legend><div id="editor-art" class="form-pizza"></div><label class="toggle"><input id="edit-builder" type="checkbox" ${startBuilder||offer?.recipe||offer?.variety==='Beleger'?'checked':''}>Als Beleger zusammenstellen</label><div class="form-grid"><div class="full-width field-with-info"><span class="info-heading"><label for="edit-variety" id="variety-title">Pizzasorte</label>${infoButton('name')}</span><input id="edit-variety" name="variety" list="pizza-varieties" value="${esc(startBuilder||offer?.variety==='Beleger'?'':offer?.variety??'Margherita')}" required autocomplete="off"><datalist id="pizza-varieties">${catalog.varieties.map(v=>`<option value="${esc(v)}"></option>`).join('')}</datalist></div><div id="name-suggestions" class="full-width" hidden></div><div class="full-width field-with-info"><span class="info-heading"><label for="edit-shop">Geschäft</label>${infoButton('shop')}</span><input id="edit-shop" name="shop" value="${esc(asTemplate?'':offer?.shop??'')}" required autocomplete="organization" placeholder="Name des Geschäfts"></div></div><div id="builder-presets" hidden><span class="info-heading"><label for="builder-source">Preisvorlage</label>${infoButton('preset')}</span><select id="builder-source"><option value="">Eigene Preise</option>${(catalog.builderPresets??[]).map(p=>`<option value="${esc(p.id)}">${esc(p.shop)} · ${esc(sizeLabel(p.size))}</option>`).join('')}</select></div></fieldset><fieldset><legend>${infoHeading('2 · Größe in Zentimetern','size')}</legend><label>Form<select id="edit-shape"><option value="round">Rund</option><option value="rectangle">Blech</option></select></label><div id="presets" class="presets"></div><div class="form-grid"><label><span id="width-title">Durchmesser (cm)</span><input id="edit-width" type="text" inputmode="decimal" value="${offer?.size.widthCM??30}" required></label><label id="height-label" hidden>Länge (cm)<input id="edit-height" type="text" inputmode="decimal" value="${offer?.size.heightCM||60}"></label></div><p id="builder-size-note" class="field-error" hidden>Die Größe weicht von der Vorlage ab. Die Zuschläge werden nicht hochgerechnet. Bitte prüfe sie anhand deiner Karte.</p></fieldset><fieldset><legend>${infoHeading('<span id="price-heading">3 · Gesamtpreis und Ergebnis</span>','price')}</legend><label><span id="price-title">Gesamtpreis (€)</span><input id="edit-price" type="text" inputmode="decimal" value="${base!==undefined?(base/100).toFixed(2).replace('.',','):''}" placeholder="Zum Beispiel 9,90" required></label><div id="live-preview" class="live-preview" aria-live="polite"></div></fieldset><fieldset id="topping-section" hidden><legend>${infoHeading('4 · Beläge und Aufpreise','toppings')}</legend><div id="topping-list"></div><button type="button" data-action="add-topping">Eigene Zutat hinzufügen</button></fieldset>${original?.isExample?infoHeading('Beispielangebot','example'):''}<p id="editor-error" class="field-error" role="status"></p><div class="dialog-actions"><button type="button" data-action="close">Abbrechen</button><button id="save-offer" class="primary" type="submit">Speichern</button></div></form>`,{type:'editor',original,drafts,preset:null});
+  openModal(original?'Angebot bearbeiten':'Neues Angebot',`<form id="offer-form" novalidate><fieldset><legend>${infoHeading('1 · Sorte und Geschäft','overview')}</legend><div id="editor-art" class="form-pizza"></div><label class="toggle"><input id="edit-builder" type="checkbox" ${startBuilder||offer?.recipe||offer?.variety==='Beleger'?'checked':''}>Als Beleger zusammenstellen</label><div class="form-grid"><div class="full-width field-with-info"><span class="info-heading"><label for="edit-variety" id="variety-title">Pizzasorte</label>${infoButton('name')}</span><input id="edit-variety" name="variety" list="pizza-varieties" value="${esc(startBuilder||offer?.variety==='Beleger'?'':offer?.variety??'Margherita')}" required autocomplete="off"><datalist id="pizza-varieties">${catalog.varieties.map(v=>`<option value="${esc(v)}"></option>`).join('')}</datalist></div><div id="name-suggestions" class="full-width" hidden></div><label id="idea-picker" class="full-width" hidden>Beleger-Vorlage<select id="builder-idea"><option value="">Vorlage auswählen</option>${(catalog.nameSuggestions??[]).map(item=>`<option value="${esc(item.name)}">${esc(item.name)}</option>`).join('')}</select><span class="fine">Übernimmt nur Zutaten, keine Preise.</span></label><div class="full-width field-with-info"><span class="info-heading"><label for="edit-shop">Geschäft</label>${infoButton('shop')}</span><input id="edit-shop" name="shop" value="${esc(asTemplate?'':offer?.shop??'')}" required autocomplete="organization" placeholder="Name des Geschäfts"></div></div><div id="builder-presets" hidden><span class="info-heading"><label for="builder-source">Preisvorlage</label>${infoButton('preset')}</span><select id="builder-source"><option value="">Eigene Preise</option>${(catalog.builderPresets??[]).map(p=>`<option value="${esc(p.id)}">${esc(p.shop)} · ${esc(sizeLabel(p.size))}</option>`).join('')}</select></div></fieldset><fieldset><legend>${infoHeading('2 · Größe in Zentimetern','size')}</legend><label>Form<select id="edit-shape"><option value="round">Rund</option><option value="rectangle">Blech</option></select></label><div id="presets" class="presets"></div><div class="form-grid"><label><span id="width-title">Durchmesser (cm)</span><input id="edit-width" type="text" inputmode="decimal" value="${offer?.size.widthCM??30}" required></label><label id="height-label" hidden>Länge (cm)<input id="edit-height" type="text" inputmode="decimal" value="${offer?.size.heightCM||60}"></label></div><p id="builder-size-note" class="field-error" hidden>Die Größe weicht von der Vorlage ab. Die Zuschläge werden nicht hochgerechnet. Bitte prüfe sie anhand deiner Karte.</p></fieldset><fieldset><legend>${infoHeading('<span id="price-heading">3 · Gesamtpreis und Ergebnis</span>','price')}</legend><label><span id="price-title">Gesamtpreis (€)</span><input id="edit-price" type="text" inputmode="decimal" value="${base!==undefined?(base/100).toFixed(2).replace('.',','):''}" placeholder="Zum Beispiel 9,90" required></label><div id="live-preview" class="live-preview" aria-live="polite"></div></fieldset><fieldset id="topping-section" hidden><legend>${infoHeading('4 · Beläge und Aufpreise','toppings')}</legend><div id="topping-list"></div><button type="button" data-action="add-topping">Eigene Zutat hinzufügen</button></fieldset>${original?.isExample?infoHeading('Beispielangebot','example'):''}<p id="editor-error" class="field-error" role="status"></p><div class="dialog-actions"><button type="button" data-action="close">Abbrechen</button><button id="save-offer" class="primary" type="submit">Speichern</button></div></form>`,{type:'editor',original,drafts,preset:null});
   $('edit-shape').value=offer?.size.shape??'round';
   $('edit-variety').addEventListener('input',()=>{if(builderMode())applyNameMatch();updateEditor();});
+  $('builder-idea').addEventListener('change',()=>{
+    const idea=(catalog.nameSuggestions??[]).find(item=>item.name===$('builder-idea').value);
+    if(!idea)return;
+    $('edit-variety').value=idea.name;
+    modalState.drafts=selectRecipeIngredients(modalState.drafts,idea.ingredients);
+    $('builder-idea').value='';
+    renderToppings();
+    updateEditor();
+  });
   $('edit-builder').addEventListener('change',()=>{
     if(builderMode())applyNameMatch();
     else{try{$('edit-price').value=(recipeTotal(validateRecipe({basePriceCents:cents($('edit-price').value),toppings:modalState.drafts.filter(t=>t.included).map(t=>({name:t.name,priceCents:cents(t.price,true)}))}))/100).toFixed(2).replace('.',',');}catch{}modalState.preset=null;$('builder-source').value='';}
@@ -135,13 +166,13 @@ function openEditor(offer=null,asTemplate=false,startBuilder=false) {
 }
 function builderMode(){return $('edit-builder').checked;}
 function editorSuggestions(){return nameSuggestions(catalog.nameSuggestions??[],library.offers);}
-function applyNameMatch(){const match=matchPizzaName($('edit-variety').value,editorSuggestions());if(match&&match.hasRecipe!==false){modalState.drafts=selectRecipeIngredients(modalState.drafts,match.ingredients);renderToppings();}}
+function applyNameMatch(){const match=matchPizzaName($('edit-variety').value,editorSuggestions());if(match&&match.hasRecipe!==false&&!modalState.drafts.some(t=>t.included)){modalState.drafts=selectRecipeIngredients(modalState.drafts,match.ingredients);renderToppings();}}
 function renderNameSuggestions(){
   const builder=builderMode(),q=ingredientFold($('edit-variety').value),items=editorSuggestions();$('name-suggestions').hidden=!builder;
   $('variety-title').textContent=builder?'Name deiner Pizza':'Pizzasorte';
   if(!builder)return;
   const match=matchPizzaName(q,items),count=library.offers.filter(o=>ingredientFold(o.variety)===ingredientFold(match?.name??q)).length;
-  $('name-suggestions').innerHTML=`<div class="recipe-suggestions">${items.filter(s=>q&&ingredientFold(s.name).includes(q)).slice(0,3).map(s=>`<button type="button" data-action="recipe-name" data-value="${esc(s.name)}"><strong>${esc(s.name)}</strong><span>${esc(s.hasRecipe===false?'Beläge selbst auswählen':s.ingredients.join(', ')||'Margherita-Basis')}</span></button>`).join('')}</div>${match?`<p class="fine">${match.hasRecipe===false?'Name erkannt · Beläge selbst auswählen':`✓ Zutaten ausgewählt · ${count} passende Angebote`}</p>`:''}`;
+  $('name-suggestions').innerHTML=`<div class="recipe-suggestions">${items.filter(s=>q&&ingredientFold(s.name).includes(q)).slice(0,3).map(s=>`<button type="button" data-action="recipe-name" data-value="${esc(s.name)}"><strong>${esc(s.name)}</strong><span>${esc(s.hasRecipe===false?'Beläge selbst auswählen':s.ingredients.join(', ')||'Margherita-Basis')}</span></button>`).join('')}</div>${match?`<p class="fine">${match.hasRecipe===false?'Name erkannt · Beläge selbst auswählen':`Rezeptvorschlag · ${count} passende Angebote`}</p>`:''}`;
 }
 function renderToppings(){
   $('topping-list').innerHTML=(catalog.ingredientGroups??[]).map(group=>{
@@ -163,10 +194,10 @@ function readEditor() {
 }
 function updateEditor() {
   const round=$('edit-shape').value==='round',builder=builderMode();$('height-label').hidden=round;$('width-title').textContent=round?'Durchmesser (cm)':'Breite (cm)';
-  $('builder-presets').hidden=!builder;$('topping-section').hidden=!builder;
+  $('builder-presets').hidden=!builder;$('topping-section').hidden=!builder;$('idea-picker').hidden=!builder;
   $('price-heading').textContent=builder?'3 · Margherita-Basis und Gesamtpreis':'3 · Gesamtpreis und Ergebnis';$('price-title').textContent=builder?'Preis der Margherita-Basis (€)':'Gesamtpreis (€)';
   const preset=modalState.preset;$('builder-size-note').hidden=!builder||!preset||(round&&Number($('edit-width').value.replace(',','.'))===preset.size.widthCM);
-  $('editor-art').innerHTML=builder?recipeArtwork(modalState.drafts.filter(t=>t.included).map(t=>t.name)):`<img src="${image($('edit-variety').value.trim())}" alt="" width="100" height="100">`;
+  $('editor-art').innerHTML=artworkThumbnail(builder?recipeArtwork(modalState.drafts.filter(t=>t.included).map(t=>t.name)):artworkImage($('edit-variety').value.trim()));
   renderNameSuggestions();
   $('presets').innerHTML=round?catalog.diameters.map(d=>`<button type="button" data-action="diameter" data-value="${d}" aria-pressed="${Number($('edit-width').value.replace(',','.'))===d}">${Number($('edit-width').value.replace(',','.'))===d?'✓ ':''}${d} cm</button>`).join(''):'<button type="button" data-action="tray" data-value="33,46">33 × 46 cm</button><button type="button" data-action="tray" data-value="40,60">40 × 60 cm</button>';
   try {const draft=readEditor();$('live-preview').innerHTML=`${draft.recipe?`<p>Basis + gewählte Beläge: ${esc(money(draft.priceCents))}</p><p class="fine">${esc(recipeSummary(draft.recipe))}</p>`:''}<p>Fläche: ${number(area(draft.size))} dm²</p><strong>${esc(unit(draft.priceCents/100/area(draft.size)))}</strong>`;$('save-offer').disabled=!$('edit-shop').value.trim()||!$('edit-variety').value.trim();$('editor-error').textContent=$('save-offer').disabled?'Zum Speichern fehlen noch Sorte oder Geschäft.':'';}
@@ -175,12 +206,10 @@ function updateEditor() {
 function saveEditor(event) {
   event.preventDefault();
   try {
-    const original=modalState.original,draft=readEditor(),preset=modalState.preset,current=original?library.offers.find(o=>o.id===original.id):null;
+    const original=modalState.original,draft=readEditor(),current=original?library.offers.find(o=>o.id===original.id):null;
     if(original&&JSON.stringify(current)!==JSON.stringify(original))throw Error('Dieses Angebot wurde in einem anderen Fenster geändert. Bitte öffne es erneut oder verwende eine neue Vorlage.');
-    const sourced=!!draft.recipe&&preset?.shop===$('edit-shop').value;
-    const unchanged=sourced&&draft.size.shape===preset.size.shape&&draft.size.widthCM===preset.size.widthCM&&draft.size.heightCM===preset.size.heightCM&&draft.recipe.basePriceCents===preset.basePriceCents&&draft.recipe.toppings.every(t=>preset.toppings.some(p=>p.name===t.name&&p.priceCents===t.priceCents));
-    let offer=validateOffer({...draft,id:original?.id??crypto.randomUUID(),variety:(builderMode()?matchPizzaName($('edit-variety').value,editorSuggestions())?.name:null)??$('edit-variety').value,shop:$('edit-shop').value,isExample:original?.isExample===true||sourced,isFavorite:original?.isFavorite??false,exampleSnapshot:unchanged?catalog.builderSnapshot:null});
-    if(original&&offer.variety===original.variety&&offer.shop===original.shop&&JSON.stringify(offer.size)===JSON.stringify(original.size)&&offer.priceCents===original.priceCents&&JSON.stringify(offer.recipe)===JSON.stringify(original.recipe))offer={...offer,exampleSnapshot:original.exampleSnapshot};
+    let offer=validateOffer({...draft,id:original?.id??crypto.randomUUID(),variety:(builderMode()?matchPizzaName($('edit-variety').value,editorSuggestions())?.name:null)??$('edit-variety').value,shop:$('edit-shop').value,isExample:original?.isExample===true&&!draft.recipe,isFavorite:original?.isFavorite??false,exampleSnapshot:null});
+    if(original&&offer.variety===original.variety&&offer.shop===original.shop&&JSON.stringify(offer.size)===JSON.stringify(original.size)&&offer.priceCents===original.priceCents&&JSON.stringify(offer.recipe)===JSON.stringify(original.recipe))offer=original;
     const updated=library.offers.some(o=>o.id===offer.id)?library.offers.map(o=>o.id===offer.id?offer:o):[...library.offers,offer];
     if(change(updated))closeModal();
   }catch(error){$('editor-error').textContent=error.message;}
@@ -216,7 +245,7 @@ function openMath() {
 function openComparison() {
   const chosen=state.selected.map(id=>library.offers.find(o=>o.id===id)).filter(Boolean);if(chosen.length!==2)return;
   const reference=Math.max(...chosen.flatMap(o=>[o.size.widthCM,o.size.heightCM]));
-  openModal('Direktvergleich',`<p class="muted">Pro Bestellung kannst du mehrere Pizzen derselben Größe und einmalige Lieferkosten einrechnen. Die gespeicherten Angebote bleiben unverändert.</p><div class="comparison-grid" style="margin-top:20px">${chosen.map((o,i)=>`<section class="order-card"><div class="offer-head">${offerArtwork(o,60)}<h3>Bestellung ${i?'B':'A'}</h3></div><h3>${esc(o.variety)}</h3><p class="muted">${esc(o.shop)}</p>${o.recipe?`<p class="fine">${esc(recipeSummary(o.recipe))}</p>`:''}${badge(o)}<p>${esc(sizeLabel(o.size))} · ${esc(money(o.priceCents))} pro Stück</p><label>Stückzahl<input id="quantity-${i}" type="number" min="1" max="100" inputmode="numeric" value="1"></label><label>Lieferkosten einmalig (€)<input id="delivery-${i}" type="text" inputmode="decimal" value="0"></label><div id="order-result-${i}"></div></section>`).join('')}</div><p id="compare-result" class="compare-result" aria-live="polite"></p><section class="size-visual"><h3>Größen im selben Maßstab</h3><div class="outlines">${chosen.map((o,i)=>`<div><div class="outline-holder"><div class="outline ${o.size.shape}" style="width:${o.size.widthCM/reference*100}px;height:${(o.size.shape==='round'?o.size.widthCM:o.size.heightCM)/reference*100}px" aria-hidden="true"></div></div><p class="fine">${i?'B':'A'}: ${esc(sizeLabel(o.size))}</p></div>`).join('')}</div><p class="fine">Die Umrisse zeigen jeweils eine Pizza, unabhängig von der bestellten Stückzahl. Eine doppelt so breite runde Pizza hat die vierfache Fläche.</p></section><p class="formula">Gesamtfläche = Stückzahl × Fläche einer Pizza<br>Gesamtpreis = Stückzahl × Einzelpreis + Lieferkosten<br>Flächenpreis = Gesamtpreis ÷ Gesamtfläche</p><p class="fine">Belag, Dicke, Rand, Geschmack, Rabatte und Mindestbestellwert sind nicht berücksichtigt.${chosen[0].variety!==chosen[1].variety?' Du vergleichst verschiedene Sorten.':''}</p><div class="dialog-actions"><button id="share-comparison">Vergleich teilen</button><button data-action="close">Zur Übersicht</button></div><textarea id="share-fallback" aria-label="Vergleichstext zum Kopieren" hidden readonly rows="8"></textarea>`,{type:'comparison',chosen,summary:''});
+  openModal('Direktvergleich',`<p class="muted">Pro Bestellung kannst du mehrere Pizzen derselben Größe und einmalige Lieferkosten einrechnen. Die gespeicherten Angebote bleiben unverändert.</p><div class="comparison-grid" style="margin-top:20px">${chosen.map((o,i)=>`<section class="order-card"><div class="offer-head">${offerArtwork(o)}<h3>Bestellung ${i?'B':'A'}</h3></div><h3>${esc(o.variety)}</h3><p class="muted">${esc(o.shop)}</p>${o.recipe?`<p class="fine">${esc(recipeSummary(o.recipe))}</p>`:''}${badge(o)}<p>${esc(sizeLabel(o.size))} · ${esc(money(o.priceCents))} pro Stück</p><label>Stückzahl<input id="quantity-${i}" type="number" min="1" max="100" inputmode="numeric" value="1"></label><label>Lieferkosten einmalig (€)<input id="delivery-${i}" type="text" inputmode="decimal" value="0"></label><div id="order-result-${i}"></div></section>`).join('')}</div><p id="compare-result" class="compare-result" aria-live="polite"></p><section class="size-visual"><h3>Größen im selben Maßstab</h3><div class="outlines">${chosen.map((o,i)=>`<div><div class="outline-holder"><div class="outline ${o.size.shape}" style="width:${o.size.widthCM/reference*100}px;height:${(o.size.shape==='round'?o.size.widthCM:o.size.heightCM)/reference*100}px" aria-hidden="true"></div></div><p class="fine">${i?'B':'A'}: ${esc(sizeLabel(o.size))}</p></div>`).join('')}</div><p class="fine">Die Umrisse zeigen jeweils eine Pizza, unabhängig von der bestellten Stückzahl. Eine doppelt so breite runde Pizza hat die vierfache Fläche.</p></section><p class="formula">Gesamtfläche = Stückzahl × Fläche einer Pizza<br>Gesamtpreis = Stückzahl × Einzelpreis + Lieferkosten<br>Flächenpreis = Gesamtpreis ÷ Gesamtfläche</p><p class="fine">Belag, Dicke, Rand, Geschmack, Rabatte und Mindestbestellwert sind nicht berücksichtigt.${chosen[0].variety!==chosen[1].variety?' Du vergleichst verschiedene Sorten.':''}</p><div class="dialog-actions"><button id="share-comparison">Vergleich teilen</button><button data-action="close">Zur Übersicht</button></div><textarea id="share-fallback" aria-label="Vergleichstext zum Kopieren" hidden readonly rows="8"></textarea>`,{type:'comparison',chosen,summary:''});
   for(const i of [0,1]) for(const prefix of ['quantity','delivery']) $(prefix+'-'+i).addEventListener('input',updateComparison);
   $('share-comparison').addEventListener('click',async()=>{
     const text=modalState.summary;

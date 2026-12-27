@@ -50,7 +50,15 @@ Eine Pizza mit 30 cm Durchmesser hat etwa 7,07 dm². Bei 9 € ergibt das **1,27
 
 Die mitgelieferten Menübeispiele haben neutrale Geschäftsnamen und ein Abrufdatum. Sie sind keine Live-Angebote. Beleger-Kombinationen werden aus Basispreis und ausgewählten Zuschlägen berechnet; sie sind keine unveränderten Menüartikel. Alle Quellen und Grenzen stehen in [EXAMPLE_SOURCES.md](EXAMPLE_SOURCES.md).
 
-Belagmenge, Dicke, Rand, Geschmack und Qualität werden nicht bewertet. Mindestbestellwert, Rabatte und gemischte Warenkörbe sind nicht enthalten. Die Watch hat einen eigenständigen Schnellvergleich; beim Beleger wird dort der vollständige Preis einschließlich Zutaten eingetragen.
+Belagmenge, Dicke, Rand, Geschmack und Qualität werden nicht bewertet. Mindestbestellwert, Rabatte und gemischte Warenkörbe sind nicht enthalten. Die Watch hat einen eigenständigen Schnellvergleich ohne privaten Sync; beim Beleger wird dort der vollständige Preis einschließlich Zutaten eingetragen.
+
+### Öffentliche Preise (Apple-Apps)
+
+**Daten & Hilfe → Öffentliche Preise** auf iPhone/iPad und Mac, bzw. **Öffentlicher Katalog** auf der Watch. Der getrennte Katalog liest eine Textdatei von GitHub und zeigt offline die letzte gültige Kopie. Preise aus zeitlich begrenzten Angeboten werden nach Ablauf ausgeblendet. Auf iPhone/iPad und Mac kannst du einen öffentlichen Vorschlag gezielt als JSON exportieren und ihn selbst auf GitHub einreichen. [Katalog und Redaktionsregeln](catalog/README.md).
+
+Der Beleger bietet **71 Rezeptideen**. Die Rezeptauswahl übernimmt nur Zutaten; Grundpreis und Aufpreise bleiben getrennte Eingaben.
+
+Katalog, Direktvergleich und Hilfe sind normale SwiftUI-Navigationsziele mit System-Zurück. Auf iOS kommt die systemeigene Randgeste als zusätzlicher Rückweg hinzu. Im Direktvergleich bleibt „Zur Übersicht“ sichtbar; in Daten & Hilfe und der Rechnung gibt es weiterhin „Fertig“. Der Angebotseditor bleibt ein modales Formular und schützt ungespeicherte Eingaben vor versehentlichem Schließen. Die Watch gliedert den Schnellvergleich in Ergebnis, Pizzen und Katalog; ihre Eingaben bleiben lokal.
 
 ## 💡 Wie die Idee entstanden ist
 
@@ -88,3 +96,53 @@ Sichere wichtige Listen zusätzlich als Datei. Das Löschen von Browserdaten, ei
 - [Logo und Illustrationen](Branding/README.md)
 
 Das Repository heißt technisch `Pizza2`, die App **Pizza²**.
+
+## 📱 Direkte Aktionen, responsive Navigation und Liquid Glass
+
+In der nativen SwiftUI-App sind die beiden vorhandenen Angebotsfunktionen jetzt direkt in der globalen Bedienleiste sichtbar und mit einem Tipp auswählbar: **Angebot hinzufügen** bleibt als gefüllte Tomaten-Hauptaktion visuell führend, **Beleger zusammenstellen** ist eine klare Sekundäraktion und **Daten & Hilfe** bleibt erhalten. Das bisherige Zwischenmenü entfällt; Labels, Ziele, Editor-Zustände, `⌘N` und die bisherigen Accessibility-IDs bleiben erhalten (`addOffer`; neu `assembleBuilder`; weiterhin `dataHelp`). Es wurden keine Tabs oder zusätzlichen Hauptbereiche eingeführt. Das Web behält seine bestehende Aktionsanordnung und Gewichtung.
+
+Die Aktionsleiste ist genau einmal vorhanden und wechselt ihre Position: **unten** auf schmalen oder zu kurzen Flächen (z. B. 320 × 640, 390 × 844, 768 × 339), **rechts** auf breiten, niedrigen Flächen (768 × 500, 768 × 340) sowie bei zwei nutzbaren Segmenten (Inhalt links, Navigation rechts, Scharnier frei). Die native Aktionsleiste passt sich zusätzlich ohne Abhängigkeit von Liquid Glass an:
+
+- Standardbreite ab 680 pt: alle drei Aktionen mit vollständigen Labels nebeneinander; `ViewThatFits` fällt bei tatsächlich zu breitem Text auf die zweizeilige Anordnung zurück.
+- Schmale untere Leiste: „Angebot hinzufügen“ über die volle Breite, darunter „Beleger zusammenstellen“ neben einem 48-pt-Hilfssymbol. Beide Angebotsaktionen bleiben direkt sichtbar.
+- Sehr große Dynamic-Type-Stufen: auf ausreichend hohen Flächen drei vollständig beschriftete Aktionen untereinander, auf niedrigen Flächen die kompakte zweizeilige Anordnung; in der rechten Leiste bleiben die Aktionen scrollbar. Keine der beiden Angebotsaktionen wird durch ein Menü ersetzt.
+- Alle Aktionen haben mindestens 44 pt Touchfläche (die Angebotsaktionen 48 bis 60 pt), zugängliche Labels/Hinweise/Werte, sichtbaren Fokus und `⌘N` für „Angebot hinzufügen“. Die untere Aktionsreihe hält 16 pt Abstand zur Safe-Area-Kante, damit die abgerundeten iPhone-Ecken die Schaltflächen nicht anschneiden; der Abstand zwischen Aktionen bleibt einheitlich 8 pt.
+
+Der Inhaltsbereich bleibt als stabiler SwiftUI-Teilbaum in einem `ZStack` erhalten; nur sichere Einfügungen und die optionale rechte Leiste wechseln. Auswahl, Filter, Fokus, offene Sheets und die Scroll-View-Identität bleiben dadurch beim Wechsel zwischen unterer Leiste, rechter Leiste und Segmenten erhalten. Die Segmente werden exakt in `contentRegion` und `railRegion` positioniert, statt über das Scharnier zu laufen.
+
+Die Schwellen stehen zentral in `web/layout.mjs` (`LAYOUT_RULES`) und `Sources/PizzaCore/PizzaLayout.swift` (`PizzaLayoutRules`) und werden in `web/style.css` über `html[data-layout]` gespiegelt: Inhaltsmindestbreite 520 px (plus 2 × 24 px Innenabstand), Leistenbreite 168 px, Abstand 20 px, Leistenmindesthöhe 340 px. Die reine Mindestbreite aus diesen Werten ist 756 px; wirksam ist wegen `wideMinWidth` jedoch **768 px**: 767 × 500 fällt nach unten, 768 × 500 nutzt die rechte Leiste; 768 × 339 bleibt unten, 768 × 340 nutzt die Leiste. Segmentdaten werden nur optional gelesen (`window.viewportSegments` oder `window.getWindowSegments()`); ohne sie gilt die Einzelfläche. Getestet ist das in `web/tests/layout.test.mjs`, `Tests/PizzaCoreTests/PizzaLayoutTests.swift` und den neuen Aktionsleisten-Tests.
+
+### Liquid Glass und Fallback
+
+Unter iOS 26 und macOS 26 verwendet die Apple-App ausschließlich die nativen Liquid-Glass-APIs: `GlassEffectContainer` für die schwebenden Aktionsbuttons, `.buttonStyle(.glassProminent)` für „Angebot hinzufügen“, `.buttonStyle(.glass)` für die Sekundäraktionen und `.glassEffect(.regular.interactive(), in:)` für die schwebende Auswahl-/Vergleichsleiste. Inhaltskarten und Textflächen bleiben unverändert und erhalten keine Glasfläche; es gibt keine handgebaute Glasimitation. Bei „Transparenz reduzieren“ oder „Kontrast erhöhen“ sowie unter iOS 17 bis 25 und macOS 14/15 wird automatisch der opake Apple-Fallback aus `Surface`, `Canvas`, Rahmen und Schatten verwendet. Reduce Motion nutzt die Systemdarstellung; die App fügt keine eigenen Animationen hinzu. Die Mindestversionen bleiben iOS 17, macOS 14 und watchOS 10.
+
+### Apple-Quellen und iPhone-Duo-Einordnung
+
+Geprüft wurden die lokalen offiziellen Xcode-26.3-Dokumente (`SwiftUI-Implementing-Liquid-Glass-Design.md`) sowie die SwiftUI-/SwiftUICore-Interfaces des iOS-26.2-SDK. Die vom Auftrag genannten öffentlichen Apple-Seiten waren in der Ausführungsumgebung ohne Netzwerk nicht abrufbar; die Entscheidung stützt sich daher auf die lokal verfügbaren offiziellen Apple-Dokumente und die allgemeinen Apple-HIG-Grundsätze. Maßgeblich waren: [Layout](https://developer.apple.com/design/human-interface-guidelines/layout), [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons), [Menus](https://developer.apple.com/design/human-interface-guidelines/menus), [Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Apple Design Resources](https://developer.apple.com/design/resources/), [Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass) sowie die SwiftUI-Dokumentation zu [Button](https://developer.apple.com/documentation/swiftui/button), [Menu](https://developer.apple.com/documentation/swiftui/menu) und [ViewThatFits](https://developer.apple.com/documentation/swiftui/viewthatfits).
+
+In den verfügbaren offiziellen Quellen wurde **keine spezielle Apple-Dokumentation für ein „iPhone Duo“ oder faltbare Apple-Geräte und kein offizielles Duo-Designbeispiel** gefunden. Es gibt daher auch keinen Nachweis, dass eine bestimmte Komponente auf einem solchen Gerät tatsächlich verwendet wird. „Duo“ bezeichnet hier eine Layoutanforderung; die Umsetzung beruht ausschließlich auf allgemeinen Apple-HIG-Regeln, den SwiftUI-API-Dokumenten und den vorhandenen Layoutregeln. Die native Segment-/Faltenerkennung bleibt optional über `ComparisonView(segments:)`; eine Geräte-API dafür ist nicht angebunden.
+
+Start/Prüfung:
+
+```sh
+node --test web/tests/*.test.mjs
+node tools/build-web.mjs
+node tools/check-web-native.mjs          # braucht Swift (macOS oder Linux-Container)
+python3 -m http.server 8765 --directory build/web --bind 127.0.0.1
+# manuell: Entwicklertools/Response-Modus bei 320×640, 390×844, 844×390, 767×500, 768×500, 768×339, 768×340
+# native: swift test --disable-sandbox; Xcode-Simulator/Device: Hoch-/Querformat, Split View, 320/390 pt,
+# 768×340, Dynamic Type, hell/dunkel, Transparenz reduzieren, Kontrast erhöhen, Bewegung reduzieren
+```
+
+Zusätzlicher Browser-Regressionstest (optional, nicht Teil der macOS-CI): `tools/check-responsive-browser.mjs` prüft mit Playwright/Chromium und WebKit die sieben Viewports, genau eine `nav#app-actions`, keinen horizontalen Überlauf, Touch-Ziele, `aria-expanded`, Auswahl-/Scroll-Erhalt beim Layoutwechsel sowie die optionale Segment-API. Beispiel im offiziellen Playwright-Container:
+
+```sh
+docker run --rm -e PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+  -v "$PWD/build/web":/workspace/build/web:ro -v "$PWD/tools/check-responsive-browser.mjs":/check.mjs:ro \
+  -w /tmp mcr.microsoft.com/playwright:v1.55.0-jammy \
+  bash -lc 'mkdir -p pw && cd pw && npm init -y >/dev/null 2>&1 && npm install playwright@1.55.0 --no-audit --no-fund >/dev/null 2>&1 && cp /check.mjs ./check.mjs && WEB_ROOT=/workspace/build/web node check.mjs'
+```
+
+Linux-Swift: Das Paket baut und testet auch außerhalb von macOS (`swift:6.0`-Container; `swift run PizzaWebExport` erzeugt denselben `catalog.json`). Dafür sind bedingte `canImport`-Zweige in `PizzaLayout.swift`, `OfferStore.swift` und `WebExport/main.swift`; Apple-Plattformen nutzen weiterhin `CoreGraphics`, `Combine` und `CryptoKit`. Die SwiftPM-Tests decken auch das öffentliche Katalogformat ab; die Apple-Ziele werden separat in CI gebaut.
+
+Grenzen: Echte Faltgeräte-Segmente hängen vom Browser/System ab und wurden hier nicht auf Hardware geprüft; ein WebKit- oder Playwright-Lauf ist kein iPhone-Test. Die native Segment-/Faltenerkennung ist weiterhin nicht an eine Geräte-API angebunden (`ComparisonView(segments:)` ist optional). Automatisiert geprüft sind Layoutentscheidungen, direkte Aktionsverträge und Touchziele; den Zustandserhalt beim Layoutwechsel sichern die stabile `mainScroll`-Identität, der zentrale `@State`-Besitz sowie die außenliegenden Sheets und der `@FocusState`. Eine interaktive Sichtprüfung von Liquid Glass, Rotation, Split View, VoiceOver und sehr großen Systemschriftstufen auf Simulator und physischem iPhone steht in dieser Umgebung aus. Sichtbare Auswahl ist nicht nur Farbe (`aria-expanded`, Unterstreichung, Rahmen; native Labels/Werte), Ziele sind mindestens 44 × 44 CSS-Pixel/px, Safe Areas und Tastatur-Abstand werden über `env(safe-area-inset-*)` und `--keyboard-inset` berücksichtigt.

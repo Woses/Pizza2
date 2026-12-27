@@ -16,5 +16,7 @@ jobs:
         run: swift test
       - name: Compile native macOS app
         run: xcodebuild -project Pizza2.xcodeproj -scheme Pizza2-Mac -destination 'generic/platform=macOS' -derivedDataPath build/ci CODE_SIGNING_ALLOWED=NO build
+      - name: Compile standalone Watch app
+        run: xcodebuild -project Pizza2.xcodeproj -scheme Pizza2-Watch -destination 'generic/platform=watchOS' -derivedDataPath build/ci CODE_SIGNING_ALLOWED=NO build
       - name: Compile iPhone app with embedded Watch app
         run: xcodebuild -project Pizza2.xcodeproj -scheme Pizza2-iOS -destination 'generic/platform=iOS' -derivedDataPath build/ci CODE_SIGNING_ALLOWED=NO build

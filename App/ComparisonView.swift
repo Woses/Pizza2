@@ -13,6 +13,63 @@ enum PizzaTheme {
     static let onAccent = Color("OnAccent")
 }
 
+private enum PizzaActionButtonRole {
+    case primary, secondary, neutral, compactNeutral
+}
+
+private struct PizzaOpaqueButtonStyle: ButtonStyle {
+    let cornerRadius: CGFloat
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(PizzaTheme.ink)
+            .background(configuration.isPressed ? PizzaTheme.surface : PizzaTheme.canvas,
+                        in: RoundedRectangle(cornerRadius: cornerRadius))
+            .overlay(RoundedRectangle(cornerRadius: cornerRadius).strokeBorder(PizzaTheme.border))
+            .opacity(configuration.isPressed ? 0.86 : 1)
+    }
+}
+
+private struct PizzaActionButtonModifier: ViewModifier {
+    let role: PizzaActionButtonRole
+    let usesNativeGlass: Bool
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if #available(iOS 26.0, macOS 26.0, *), usesNativeGlass {
+            switch role {
+            case .primary:
+                content.buttonStyle(.glassProminent).tint(PizzaTheme.tomato)
+            case .secondary, .neutral, .compactNeutral:
+                content.buttonStyle(.glass)
+            }
+        } else {
+            switch role {
+            case .primary:
+                content.buttonStyle(.borderedProminent).tint(PizzaTheme.tomato)
+            case .compactNeutral:
+                content.buttonStyle(PizzaOpaqueButtonStyle(cornerRadius: 24))
+            case .secondary, .neutral:
+                content.buttonStyle(PizzaOpaqueButtonStyle(cornerRadius: 16))
+            }
+        }
+    }
+}
+
+private struct FloatingComparisonSurfaceModifier: ViewModifier {
+    let usesNativeGlass: Bool
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if #available(iOS 26.0, macOS 26.0, *), usesNativeGlass {
+            content.glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: 20))
+        } else {
+            content
+                .background(PizzaTheme.surface, in: RoundedRectangle(cornerRadius: 20))
+                .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(PizzaTheme.border))
+                .shadow(color: .black.opacity(0.08), radius: 12, x: 0, y: 4)
+        }
+    }
+}
+
 private struct OfferEditorRequest: Identifiable {
     let id = UUID()
     var offer: PizzaOffer? = nil
@@ -21,7 +78,13 @@ private struct OfferEditorRequest: Identifiable {
 }
 
 struct ComparisonView: View {
+    /// Optional platform-supplied fold/duo segments. Without them the viewport is used.
+    var segments: [CGRect] = []
     @EnvironmentObject private var store: OfferStore
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var colorSchemeContrast
+    @FocusState private var focusedAction: PizzaGlobalAction?
     @State private var variety = ""
     @State private var shop = ""
     @State private var editorRequest: OfferEditorRequest?
@@ -32,6 +95,7 @@ struct ComparisonView: View {
     @State private var scope: OfferScope = .all
     @State private var budget = ""
     @State private var showData = false
+    @State private var showPublicPrices = false
     @State private var showDirect = false
     @State private var selectedIDs: [UUID] = []
     @State private var sort: OfferSort = .unitPrice
@@ -48,40 +112,257 @@ struct ComparisonView: View {
     private var best: PizzaOffer? { ranked.min { $0.eurosPerDM2 < $1.eurosPerDM2 } }
     private var activeFilters: Int { [!variety.isEmpty, !shop.isEmpty, favoritesOnly, scope != .all, !budget.isEmpty].filter { $0 }.count }
 
+    private var usesLiquidGlass: Bool {
+        if #available(iOS 26.0, macOS 26.0, *) {
+            return !reduceTransparency && colorSchemeContrast != .increased
+        }
+        return false
+    }
+
     var body: some View {
-        NavigationStack {
-            mainScroll
-                .toolbar {
-                    ToolbarItem(placement: .automatic) {
-                        Button { showData = true } label: { Label("Daten & Hilfe", systemImage: "gearshape") }
-                            .accessibilityIdentifier("dataHelp")
+        GeometryReader { geometry in
+            let layout = PizzaLayoutEngine.decide(viewport: geometry.size, segments: segments)
+            let actionBar = PizzaActionBarEngine.decide(
+                placement: layout.placement,
+                availableWidth: layout.placement == .rail
+                    ? (layout.railRegion?.width ?? PizzaLayoutRules.railWidth)
+                    : layout.contentRegion.width,
+                availableHeight: layout.placement == .rail
+                    ? (layout.railRegion?.height ?? layout.height)
+                    : layout.contentRegion.height,
+                isAccessibilityTextSize: dynamicTypeSize.isAccessibilitySize)
+            NavigationStack {
+                actionPlacement(layout, actionBar: actionBar, viewport: geometry.size)
+                    .sheet(item: $editorRequest) { request in OfferEditor(offer: request.offer, asTemplate: request.asTemplate, initialVariety: request.initialVariety).environmentObject(store) }
+                    .navigationDestination(isPresented: $showMath) { CalculationView() }
+                    .navigationDestination(isPresented: $showData) { DataManagementView().environmentObject(store) }
+                    .navigationDestination(isPresented: $showDirect) { directDestination }
+                    .navigationDestination(isPresented: $showPublicPrices) {
+                        PublicCatalogView(privateOffers: store.offers)
                     }
-                    ToolbarItem(placement: .primaryAction) {
-                        Menu {
-                            Button("Angebot hinzufügen") { editorRequest = OfferEditorRequest() }.keyboardShortcut("n", modifiers: .command)
-                            Button("Beleger zusammenstellen") { editorRequest = OfferEditorRequest(initialVariety: "Beleger") }
-                        } label: { Label("Angebot hinzufügen", systemImage: "plus") }
+                    .alert("Das hat nicht geklappt", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
+                        Button("OK") { store.errorMessage = nil }
+                    } message: { Text(store.errorMessage ?? "") }
+                    .confirmationDialog("Angebot entfernen?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible) {
+                        Button("Entfernen", role: .destructive) { if let deleting { store.remove(deleting) }; deleting = nil }
+                        Button("Abbrechen", role: .cancel) { deleting = nil }
                     }
-                }
-                .sheet(item: $editorRequest) { request in OfferEditor(offer: request.offer, asTemplate: request.asTemplate, initialVariety: request.initialVariety).environmentObject(store) }
-                .sheet(isPresented: $showMath) { CalculationView() }
-                .sheet(isPresented: $showData) { DataManagementView().environmentObject(store) }
-                .sheet(isPresented: $showDirect) { directSheet }
-                .alert("Das hat nicht geklappt", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
-                    Button("OK") { store.errorMessage = nil }
-                } message: { Text(store.errorMessage ?? "") }
-                .confirmationDialog("Angebot entfernen?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible) {
-                    Button("Entfernen", role: .destructive) { if let deleting { store.remove(deleting) }; deleting = nil }
-                    Button("Abbrechen", role: .cancel) { deleting = nil }
-                }
-                .onChange(of: store.offers.map(\.id)) { _, ids in selectedIDs.removeAll { !ids.contains($0) } }
-                .onChange(of: varieties) { _, values in if !values.contains(variety) { variety = "" } }
-                .onChange(of: shops) { _, values in if !values.contains(shop) { shop = "" } }
+                    .onChange(of: store.offers.map(\.id)) { _, ids in selectedIDs.removeAll { !ids.contains($0) } }
+                    .onChange(of: varieties) { _, values in if !values.contains(variety) { variety = "" } }
+                    .onChange(of: shops) { _, values in if !values.contains(shop) { shop = "" } }
+            }
         }
     }
-    @ViewBuilder private var directSheet: some View {
+
+    private func actionPlacement(_ layout: PizzaLayoutDecision,
+                                 actionBar: PizzaActionBarDecision,
+                                 viewport: CGSize) -> some View {
+        ZStack(alignment: .topLeading) {
+            mainScroll
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    if layout.placement == .bottom {
+                        bottomActions(actionBar)
+                    }
+                }
+                .frame(width: layout.contentRegion.width, height: layout.contentRegion.height, alignment: .topLeading)
+                .offset(x: layout.contentRegion.x, y: layout.contentRegion.y)
+            if layout.placement == .rail, let rail = layout.railRegion {
+                railActions(actionBar)
+                    .padding(12)
+                    .frame(width: rail.width, height: rail.height, alignment: .topLeading)
+                    .background(PizzaTheme.canvas)
+                    .offset(x: rail.x, y: rail.y)
+            }
+        }
+        .frame(width: viewport.width, height: viewport.height, alignment: .topLeading)
+        .background(PizzaTheme.canvas)
+    }
+
+    private func railActions(_ decision: PizzaActionBarDecision) -> some View {
+        VStack(alignment: .leading, spacing: PizzaLayoutRules.actionSpacing) {
+            Text("Aktionen")
+                .font(.caption2.weight(.bold))
+                .textCase(.uppercase)
+                .tracking(0.08)
+                .foregroundStyle(PizzaTheme.muted)
+                .padding(.horizontal, 4)
+                .accessibilityHidden(true)
+            if dynamicTypeSize.isAccessibilitySize {
+                ScrollView {
+                    actionDock {
+                        verticalActionButtons
+                    }
+                }
+                .scrollIndicators(.hidden)
+            } else {
+                actionDock {
+                    verticalActionButtons
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("appActionsRail")
+    }
+
+    private func bottomActions(_ decision: PizzaActionBarDecision) -> some View {
+        actionDock {
+            switch decision.layout {
+            case .horizontal:
+                ViewThatFits(in: .horizontal) {
+                    horizontalActionRow
+                        .fixedSize(horizontal: true, vertical: false)
+                    stackedActionRows
+                }
+            case .stacked:
+                stackedActionRows
+            case .accessibleStack:
+                accessibleStackRows
+            case .rail:
+                horizontalActionRow
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 6)
+        .padding(.bottom, PizzaLayoutRules.bottomActionClearance)
+        .frame(maxWidth: .infinity)
+        .background {
+            if !usesLiquidGlass {
+                PizzaTheme.canvas
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("appActionsBottom")
+    }
+
+    @ViewBuilder private func actionDock<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        if #available(iOS 26.0, macOS 26.0, *), usesLiquidGlass {
+            GlassEffectContainer(spacing: PizzaLayoutRules.actionSpacing) {
+                content()
+            }
+        } else {
+            content()
+                .padding(PizzaLayoutRules.actionSpacing)
+                .background(PizzaTheme.surface, in: RoundedRectangle(cornerRadius: 24))
+                .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(PizzaTheme.border))
+                .shadow(color: .black.opacity(0.08), radius: 12, x: 0, y: 4)
+        }
+    }
+
+    private var horizontalActionRow: some View {
+        HStack(spacing: PizzaLayoutRules.actionSpacing) {
+            addOfferAction(vertical: false, fillsWidth: false)
+            assembleBuilderAction(vertical: false, fillsWidth: false)
+            dataHelpAction(vertical: false, compact: false, fillsWidth: false)
+        }
+    }
+
+    private var stackedActionRows: some View {
+        VStack(spacing: PizzaLayoutRules.actionSpacing) {
+            addOfferAction(vertical: false, fillsWidth: true)
+            HStack(spacing: PizzaLayoutRules.actionSpacing) {
+                assembleBuilderAction(vertical: false, fillsWidth: true)
+                dataHelpAction(vertical: false, compact: true, fillsWidth: false)
+            }
+        }
+    }
+
+    private var accessibleStackRows: some View {
+        VStack(spacing: PizzaLayoutRules.actionSpacing) {
+            addOfferAction(vertical: false, fillsWidth: true)
+            assembleBuilderAction(vertical: false, fillsWidth: true)
+            dataHelpAction(vertical: false, compact: false, fillsWidth: true)
+        }
+    }
+
+    private var verticalActionButtons: some View {
+        VStack(spacing: PizzaLayoutRules.actionSpacing) {
+            addOfferAction(vertical: true, fillsWidth: true)
+            assembleBuilderAction(vertical: true, fillsWidth: true)
+            dataHelpAction(vertical: true, compact: false, fillsWidth: true)
+        }
+    }
+
+    private func addOfferAction(vertical: Bool, fillsWidth: Bool) -> some View {
+        let action = PizzaGlobalAction.addOffer
+        return Button { editorRequest = OfferEditorRequest() } label: {
+            actionLabel(action, vertical: vertical, fillsWidth: fillsWidth)
+        }
+        .frame(maxWidth: fillsWidth ? .infinity : nil)
+        .modifier(PizzaActionButtonModifier(role: .primary, usesNativeGlass: usesLiquidGlass))
+        .keyboardShortcut("n", modifiers: .command)
+        .focused($focusedAction, equals: action)
+        .accessibilityLabel(action.title)
+        .accessibilityHint("Öffnet den Editor für ein neues Angebot.")
+        .accessibilityIdentifier(action.accessibilityIdentifier)
+    }
+
+    private func assembleBuilderAction(vertical: Bool, fillsWidth: Bool) -> some View {
+        let action = PizzaGlobalAction.assembleBuilder
+        return Button { editorRequest = OfferEditorRequest(initialVariety: "Beleger") } label: {
+            actionLabel(action, vertical: vertical, fillsWidth: fillsWidth)
+        }
+        .frame(maxWidth: fillsWidth ? .infinity : nil)
+        .modifier(PizzaActionButtonModifier(role: .secondary, usesNativeGlass: usesLiquidGlass))
+        .focused($focusedAction, equals: action)
+        .accessibilityLabel(action.title)
+        .accessibilityHint("Öffnet den Editor mit vorausgewählter Beleger-Zusammenstellung.")
+        .accessibilityIdentifier(action.accessibilityIdentifier)
+    }
+
+    private func dataHelpAction(vertical: Bool, compact: Bool, fillsWidth: Bool) -> some View {
+        let action = PizzaGlobalAction.dataHelp
+        return Menu {
+            Button("Öffentliche Preise", systemImage: "globe.europe.africa") { showPublicPrices = true }
+            Button("Daten & Hilfe", systemImage: "gearshape") { showData = true }
+        } label: {
+            actionLabel(action, vertical: vertical, fillsWidth: fillsWidth, compact: compact)
+        }
+        .frame(maxWidth: fillsWidth || vertical ? .infinity : nil)
+        .modifier(PizzaActionButtonModifier(role: compact ? .compactNeutral : .neutral, usesNativeGlass: usesLiquidGlass))
+        .focused($focusedAction, equals: action)
+        .accessibilityLabel("Preise, Daten und Hilfe")
+        .accessibilityIdentifier(action.accessibilityIdentifier)
+    }
+
+    @ViewBuilder private func actionLabel(_ action: PizzaGlobalAction, vertical: Bool, fillsWidth: Bool, compact: Bool = false) -> some View {
+        let foreground = action == .addOffer ? PizzaTheme.onAccent : PizzaTheme.ink
+        Group {
+            if compact {
+                Image(systemName: action.systemImage)
+                    .font(.title3.weight(.semibold))
+                    .frame(width: 48, height: 48)
+                    .contentShape(Rectangle())
+            } else if vertical {
+                VStack(spacing: 6) {
+                    Image(systemName: action.systemImage).font(.title3.weight(.semibold))
+                    Text(action.title)
+                        .font(.caption.weight(.semibold))
+                        .multilineTextAlignment(.center)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                        .minimumScaleFactor(0.85)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: 60)
+                .padding(.horizontal, 6)
+                .contentShape(Rectangle())
+            } else {
+                Label(action.title, systemImage: action.systemImage)
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                    .minimumScaleFactor(0.85)
+                    .frame(maxWidth: fillsWidth ? .infinity : nil,
+                           minHeight: fillsWidth ? 48 : PizzaLayoutRules.minimumTouchTarget)
+                    .padding(.horizontal, fillsWidth ? 8 : 2)
+                    .contentShape(Rectangle())
+            }
+        }
+        .foregroundStyle(foreground)
+    }
+
+    @ViewBuilder private var directDestination: some View {
         if selected.count == 2 {
-            DirectComparisonView(first: selected[0], second: selected[1], onClose: { showDirect = false })
+            DirectComparisonView(first: selected[0], second: selected[1])
         } else {
             VStack(spacing: 20) {
                 Text("Die gewählten Angebote sind nicht mehr vorhanden.")
@@ -147,13 +428,23 @@ struct ComparisonView: View {
                         VStack(spacing: 12) { selectionActions }
                     }
                 }
-            }.padding(16).frame(maxWidth: .infinity)
-                .background(PizzaTheme.surface)
-                .overlay(alignment: .top) { Divider() }
+            }
+            .padding(14)
+            .frame(maxWidth: 480)
+            .frame(maxWidth: .infinity)
+            .modifier(FloatingComparisonSurfaceModifier(usesNativeGlass: usesLiquidGlass))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 6)
+            .background {
+                if !usesLiquidGlass {
+                    PizzaTheme.canvas
+                }
+            }
         }
     }
     @ViewBuilder private var selectionActions: some View {
-        Text("\(selected.count) von 2 gewählt").font(.subheadline)
+        Text(selected.count == 1 ? "Noch 1 Angebot auswählen" : "2 Angebote ausgewählt")
+            .font(.subheadline)
         Button("Direktvergleich öffnen") { showDirect = true }
             .buttonStyle(.borderedProminent).foregroundStyle(PizzaTheme.onAccent).disabled(selected.count != 2)
         Button("Auswahl leeren") { selectedIDs = [] }.font(.caption)
@@ -185,7 +476,10 @@ struct ComparisonView: View {
                 .multilineTextAlignment(.center).foregroundStyle(PizzaTheme.muted).frame(maxWidth: 420)
             Button("Erstes Angebot hinzufügen") { editorRequest = OfferEditorRequest() }.buttonStyle(.borderedProminent).foregroundStyle(PizzaTheme.onAccent)
             Button("Beleger zusammenstellen") { editorRequest = OfferEditorRequest(initialVariety: "Beleger") }
-            Button("Mit öffentlichen Preisbeispielen ausprobieren") { store.addExamples() }
+            Button("Öffentliche Preise ansehen", systemImage: "globe.europe.africa") { showPublicPrices = true }
+            Button("Mit gespeicherten Beispielen ausprobieren") { store.addExamples() }
+            Text("Beispiele sind keine aktuellen Preise und bleiben als solche gekennzeichnet.")
+                .font(.footnote).foregroundStyle(PizzaTheme.muted)
         }
         .padding(20).frame(maxWidth: .infinity)
         .background(PizzaTheme.surface, in: RoundedRectangle(cornerRadius: 24))
@@ -265,7 +559,9 @@ struct ComparisonView: View {
             Label("Günstigster Flächenpreis in deiner Auswahl", systemImage: "checkmark.seal.fill")
                 .font(.subheadline.weight(.semibold))
             Text(PizzaFormat.unitPrice(offer.eurosPerDM2))
-                .font(.system(size: 36, weight: .bold, design: .rounded)).minimumScaleFactor(0.6).lineLimit(1)
+                .font(.system(.largeTitle, design: .rounded).bold())
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.6)
             Text("\(offer.variety) · \(offer.shop) · \(offer.size.label)")
             if let recipe = offer.recipe { Text("Beleger · selbst zusammengestellt").font(.caption.bold()); Text(recipe.summary).font(.subheadline) }
             Text("Gesamtpreis \(PizzaFormat.money(offer.priceEUR)) für \(PizzaFormat.number(offer.size.areaDM2, digits: 2)) dm²")
@@ -283,7 +579,7 @@ struct ComparisonView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
                 VStack(spacing: 4) {
-                    Group { if let recipe = offer.recipe { RecipePizzaView(ingredients: recipe.toppings.map(\.name)) } else { Image(PizzaCatalog.artwork(for: offer.variety)).resizable().scaledToFit() } }.frame(width: 64, height: 64).accessibilityHidden(true)
+                    Group { if let recipe = offer.recipe { RecipePizzaView(ingredients: recipe.toppings.map(\.name)) } else { PizzaArtworkView(variety: offer.variety, size: 64) } }.frame(width: 64, height: 64).accessibilityHidden(true)
                     Text(String(format: "%02d", rank)).font(.caption.monospaced().bold()).foregroundStyle(PizzaTheme.muted)
                 }
                 VStack(alignment: .leading, spacing: 4) {
@@ -298,7 +594,10 @@ struct ComparisonView: View {
                         .frame(minHeight: 32).contentShape(Rectangle())
                 }.buttonStyle(.bordered).frame(minHeight: 44)
                     .disabled(selectedIDs.count == 2 && !selectedIDs.contains(offer.id))
-                    .accessibilityHint("Wähle zwei Angebote für den Direktvergleich.")
+                    .accessibilityAddTraits(selectedIDs.contains(offer.id) ? .isSelected : [])
+                    .accessibilityHint(selectedIDs.contains(offer.id)
+                                       ? "Entfernt dieses Angebot aus dem Direktvergleich."
+                                       : "Fügt dieses Angebot zum Direktvergleich hinzu.")
                 Spacer()
                 Button { store.toggleFavorite(offer) } label: {
                     Image(systemName: offer.isFavorite ? "star.fill" : "star").font(.title3)
@@ -351,31 +650,27 @@ struct ComparisonView: View {
 
 struct CalculationView: View {
     @Environment(\.dismiss) private var dismiss
+
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    Text("Eine gemeinsame Größe: dm²").font(.title2.bold())
-                    Text("Ein Quadratdezimeter ist eine Fläche von 10 × 10 cm, also 100 cm².")
-                    Text("Der Durchmesser allein vergleicht keine Flächen. Pro cm² wären die Beträge oft nur etwa 0,01 oder 0,02 €. Mit zum Beispiel 1 bis 2 €/dm² lassen sich Unterschiede leichter einordnen. Außerdem steigen die Preise größerer Pizzen nicht immer im selben Verhältnis wie ihre Fläche. Genau deshalb gibt es diesen gemeinsamen Maßstab.")
-                    Group {
-                        Text("Runde Pizza").font(.headline)
-                        Text("Fläche in dm² = π × (Durchmesser in cm ÷ 2)² ÷ 100").monospaced()
-                        Text("Rechteckiges Blech").font(.headline)
-                        Text("Fläche in dm² = Breite in cm × Länge in cm ÷ 100").monospaced()
-                        Text("Dein Vergleichspreis").font(.headline)
-                        Text("€/dm² = Gesamtpreis in € ÷ Fläche in dm²").monospaced()
-                    }
-                    Text("Beispiel: Eine Pizza mit 30 cm Durchmesser hat etwa 7,07 dm². Bei 9 € ergibt das etwa 1,27 €/dm². Ein Blech mit 40 × 60 cm hat 24 dm².")
-                    Text("Für die Rangfolge rechnen wir mit ungerundeten Flächenpreisen. Die Anzeige wird auf zwei Nachkommastellen gerundet. Belag, Dicke, Rand, Lieferkosten und Qualität sind dabei nicht berücksichtigt.")
-                        .font(.footnote).foregroundStyle(PizzaTheme.muted)
-                }.padding(24)
-            }
-            .navigationTitle("Die Rechnung")
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() } } }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                Text("Eine gemeinsame Größe: dm²").font(.title2.bold())
+                Text("Ein Quadratdezimeter ist eine Fläche von 10 × 10 cm, also 100 cm².")
+                Text("Der Durchmesser allein vergleicht keine Flächen. Pro cm² wären die Beträge oft nur etwa 0,01 oder 0,02 €. Mit zum Beispiel 1 bis 2 €/dm² lassen sich Unterschiede leichter einordnen. Außerdem steigen die Preise größerer Pizzen nicht immer im selben Verhältnis wie ihre Fläche. Genau deshalb gibt es diesen gemeinsamen Maßstab.")
+                Group {
+                    Text("Runde Pizza").font(.headline)
+                    Text("Fläche in dm² = π × (Durchmesser in cm ÷ 2)² ÷ 100").monospaced()
+                    Text("Rechteckiges Blech").font(.headline)
+                    Text("Fläche in dm² = Breite in cm × Länge in cm ÷ 100").monospaced()
+                    Text("Dein Vergleichspreis").font(.headline)
+                    Text("€/dm² = Gesamtpreis in € ÷ Fläche in dm²").monospaced()
+                }
+                Text("Beispiel: Eine Pizza mit 30 cm Durchmesser hat etwa 7,07 dm². Bei 9 € ergibt das etwa 1,27 €/dm². Ein Blech mit 40 × 60 cm hat 24 dm².")
+                Text("Für die Rangfolge rechnen wir mit ungerundeten Flächenpreisen. Die Anzeige wird auf zwei Nachkommastellen gerundet. Belag, Dicke, Rand, Lieferkosten und Qualität sind dabei nicht berücksichtigt.")
+                    .font(.footnote).foregroundStyle(PizzaTheme.muted)
+            }.padding(24)
         }
-        #if os(macOS)
-        .frame(width: 560, height: 600)
-        #endif
+        .navigationTitle("Die Rechnung")
+        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() } } }
     }
 }
