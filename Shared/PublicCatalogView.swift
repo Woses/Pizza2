@@ -4,6 +4,7 @@ import PizzaCore
 @MainActor
 final class PublicCatalogModel: ObservableObject {
     @Published private(set) var catalog = PublicPizzaDelivery.cached()
+    @Published private(set) var lastDownload = PublicPizzaDelivery.cachedDownloadDate()
     @Published private(set) var refreshing = false
     @Published private(set) var failed = false
 
@@ -13,6 +14,7 @@ final class PublicCatalogModel: ObservableObject {
         defer { refreshing = false }
         do {
             catalog = try await PublicPizzaDelivery.refresh()
+            lastDownload = .now
             failed = false
         } catch {
             if !Task.isCancelled { failed = true }
@@ -58,8 +60,13 @@ struct PublicCatalogView: View {
                     Text("Öffentlich gemeldete Preise. Deine eigenen Angebote bleiben getrennt.")
                         .font(.footnote).foregroundStyle(.secondary)
                     if model.failed {
-                        Text(model.catalog == nil ? "Katalog nicht erreichbar." : "Offline: letzter verfügbarer Stand.")
-                            .font(.footnote).foregroundStyle(.secondary)
+                        if model.catalog != nil, let date = model.lastDownload {
+                            Text("Offline · geladen am \(date.formatted(date: .abbreviated, time: .shortened))")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        } else {
+                            Text(model.catalog == nil ? "Katalog nicht erreichbar." : "Offline: letzter verfügbarer Stand.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
                         Button("Erneut laden", systemImage: "arrow.clockwise") { Task { await model.refresh() } }
                     }
                 }
@@ -130,6 +137,9 @@ struct PublicCatalogView: View {
                         Text("\(entry.pizza.city) · \(entry.pizza.branch)")
                         Text("\(entry.pizza.size.label) · \(PizzaFormat.money(Double(entry.pizza.priceCents) / 100))")
                         Text(PizzaFormat.unitPrice(entry.pizza.eurosPerDM2))
+                        if let ingredients = entry.pizza.ingredients {
+                            LabeledContent("Beläge laut Karte", value: ingredients.joined(separator: ", "))
+                        }
                         if let expiry = entry.pizza.expiresAt {
                             LabeledContent("Gültig bis", value: expiry.formatted(date: .abbreviated, time: .shortened))
                         }

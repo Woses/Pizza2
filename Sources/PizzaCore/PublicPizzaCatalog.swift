@@ -27,9 +27,10 @@ public struct PublicPizzaDetails: Codable, Hashable, Sendable {
     public let priceCents: Int
     public let source: URL
     public let expiresAt: Date?
+    public let ingredients: [String]?
 
     public init(variety: String, shop: String, city: String, branch: String, size: PizzaSize,
-                priceCents: Int, source: URL, expiresAt: Date? = nil) {
+                priceCents: Int, source: URL, expiresAt: Date? = nil, ingredients: [String]? = nil) {
         self.variety = variety.trimmingCharacters(in: .whitespacesAndNewlines)
         self.shop = shop.trimmingCharacters(in: .whitespacesAndNewlines)
         self.city = city.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -38,6 +39,7 @@ public struct PublicPizzaDetails: Codable, Hashable, Sendable {
         self.priceCents = priceCents
         self.source = source
         self.expiresAt = expiresAt
+        self.ingredients = ingredients
     }
 
     public var eurosPerDM2: Double { Double(priceCents) / 100 / size.areaDM2 }
@@ -61,7 +63,13 @@ public struct PublicPizzaDetails: Codable, Hashable, Sendable {
                  && $0.rangeOfCharacter(from: .controlCharacters) == nil
         }), (1...10_000_000).contains(priceCents),
               source.scheme?.lowercased() == "https", let host = source.host, host.contains("."),
-              source.user == nil, source.password == nil, source.absoluteString.count <= 2048 else {
+              source.user == nil, source.password == nil, source.absoluteString.count <= 2048,
+              ingredients.map({ list in
+                  !list.isEmpty && list.count <= 32 && list.allSatisfy {
+                      !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                      && $0.count <= 80 && $0.rangeOfCharacter(from: .controlCharacters) == nil
+                  }
+              }) ?? true else {
             throw PublicPizzaCatalogError.invalidDetails
         }
     }
@@ -97,7 +105,7 @@ public struct PublicPizzaCatalog: Codable, Sendable {
         for row in rows {
             guard Set(row.keys) == ["id", "pizza", "addedAt", "updatedAt"],
                   let pizza = row["pizza"] as? [String: Any],
-                  Set(pizza.keys).subtracting(["expiresAt"]) == ["variety", "shop", "city", "branch", "size", "priceCents", "source"],
+                  Set(pizza.keys).subtracting(["expiresAt", "ingredients"]) == ["variety", "shop", "city", "branch", "size", "priceCents", "source"],
                   let size = pizza["size"] as? [String: Any],
                   Set(size.keys) == ["shape", "widthCM", "heightCM"] else { throw PublicPizzaCatalogError.invalidFeed }
         }
@@ -155,6 +163,12 @@ public enum PublicPizzaDelivery {
     public static func cached() -> PublicPizzaCatalog? {
         guard let url = try? cacheURL(), let data = try? Data(contentsOf: url) else { return nil }
         return try? PublicPizzaCatalog.decode(data)
+    }
+
+    public static func cachedDownloadDate() -> Date? {
+        guard let url = try? cacheURL(),
+              let attributes = try? FileManager.default.attributesOfItem(atPath: url.path) else { return nil }
+        return attributes[.modificationDate] as? Date
     }
 
     public static func refresh() async throws -> PublicPizzaCatalog {

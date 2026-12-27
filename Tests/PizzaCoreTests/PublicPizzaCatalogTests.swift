@@ -24,7 +24,10 @@ final class PublicPizzaCatalogTests: XCTestCase {
 
     func testCheckedInFeedValidates() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        _ = try PublicPizzaCatalog.decode(Data(contentsOf: root.appendingPathComponent("catalog/pizza-prices.txt")))
+        let feed = try PublicPizzaCatalog.decode(Data(contentsOf: root.appendingPathComponent("catalog/pizza-prices.txt")))
+        XCTAssertFalse(feed.entries.isEmpty)
+        XCTAssertGreaterThanOrEqual(Set(feed.entries.map { $0.pizza.city }).count, 2)
+        XCTAssertTrue(feed.entries.contains { $0.pizza.ingredients?.isEmpty == false })
     }
 
     func testCityIdentityAndPriceCorrections() throws {
@@ -51,6 +54,19 @@ final class PublicPizzaCatalogTests: XCTestCase {
         XCTAssertThrowsError(try feed([entry("past", pizza(expires: start))]))
         XCTAssertThrowsError(try feed([entry("bad id", pizza())]))
         XCTAssertThrowsError(try PublicPizzaCatalog.decode(Data(#"{"schemaVersion":1,"entries":[],"privateBackup":{}}"#.utf8)))
+    }
+
+    func testOptionalMenuIngredientsAreValidatedAndDoNotDefineIdentity() throws {
+        let original = try pizza()
+        let sourced = PublicPizzaDetails(variety: original.variety, shop: original.shop, city: original.city,
+                                        branch: original.branch, size: original.size, priceCents: original.priceCents,
+                                        source: original.source, ingredients: ["Tomatensauce", "Mozzarella"])
+        XCTAssertEqual(sourced.identity, original.identity)
+        XCTAssertEqual(try feed([entry("menu", sourced)]).entries.first?.pizza.ingredients, ["Tomatensauce", "Mozzarella"])
+        let invalid = PublicPizzaDetails(variety: original.variety, shop: original.shop, city: original.city,
+                                         branch: original.branch, size: original.size, priceCents: original.priceCents,
+                                         source: original.source, ingredients: [" "])
+        XCTAssertThrowsError(try feed([entry("menu", invalid)]))
     }
 
     func testProposalExportsOnlyPublicFields() throws {

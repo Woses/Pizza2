@@ -72,7 +72,7 @@ struct DataManagementView: View {
                 Button("Beispiele hinzufügen oder aktualisieren") { refreshExamples = true }.disabled(store.loadFailed)
                 Button("Beispiele entfernen", role: .destructive) { removeExamples = true }
                     .disabled(!store.offers.contains(where: \.isExample) || store.loadFailed)
-                Text("51 gespeicherte Menüpreise mit neutralen Geschäftsnamen, Abruf \(PizzaExamples.snapshotDate). Keine Live-Preise. Eigene Angebote bleiben beim Aktualisieren erhalten.")
+                Text("Gespeicherte Menüpreise mit neutralen Geschäftsnamen, zuletzt geprüft am \(PizzaExamples.latestSnapshotDate). Keine Live-Preise. Eigene Angebote bleiben beim Aktualisieren erhalten.")
                     .font(.footnote).foregroundStyle(PizzaTheme.muted)
             }
             Section("Darstellung und Hilfe") {
