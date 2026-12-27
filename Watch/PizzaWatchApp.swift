@@ -68,7 +68,7 @@ struct WatchComparisonView: View {
                 } footer: {
                     Text("Tippe auf Pizza A oder B. Die Eingaben bleiben auf dieser Watch.")
                 }
-                Section("Deine Bewertung") {
+                Section {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Pizza A").font(.caption)
                         WatchStarRating(rating: $ratingA)
@@ -77,6 +77,8 @@ struct WatchComparisonView: View {
                         Text("Pizza B").font(.caption)
                         WatchStarRating(rating: $ratingB)
                     }
+                } header: {
+                    Text("Deine Bewertung")
                 } footer: {
                     Text("Bewertung nur auf dieser Watch. Erneut auf denselben Stern tippen entfernt sie.")
                 }
