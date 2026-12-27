@@ -55,7 +55,7 @@ Belagmenge, Dicke, Rand, Geschmack und Qualität werden nicht objektiv bewertet.
 
 ### Öffentliche Preise (Apple-Apps)
 
-**Daten & Hilfe → Öffentliche Preise** auf iPhone/iPad und Mac, bzw. **Öffentlicher Katalog** auf der Watch. Der getrennte Katalog liest eine Textdatei von GitHub und zeigt offline die letzte gültige Kopie. Preise aus zeitlich begrenzten Angeboten werden nach Ablauf ausgeblendet. Auf iPhone/iPad und Mac kannst du einen öffentlichen Vorschlag gezielt als JSON exportieren und ihn selbst auf GitHub einreichen. [Katalog und Redaktionsregeln](catalog/README.md).
+**Daten & Hilfe → Öffentliche Preise** auf iPhone/iPad und Mac, bzw. **Öffentlicher Katalog** auf der Watch. Der getrennte Katalog liest eine Textdatei von GitHub und zeigt offline die letzte gültige Kopie. Preise aus zeitlich begrenzten Angeboten werden nach Ablauf ausgeblendet. Auf iPhone/iPad und Mac kannst du einen öffentlichen Vorschlag gezielt als JSON exportieren und ihn selbst auf GitHub einreichen – über **Preis vorschlagen** oben in der Hauptansicht oder über **Daten & Hilfe → Öffentlichen Preisvorschlag exportieren**. [Katalog und Redaktionsregeln](catalog/README.md).
 
 Der Beleger bietet **71 Rezeptideen**. Die Rezeptauswahl übernimmt nur Zutaten; Grundpreis und Aufpreise bleiben getrennte Eingaben. Die Sortenauswahl im Editor verwendet dieselbe gebündelte Vorlagenliste (über 60 Beleger-Vorschläge plus Standardsorten), alphabetisch sortiert, mit Name und Zutaten; die Suche findet Name und Zutat. Das Lupensymbol öffnet denselben Vorlagenpicker.
 
