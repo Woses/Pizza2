@@ -29,7 +29,6 @@ private struct PreparedImport: Identifiable {
 struct DataManagementView: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var store: OfferStore
-    @AppStorage("appearance") private var appearance = "system"
     @State private var document = PizzaBackupDocument()
     @State private var exportFile = false
     @State private var importFile = false
@@ -77,11 +76,7 @@ struct DataManagementView: View {
                     .font(.footnote).foregroundStyle(PizzaTheme.muted)
             }
             Section("Darstellung und Hilfe") {
-                Picker("Darstellung", selection: $appearance) {
-                    Text("Wie das System").tag("system")
-                    Text("Hell").tag("light")
-                    Text("Dunkel").tag("dark")
-                }
+                AppearancePicker()
                 NavigationLink { CalculationView() } label: { Label("So funktioniert die Rechnung", systemImage: "function") }
                 Text("Für einen Direktvergleich wählst du zwei Angebotskarten aus. Dort kannst du Stückzahlen und Lieferkosten unabhängig von den gespeicherten Preisen ausprobieren.")
                     .font(.footnote).foregroundStyle(PizzaTheme.muted)

@@ -88,7 +88,9 @@ struct PublicCatalogView: View {
                                 if let expiry = entry.pizza.expiresAt {
                                     Text("Bis \(expiry.formatted(date: .abbreviated, time: .shortened))")
                                 }
-                            }.font(.caption)
+                            }
+                            .font(.caption)
+                            .accessibilityElement(children: .combine)
                         }
                     }
                 }

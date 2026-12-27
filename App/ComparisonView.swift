@@ -443,7 +443,8 @@ struct ComparisonView: View {
         }
     }
     @ViewBuilder private var selectionActions: some View {
-        Text("\(selected.count) von 2 gewählt").font(.subheadline)
+        Text(selected.count == 1 ? "Noch 1 Angebot auswählen" : "2 Angebote ausgewählt")
+            .font(.subheadline)
         Button("Direktvergleich öffnen") { showDirect = true }
             .buttonStyle(.borderedProminent).foregroundStyle(PizzaTheme.onAccent).disabled(selected.count != 2)
         Button("Auswahl leeren") { selectedIDs = [] }.font(.caption)
@@ -558,7 +559,9 @@ struct ComparisonView: View {
             Label("Günstigster Flächenpreis in deiner Auswahl", systemImage: "checkmark.seal.fill")
                 .font(.subheadline.weight(.semibold))
             Text(PizzaFormat.unitPrice(offer.eurosPerDM2))
-                .font(.system(size: 36, weight: .bold, design: .rounded)).minimumScaleFactor(0.6).lineLimit(1)
+                .font(.system(.largeTitle, design: .rounded).bold())
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.6)
             Text("\(offer.variety) · \(offer.shop) · \(offer.size.label)")
             if let recipe = offer.recipe { Text("Beleger · selbst zusammengestellt").font(.caption.bold()); Text(recipe.summary).font(.subheadline) }
             Text("Gesamtpreis \(PizzaFormat.money(offer.priceEUR)) für \(PizzaFormat.number(offer.size.areaDM2, digits: 2)) dm²")
@@ -591,7 +594,10 @@ struct ComparisonView: View {
                         .frame(minHeight: 32).contentShape(Rectangle())
                 }.buttonStyle(.bordered).frame(minHeight: 44)
                     .disabled(selectedIDs.count == 2 && !selectedIDs.contains(offer.id))
-                    .accessibilityHint("Wähle zwei Angebote für den Direktvergleich.")
+                    .accessibilityAddTraits(selectedIDs.contains(offer.id) ? .isSelected : [])
+                    .accessibilityHint(selectedIDs.contains(offer.id)
+                                       ? "Entfernt dieses Angebot aus dem Direktvergleich."
+                                       : "Fügt dieses Angebot zum Direktvergleich hinzu.")
                 Spacer()
                 Button { store.toggleFavorite(offer) } label: {
                     Image(systemName: offer.isFavorite ? "star.fill" : "star").font(.title3)

@@ -115,19 +115,19 @@ struct WatchOfferEditor: View {
             Section("Pizza") {
                 Picker("Pizzasorte", selection: $variety) {
                     ForEach(PizzaCatalog.varieties, id: \.self) { Text($0).tag($0) }
-                }
+                }.pickerStyle(.navigationLink)
                 if variety == "Beleger" { Text("Beim Beleger hier den Gesamtpreis der Margherita mit allen gewählten Zutaten eintragen.").font(.footnote) }
                 Toggle("Blech 40 × 60 cm", isOn: $tray)
                 if !tray {
                     Picker("Durchmesser", selection: $diameter) {
                         ForEach(10...100, id: \.self) { Text("\($0) cm").tag($0) }
-                    }
+                    }.pickerStyle(.navigationLink)
                 }
             }
             Section("Einzelpreis") {
                 Picker("Einzelpreis, Euro", selection: Binding(get: { cents / 100 }, set: { cents = $0 * 100 + cents % 100 })) {
                     ForEach(0...200, id: \.self) { Text("\($0) €").tag($0) }
-                }
+                }.pickerStyle(.navigationLink)
                 Picker("Einzelpreis, Cent", selection: Binding(get: { cents % 100 }, set: { cents = (cents / 100) * 100 + $0 })) {
                     ForEach(0...99, id: \.self) { Text(String(format: "%02d ct", $0)).tag($0) }
                 }
@@ -137,7 +137,7 @@ struct WatchOfferEditor: View {
                 Stepper("\(quantity) \(quantity == 1 ? "Pizza" : "Pizzen")", value: $quantity, in: 1...100)
                 Picker("Lieferkosten, Euro", selection: Binding(get: { delivery / 100 }, set: { delivery = $0 * 100 + delivery % 100 })) {
                     ForEach(0...100, id: \.self) { Text("\($0) €").tag($0) }
-                }
+                }.pickerStyle(.navigationLink)
                 Picker("Lieferkosten, Cent", selection: Binding(get: { delivery % 100 }, set: { delivery = (delivery / 100) * 100 + $0 })) {
                     ForEach(0...99, id: \.self) { Text(String(format: "%02d ct", $0)).tag($0) }
                 }
