@@ -65,48 +65,50 @@ public enum PizzaExamples {
     /// See EXAMPLE_SOURCES.md for source links, retrieval date and limitations.
     public static func makeOffers() throws -> [PizzaOffer] {
         typealias Size = (width: Double, height: Double)
-        typealias Row = (variety: String, prices: [Int])
+        typealias Row = (variety: String, prices: [Int], ratings: [Int?])
         let menus: [(shop: String, sizes: [Size], rows: [Row])] = [
             ("Beispiel Pizzeria A", [(24, 0), (28, 0), (33, 46), (40, 60)], [
-                ("Margherita", [690, 890, 1690, 2390]),
-                ("Salami", [750, 950, 1890, 2590]),
-                ("Hawaii", [790, 990, 2090, 2790])
+                ("Margherita", [690, 890, 1690, 2390], [5, 5, 5, nil]),
+                ("Salami", [750, 950, 1890, 2590], [4, 5, 4, 4]),
+                ("Hawaii", [790, 990, 2090, 2790], [5, 4, nil, 4])
             ]),
             ("Beispiel Pizzeria B", [(28, 0), (32, 0), (45, 0)], [
-                ("Margherita", [800, 950, 1950]),
-                ("Salami", [900, 1140, 2200]),
-                ("Funghi", [900, 1140, 2200]),
-                ("Hawaii", [920, 1180, 2250])
+                ("Margherita", [800, 950, 1950], [4, 5, 4]),
+                ("Salami", [900, 1140, 2200], [4, 4, 5]),
+                ("Funghi", [900, 1140, 2200], [5, 4, 4]),
+                ("Hawaii", [920, 1180, 2250], [4, 4, 5])
             ]),
             ("Beispiel Pizzeria C", [(34, 0), (48, 0)], [
-                ("Margherita", [1190, 2090]),
-                ("Salami", [1490, 2610]),
-                ("Funghi", [1430, 2510])
+                ("Margherita", [1190, 2090], [5, 4]),
+                ("Salami", [1490, 2610], [4, 4]),
+                ("Funghi", [1430, 2510], [3, nil])
             ]),
             ("Beispiel Pizzeria D", [(29, 0), (36, 0), (40, 60)], [
-                ("Margherita", [750, 1200, 2400]),
-                ("Salami", [900, 1300, 2900]),
-                ("Funghi", [900, 1300, 2900]),
-                ("Tonno", [900, 1300, 2900])
+                ("Margherita", [750, 1200, 2400], [5, 5, 5]),
+                ("Salami", [900, 1300, 2900], [5, 5, 4]),
+                ("Funghi", [900, 1300, 2900], [4, 4, 5]),
+                ("Tonno", [900, 1300, 2900], [5, nil, nil])
             ]),
             ("Beispiel Pizzeria E", [(26, 0), (32, 0)], [
-                ("Margherita", [950, 1000]),
-                ("Salami", [1100, 1200]),
-                ("Funghi", [1100, 1200])
+                ("Margherita", [950, 1000], [5, 4]),
+                ("Salami", [1100, 1200], [4, 3]),
+                ("Funghi", [1100, 1200], [3, 2])
             ]),
             ("Beispiel Pizzeria F", [(28, 0), (32, 0), (40, 0)], [
-                (PizzaCatalog.chicken, [690, 950, 1350])
+                (PizzaCatalog.chicken, [690, 950, 1350], [5, 5, 5])
             ])
         ]
         var offers: [PizzaOffer] = []
         for menu in menus {
             for row in menu.rows {
-                guard row.prices.count == menu.sizes.count else { throw PizzaError.invalidPrice }
-                for (dimensions, price) in zip(menu.sizes, row.prices) {
+                guard row.prices.count == menu.sizes.count, row.ratings.count == menu.sizes.count else { throw PizzaError.invalidPrice }
+                for ((dimensions, price), rating) in zip(zip(menu.sizes, row.prices), row.ratings) {
                     let size = try PizzaSize(shape: dimensions.height == 0 ? .round : .rectangle,
                                              widthCM: dimensions.width, heightCM: dimensions.height)
-                    offers.append(try PizzaOffer(variety: row.variety, shop: menu.shop, size: size,
-                                                 priceCents: price, isExample: true, exampleSnapshot: snapshotDate, isFavorite: row.variety == PizzaCatalog.chicken))
+                    var offer = try PizzaOffer(variety: row.variety, shop: menu.shop, size: size,
+                                               priceCents: price, isExample: true, exampleSnapshot: snapshotDate, isFavorite: row.variety == PizzaCatalog.chicken)
+                    offer.rating = rating
+                    offers.append(offer)
                 }
             }
         }
@@ -124,6 +126,7 @@ public enum PizzaExamples {
             var offer = offer
             if let previous = existing.first(where: { $0.shop == offer.shop && $0.variety == offer.variety && $0.size == offer.size }) {
                 offer.isFavorite = previous.isFavorite
+                offer.rating = previous.rating
             }
             return offer
         }
