@@ -10,3 +10,7 @@ build/
 .env
 *.p12
 *.mobileprovision
+
+# Python byproducts of the research/audit scripts
+__pycache__/
+*.pyc
