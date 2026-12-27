@@ -276,6 +276,10 @@
     48
   ],
   "editorHelp" : {
+    "builder" : {
+      "text" : "Ein Beleger ist eine Pizza, die du selbst aus einer Margherita-Basis und einzelnen Belägen zusammenstellst. Du trägst den Basispreis und die Aufpreise pro Belag ein. In der Liste ist sie als selbst zusammengestellt gekennzeichnet. Die Vorschau zeigt die Zutaten symbolisch.",
+      "title" : "Beleger"
+    },
     "example" : {
       "text" : "Dieses Angebot bleibt ein Beispiel. Ändert sich ein Quellenpreis, entfällt das Abrufdatum. Für einen eigenen Ladenpreis kannst du das Angebot als Vorlage verwenden.",
       "title" : "Beispiel bearbeiten"
@@ -316,6 +320,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 690,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria A",
       "size" : {
         "heightCM" : 0,
@@ -330,6 +335,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 890,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria A",
       "size" : {
         "heightCM" : 0,
@@ -344,6 +350,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1690,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria A",
       "size" : {
         "heightCM" : 46,
@@ -372,6 +379,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 750,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria A",
       "size" : {
         "heightCM" : 0,
@@ -386,6 +394,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 950,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria A",
       "size" : {
         "heightCM" : 0,
@@ -400,6 +409,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1890,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria A",
       "size" : {
         "heightCM" : 46,
@@ -414,6 +424,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 2590,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria A",
       "size" : {
         "heightCM" : 60,
@@ -428,6 +439,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 790,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria A",
       "size" : {
         "heightCM" : 0,
@@ -442,6 +454,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 990,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria A",
       "size" : {
         "heightCM" : 0,
@@ -470,6 +483,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 2790,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria A",
       "size" : {
         "heightCM" : 60,
@@ -484,6 +498,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 800,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria B",
       "size" : {
         "heightCM" : 0,
@@ -498,6 +513,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 950,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria B",
       "size" : {
         "heightCM" : 0,
@@ -512,6 +528,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1950,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria B",
       "size" : {
         "heightCM" : 0,
@@ -526,6 +543,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 900,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria B",
       "size" : {
         "heightCM" : 0,
@@ -540,6 +558,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1140,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria B",
       "size" : {
         "heightCM" : 0,
@@ -554,6 +573,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 2200,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria B",
       "size" : {
         "heightCM" : 0,
@@ -568,6 +588,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 900,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria B",
       "size" : {
         "heightCM" : 0,
@@ -582,6 +603,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1140,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria B",
       "size" : {
         "heightCM" : 0,
@@ -596,6 +618,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 2200,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria B",
       "size" : {
         "heightCM" : 0,
@@ -610,6 +633,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 920,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria B",
       "size" : {
         "heightCM" : 0,
@@ -624,6 +648,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1180,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria B",
       "size" : {
         "heightCM" : 0,
@@ -638,6 +663,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 2250,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria B",
       "size" : {
         "heightCM" : 0,
@@ -652,6 +678,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1190,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria C",
       "size" : {
         "heightCM" : 0,
@@ -666,6 +693,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 2090,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria C",
       "size" : {
         "heightCM" : 0,
@@ -680,6 +708,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1490,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria C",
       "size" : {
         "heightCM" : 0,
@@ -694,6 +723,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 2610,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria C",
       "size" : {
         "heightCM" : 0,
@@ -708,6 +738,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1430,
+      "rating" : 3,
       "shop" : "Beispiel Pizzeria C",
       "size" : {
         "heightCM" : 0,
@@ -736,6 +767,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 750,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria D",
       "size" : {
         "heightCM" : 0,
@@ -750,6 +782,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1200,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria D",
       "size" : {
         "heightCM" : 0,
@@ -764,6 +797,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 2400,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria D",
       "size" : {
         "heightCM" : 60,
@@ -778,6 +812,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 900,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria D",
       "size" : {
         "heightCM" : 0,
@@ -792,6 +827,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1300,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria D",
       "size" : {
         "heightCM" : 0,
@@ -806,6 +842,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 2900,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria D",
       "size" : {
         "heightCM" : 60,
@@ -820,6 +857,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 900,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria D",
       "size" : {
         "heightCM" : 0,
@@ -834,6 +872,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1300,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria D",
       "size" : {
         "heightCM" : 0,
@@ -848,6 +887,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 2900,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria D",
       "size" : {
         "heightCM" : 60,
@@ -862,6 +902,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 900,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria D",
       "size" : {
         "heightCM" : 0,
@@ -904,6 +945,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 950,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria E",
       "size" : {
         "heightCM" : 0,
@@ -918,6 +960,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1000,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria E",
       "size" : {
         "heightCM" : 0,
@@ -932,6 +975,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1100,
+      "rating" : 4,
       "shop" : "Beispiel Pizzeria E",
       "size" : {
         "heightCM" : 0,
@@ -946,6 +990,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1200,
+      "rating" : 3,
       "shop" : "Beispiel Pizzeria E",
       "size" : {
         "heightCM" : 0,
@@ -960,6 +1005,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1100,
+      "rating" : 3,
       "shop" : "Beispiel Pizzeria E",
       "size" : {
         "heightCM" : 0,
@@ -974,6 +1020,7 @@
       "isExample" : true,
       "isFavorite" : false,
       "priceCents" : 1200,
+      "rating" : 2,
       "shop" : "Beispiel Pizzeria E",
       "size" : {
         "heightCM" : 0,
@@ -988,6 +1035,7 @@
       "isExample" : true,
       "isFavorite" : true,
       "priceCents" : 690,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria F",
       "size" : {
         "heightCM" : 0,
@@ -1002,6 +1050,7 @@
       "isExample" : true,
       "isFavorite" : true,
       "priceCents" : 950,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria F",
       "size" : {
         "heightCM" : 0,
@@ -1016,6 +1065,7 @@
       "isExample" : true,
       "isFavorite" : true,
       "priceCents" : 1350,
+      "rating" : 5,
       "shop" : "Beispiel Pizzeria F",
       "size" : {
         "heightCM" : 0,

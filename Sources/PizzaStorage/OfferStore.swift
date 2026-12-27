@@ -67,6 +67,17 @@ public final class OfferStore: ObservableObject {
         updated.isFavorite.toggle()
         _ = save(updated)
     }
+    /// Stores a rating of 1...5 stars, or `nil` to clear it. Favorites are left untouched.
+    @discardableResult
+    public func setRating(_ offer: PizzaOffer, to stars: Int?) -> Bool {
+        guard stars == nil || (1...5).contains(stars!) else {
+            errorMessage = PizzaError.invalidRating.errorDescription
+            return false
+        }
+        var updated = offer
+        updated.rating = stars
+        return save(updated)
+    }
     public func remove(_ offer: PizzaOffer) { _ = persist(offers.filter { $0.id != offer.id }, rememberUndo: true) }
     public func removeExamples() { _ = persist(offers.filter { !$0.isExample }, rememberUndo: true) }
     public func undoRemoval() {

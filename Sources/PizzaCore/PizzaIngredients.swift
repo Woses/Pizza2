@@ -80,6 +80,51 @@ public enum PizzaIngredients {
         .init(name: "Cipolla", ingredients: ["Zwiebeln"]),
         .init(name: "Tonno e Cipolla", ingredients: ["Thunfisch", "Zwiebeln"])
     ] + builderIdeas
+
+    /// Symbolic ingredients for standard menu varieties that were not part of the original
+    /// recipe suggestions. They keep the editor menu and searchable picker complete.
+    private static let standardIngredients: [String: [String]] = [
+        folded("Quattro Formaggi"): ["Mozzarella", "Gorgonzola", "Parmesan", "Feta"],
+        folded("Quattro Stagioni"): ["Schinken", "Champignons", "Artischocken", "Oliven"],
+        folded("Diavola"): ["Salami", "Peperoni"],
+        folded("Sucuk"): ["Sucuk"],
+        folded("Napoli"): ["Tomaten", "Sardellen", "Oliven", "Knoblauch"],
+        folded("Frutti di Mare"): ["Krabben", "Muscheln", "Calamari", "Thunfisch"]
+    ]
+
+    /// Alphabetical template list for the editor menu and the searchable picker.
+    /// Reuses `suggestions`, adds missing standard varieties, deduplicates by folded name
+    /// and sorts with `localizedStandardCompare`.
+    public static let sortedTemplateList: [PizzaNameSuggestion] = {
+        var entries = suggestions
+        for variety in PizzaCatalog.varieties where folded(variety) != "beleger" {
+            guard !entries.contains(where: { folded($0.name) == folded(variety) }) else { continue }
+            let ingredients = standardIngredients[folded(variety)] ?? []
+            entries.append(PizzaNameSuggestion(name: variety, ingredients: ingredients, hasRecipe: !ingredients.isEmpty))
+        }
+        var seen = Set<String>()
+        return entries.filter { seen.insert(folded($0.name)).inserted }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }()
+
+    /// Human-readable ingredient line shared by the menu, inline suggestions and the picker.
+    public static func summary(for suggestion: PizzaNameSuggestion) -> String {
+        if suggestion.ingredients.isEmpty {
+            return suggestion.hasRecipe ? "Margherita-Basis" : "Beläge selbst auswählen"
+        }
+        return suggestion.ingredients.joined(separator: ", ")
+    }
+
+    /// Case- and diacritic-insensitive search over template name and ingredients.
+    public static func matchingTemplates(_ query: String, in templates: [PizzaNameSuggestion] = sortedTemplateList) -> [PizzaNameSuggestion] {
+        let words = folded(query).split(separator: " ")
+        guard !words.isEmpty else { return templates }
+        return templates.filter { item in
+            let description = folded(([item.name] + item.ingredients).joined(separator: " "))
+            return words.allSatisfy { description.contains($0) }
+        }
+    }
+
     public static func suggestions(offers: [PizzaOffer]) -> [PizzaNameSuggestion] {
         var result = suggestions
         // The latest own recipe takes precedence, prices are never copied between businesses.

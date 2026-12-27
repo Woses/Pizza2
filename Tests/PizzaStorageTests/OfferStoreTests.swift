@@ -3,8 +3,8 @@ import PizzaCore
 @testable import PizzaStorage
 
 final class OfferStoreTests: XCTestCase {
-    private func offer(_ name: String = "A") throws -> PizzaOffer {
-        try PizzaOffer(variety: "Margherita", shop: name, size: PizzaSize(shape: .round, widthCM: 30), priceCents: 900)
+    private func offer(_ name: String = "A", rating: Int? = nil, id: UUID = UUID()) throws -> PizzaOffer {
+        try PizzaOffer(id: id, variety: "Margherita", shop: name, size: PizzaSize(shape: .round, widthCM: 30), priceCents: 900, rating: rating)
     }
     @MainActor func testRemoveUndoAndRestartPersistence() async throws {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -54,6 +54,55 @@ final class OfferStoreTests: XCTestCase {
         XCTAssertTrue(store.restorePrevious()); XCTAssertFalse(store.loadFailed)
         XCTAssertEqual(store.offers, [a]); XCTAssertNil(store.errorMessage)
     }
+    @MainActor func testSetRatingPersistsFiltersAndKeepsFavorite() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let file = OfferFile(url: dir.appendingPathComponent("offers.json"))
+        let store = OfferStore(file: file)
+        var a = try offer(); a.isFavorite = true
+        XCTAssertTrue(store.save(a))
+        XCTAssertTrue(store.setRating(a, to: 5))
+        XCTAssertEqual(store.offers.first?.rating, 5)
+        XCTAssertEqual(store.offers.first?.isFavorite, true)
+        XCTAssertEqual(OfferStore(file: file).offers.first?.rating, 5)
+        XCTAssertEqual(PizzaComparison.ranked(store.offers, minimumRating: 5).count, 1)
+        XCTAssertFalse(store.setRating(a, to: 0))
+        XCTAssertFalse(store.setRating(a, to: 6))
+        XCTAssertEqual(store.offers.first?.rating, 5)
+        XCTAssertNotNil(store.errorMessage)
+        XCTAssertEqual(store.errorMessage, PizzaError.invalidRating.errorDescription)
+        XCTAssertTrue(store.setRating(a, to: nil))
+        XCTAssertNil(store.offers.first?.rating)
+        XCTAssertEqual(store.offers.first?.isFavorite, true)
+        XCTAssertNil(OfferStore(file: file).offers.first?.rating)
+    }
+    @MainActor func testBackupPreservesRatingAcrossExportImportAndConflicts() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let file = OfferFile(url: dir.appendingPathComponent("offers.json"))
+        let store = OfferStore(file: file)
+        let rated = try offer("A", rating: 4)
+        let backup = try PizzaBackup(offers: [rated])
+        let decoded = try PizzaBackup.decode(backup.data())
+        XCTAssertEqual(decoded.offers.first?.rating, 4)
+        XCTAssertTrue(store.importBackup(decoded))
+        XCTAssertEqual(store.offers.first?.rating, 4)
+        XCTAssertEqual(OfferStore(file: file).offers.first?.rating, 4)
+
+        // A changed rating on the same ID is a conflict, not an unchanged duplicate.
+        let changed = try offer("A", rating: 5, id: rated.id)
+        let plan = try PizzaImportPlan(existing: [rated], incoming: [changed])
+        XCTAssertEqual(plan.conflicts, 1)
+        XCTAssertTrue(plan.additions.isEmpty)
+        XCTAssertEqual(try PizzaImportPlan(existing: [rated], incoming: [rated]).unchanged, 1)
+
+        // Same content but a different rating is a new offer, not a silent duplicate.
+        let fresh = try offer("A", rating: 2)
+        let freshPlan = try PizzaImportPlan(existing: [rated], incoming: [fresh])
+        XCTAssertEqual(freshPlan.additions.map(\.rating), [2])
+        XCTAssertEqual(freshPlan.unchanged, 0)
+    }
+
     @MainActor func testRecoveryFromExportWhenNoSnapshotExists() async throws {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: dir) }

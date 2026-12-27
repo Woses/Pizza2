@@ -44,12 +44,14 @@ export function validateOffer(input) {
   const widthCM = dimension(size.widthCM);
   const heightCM = size.shape === 'round' ? 0 : dimension(size.heightCM);
   if (!Number.isSafeInteger(priceCents) || priceCents < 1 || priceCents > 10_000_000) throw Error('Der Preis ist ungültig.');
+  const rating = input.rating ?? null;
+  if (rating !== null && (!Number.isInteger(rating) || rating < 1 || rating > 5)) throw Error('Bitte vergib 1 bis 5 Sterne oder keine Bewertung.');
   if (typeof isExample !== 'boolean' || (input.isFavorite !== undefined && typeof input.isFavorite !== 'boolean')) throw Error('Die Angebotsmarkierung ist ungültig.');
   if (input.exampleSnapshot != null && typeof input.exampleSnapshot !== 'string') throw Error('Das Abrufdatum ist ungültig.');
   const recipe=validateRecipe(input.recipe);
   if(recipe && recipeTotal(recipe)!==priceCents)throw Error('Basis und Beläge ergeben nicht den gespeicherten Gesamtpreis.');
   return {id:id.toUpperCase(), variety:variety.trim(), shop:shop.trim(), size:{shape:size.shape,widthCM,heightCM}, priceCents,
-    isExample, isFavorite:input.isFavorite ?? false, exampleSnapshot:isExample ? (input.exampleSnapshot ?? null) : null, recipe};
+    isExample, isFavorite:input.isFavorite ?? false, rating, exampleSnapshot:isExample ? (input.exampleSnapshot ?? null) : null, recipe};
 }
 export function validateOffers(input) {
   if (!Array.isArray(input)) throw Error('Die Angebotsliste fehlt.');
@@ -63,12 +65,21 @@ export const unitPrice = offer => offer.priceCents / 100 / area(offer.size);
 export const sizeLabel = size => size.shape === 'round' ? `Ø ${number(size.widthCM)} cm` : `${number(size.widthCM)} × ${number(size.heightCM)} cm`;
 const folded = text => text.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('de-DE');
 export function rank(offers, filters = {}) {
-  const {query='', variety='', shop='', favorites=false, scope='all', maximum=null, sort='unitPrice'} = filters;
+  const {query='', variety='', shop='', favorites=false, scope='all', maximum=null, minimumRating=null, sort='unitPrice'} = filters;
   return offers.filter(o => (!query.trim() || folded(`${o.variety} ${o.shop} ${o.recipe?recipeSummary(o.recipe):''}`).includes(folded(query.trim()))) && (!variety || o.variety === variety) && (!shop || o.shop === shop)
-    && (!favorites || o.isFavorite) && (scope === 'all' || (scope === 'own' ? !o.isExample : o.isExample)) && (maximum === null || o.priceCents <= maximum))
+    && (!favorites || o.isFavorite) && (scope === 'all' || (scope === 'own' ? !o.isExample : o.isExample)) && (maximum === null || o.priceCents <= maximum)
+    && (minimumRating == null || (o.rating != null && o.rating >= minimumRating)))
     .sort((a,b) => (sort === 'totalPrice' ? a.priceCents-b.priceCents : sort === 'area' ? area(b.size)-area(a.size) : 0)
       || unitPrice(a)-unitPrice(b) || a.priceCents-b.priceCents || a.id.localeCompare(b.id));
 }
+export function ratingSummary(offers, shop = null) {
+  const wanted = shop == null || String(shop).trim() === '' ? null : folded(String(shop).trim());
+  const ratings = offers.filter(o => o.rating != null && (wanted === null || folded(o.shop) === wanted)).map(o => o.rating);
+  return {average: ratings.length ? ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length : null, count: ratings.length};
+}
+const ratingFormat = new Intl.NumberFormat('de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+// German one-decimal display ("4,3"); null for missing/non-finite average (UI shows "Noch keine Bewertung").
+export const formatRating = average => average == null || !Number.isFinite(average) ? null : ratingFormat.format(average);
 export function order(offer, quantity = 1, deliveryCents = 0) {
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100 || !Number.isInteger(deliveryCents) || deliveryCents < 0 || deliveryCents > 100_000) throw Error('Bitte wähle 1 bis 100 Pizzen und Lieferkosten von 0 bis 1.000 €.');
   const totalCents = offer.priceCents * quantity + deliveryCents, areaDM2 = area(offer.size) * quantity;
@@ -86,7 +97,7 @@ export function encodeBackup(offers) {
   if (new TextEncoder().encode(text).length > MAX_BYTES) throw Error('Die Sicherung ist größer als 5 MB.');
   return text;
 }
-const contentKey = o => JSON.stringify([o.variety,o.shop,o.size.shape,o.size.widthCM,o.size.heightCM,o.priceCents,o.isExample,o.recipe]);
+const contentKey = o => JSON.stringify([o.variety,o.shop,o.size.shape,o.size.widthCM,o.size.heightCM,o.priceCents,o.isExample,o.rating,o.recipe]);
 export function importPlan(current, incoming) {
   const existing = validateOffers(current), offered = validateOffers(incoming);
   const byID = new Map(existing.map(o=>[o.id,o])), keys = new Set(existing.map(contentKey));
@@ -104,7 +115,7 @@ export function replaceExamples(current, samples) {
   const existing = new Map(current.filter(o=>o.isExample).map(o=>[JSON.stringify([o.shop,o.variety,o.size]),o]));
   return validateOffers([...current.filter(o=>!o.isExample), ...samples.map(o => {
     const previous = existing.get(JSON.stringify([o.shop,o.variety,o.size]));
-    return {...o, isFavorite:previous?.isFavorite ?? o.isFavorite};
+    return {...o, isFavorite:previous?.isFavorite ?? o.isFavorite, rating:previous?.rating ?? o.rating ?? null};
   })]);
 }
 export class Library {
