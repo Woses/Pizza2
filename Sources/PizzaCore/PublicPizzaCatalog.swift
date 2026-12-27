@@ -88,7 +88,7 @@ public enum PublicPizzaCatalogError: LocalizedError {
 }
 
 public struct PublicPizzaCatalog: Codable, Sendable {
-    public static let publishedURL = URL(string: "https://raw.githubusercontent.com/Woses/Pizza2/main/catalog/pizza-prices.txt")!
+    public static let publishedURL = URL(string: "https://woses.github.io/Pizza2/catalog/pizza-prices.txt")!
     public static let githubURL = URL(string: "https://github.com/Woses/Pizza2/issues/new?template=pizza-price.yml")!
     public static let guideURL = URL(string: "https://github.com/Woses/Pizza2/blob/main/catalog/README.md")!
     public static let maxBytes = 2_000_000
