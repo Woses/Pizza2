@@ -84,17 +84,43 @@ struct OfferEditor: View {
                         else { PizzaArtworkView(variety: variety, size: 210) }
                     }.frame(width: 210, height: 210).frame(maxWidth: .infinity).accessibilityHidden(true)
                     Toggle("Als Beleger zusammenstellen", isOn: $isBuilder)
-                    Menu("Pizzasorte auswählen") {
-                        ForEach(PizzaCatalog.varieties, id: \.self) { name in Button(name) { variety = name } }
+                    HStack(spacing: 4) {
+                        Menu {
+                            ForEach(PizzaIngredients.sortedTemplateList) { item in
+                                Button { applyTemplate(item) } label: {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(item.name)
+                                        Text(PizzaIngredients.summary(for: item))
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+                                .accessibilityLabel("\(item.name), \(PizzaIngredients.summary(for: item))")
+                            }
+                        } label: {
+                            HStack {
+                                Text("Pizzasorte auswählen")
+                                Spacer(minLength: 0)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                        }
+                        Button { showRecipeIdeas = true } label: {
+                            Image(systemName: "magnifyingglass")
+                                .font(.body.weight(.semibold))
+                                .foregroundStyle(PizzaTheme.tomato)
+                                .frame(width: 44, height: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Pizzasorte oder Vorlage suchen")
                     }
+                    .frame(minHeight: 44)
                     VStack(alignment: .leading, spacing: 0) {
                         EditorInfoHeader(title: isBuilder ? "Name deiner Pizza" : "Pizzasorte", topic: "name")
                         TextField("Zum Beispiel Hawaii", text: $variety)
                     }
-                    if isBuilder {
-                        Button("Beleger-Vorlage auswählen", systemImage: "list.bullet") { showRecipeIdeas = true }
-                        nameSuggestions
-                    }
+                    if isBuilder { nameSuggestions }
                     VStack(alignment: .leading, spacing: 0) {
                         EditorInfoHeader(title: "Geschäft", topic: "shop")
                         TextField("Name des Geschäfts", text: $shop)
@@ -155,10 +181,7 @@ struct OfferEditor: View {
         .onAppear { if startingFields == nil { startingFields = currentFields } }
         .interactiveDismissDisabled(hasChanges)
         .sheet(isPresented: $showRecipeIdeas) {
-            BuilderRecipePicker { idea in
-                variety = idea.name
-                selectIngredients(idea.ingredients)
-            }
+            BuilderRecipePicker { idea in applyTemplate(idea) }
         }
         .confirmationDialog("Änderungen verwerfen?", isPresented: $confirmDiscard, titleVisibility: .visible) {
             Button("Änderungen verwerfen", role: .destructive) { dismiss() }
@@ -174,7 +197,7 @@ struct OfferEditor: View {
                 Button { variety = suggestion.name; if suggestion.hasRecipe { selectIngredients(suggestion.ingredients) } } label: {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(suggestion.name)
-                        Text(!suggestion.hasRecipe ? "Name vorhanden, Beläge selbst auswählen" : suggestion.ingredients.isEmpty ? "Margherita-Basis" : suggestion.ingredients.joined(separator: ", ")).font(.caption).foregroundStyle(PizzaTheme.muted)
+                        Text(PizzaIngredients.summary(for: suggestion)).font(.caption).foregroundStyle(PizzaTheme.muted)
                     }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
                 }.buttonStyle(.plain)
             }
@@ -183,6 +206,10 @@ struct OfferEditor: View {
                 Text(match.hasRecipe ? "Rezeptvorschlag · \(count) passende Angebote" : "Name erkannt · Beläge selbst auswählen").font(.footnote).foregroundStyle(PizzaTheme.muted)
             }
         }
+    }
+    private func applyTemplate(_ idea: PizzaNameSuggestion) {
+        variety = idea.name
+        if isBuilder, idea.hasRecipe { selectIngredients(idea.ingredients) }
     }
     private func selectIngredients(_ names: [String]) {
         let old = toppings
@@ -310,19 +337,13 @@ private struct BuilderRecipePicker: View {
     @State private var query = ""
     let select: (PizzaNameSuggestion) -> Void
 
-    private var matches: [PizzaNameSuggestion] {
-        let words = PizzaIngredients.folded(query).split(separator: " ")
-        return PizzaIngredients.suggestions.filter { item in
-            let description = PizzaIngredients.folded(([item.name] + item.ingredients).joined(separator: " "))
-            return words.allSatisfy { description.contains($0) }
-        }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
-    }
+    private var matches: [PizzaNameSuggestion] { PizzaIngredients.matchingTemplates(query) }
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    Text("Eine Vorlage wählt Zutaten aus. Preise und Aufpreise legst du selbst fest.")
+                    Text("Eine Vorlage wählt Name und Zutaten aus. Preise und Aufpreise legst du selbst fest.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
                 Section {
@@ -334,7 +355,7 @@ private struct BuilderRecipePicker: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(idea.name).font(.headline)
-                                Text(idea.ingredients.isEmpty ? "Margherita-Basis" : idea.ingredients.joined(separator: ", "))
+                                Text(PizzaIngredients.summary(for: idea))
                                     .font(.subheadline).foregroundStyle(.secondary)
                             }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                         }
@@ -342,7 +363,7 @@ private struct BuilderRecipePicker: View {
                 }
             }
             .searchable(text: $query, prompt: "Pizza oder Zutat")
-            .navigationTitle("Beleger-Vorlagen")
+            .navigationTitle("Pizzasorte oder Vorlage")
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } } }
         }
         #if os(macOS)
