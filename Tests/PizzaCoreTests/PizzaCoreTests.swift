@@ -9,6 +9,20 @@ final class PizzaCoreTests: XCTestCase {
         XCTAssertEqual(offer.eurosPerDM2, 1.2732395447351628, accuracy: 1e-10)
     }
 
+    func testBuilderHelpExplainsWhatABelegerIs() throws {
+        let topic = try XCTUnwrap(PizzaEditorHelp.topics["builder"])
+        XCTAssertEqual(topic.title, "Beleger")
+        XCTAssertTrue(topic.text.contains("Margherita-Basis"))
+        XCTAssertTrue(topic.text.contains("Aufpreise"))
+        XCTAssertTrue(topic.text.contains("selbst zusammengestellt"))
+        XCTAssertTrue(topic.text.contains("symbolisch"))
+        for key in ["overview", "name", "shop", "preset", "size", "price", "toppings", "example", "builder"] {
+            let entry = try XCTUnwrap(PizzaEditorHelp.topics[key], key)
+            XCTAssertFalse(entry.title.isEmpty, key)
+            XCTAssertFalse(entry.text.isEmpty, key)
+        }
+    }
+
     func testRectangleAndEquivalentCircleCompareFairly() throws {
         let tray = try PizzaSize(shape: .rectangle, widthCM: 40, heightCM: 60)
         XCTAssertEqual(tray.areaDM2, 24)
