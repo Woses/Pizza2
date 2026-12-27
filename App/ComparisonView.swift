@@ -380,7 +380,11 @@ struct ComparisonView: View {
                 Button { showMath = true } label: { Label("Wie wird gerechnet?", systemImage: "function") }.font(.subheadline)
             }.padding(20).frame(maxWidth: 860).frame(maxWidth: .infinity)
         }.foregroundStyle(PizzaTheme.ink).background(PizzaTheme.canvas)
-            .navigationTitle("Pizza²").safeAreaInset(edge: .bottom) { comparisonBar }
+            #if os(iOS)
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
+            .navigationTitle("Pizza²")
+            .safeAreaInset(edge: .bottom) { comparisonBar }
     }
     @ViewBuilder private var libraryContent: some View {
         if store.loadFailed {
