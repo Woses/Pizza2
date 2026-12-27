@@ -11,7 +11,7 @@ build_root="${PIZZA_BUILD_ROOT:-$repo_root/build/release}"
 dist="$build_root/dist"
 mkdir -p "$dist"
 marketing_version="${version%%-*}"
-build_number="${GITHUB_RUN_NUMBER:-1}"
+build_number="${PIZZA_BUILD_NUMBER:-$marketing_version}"
 common=(-project "$repo_root/Pizza2.xcodeproj" -configuration Release
   -derivedDataPath "$build_root/DerivedData" "MARKETING_VERSION=$marketing_version"
   "CURRENT_PROJECT_VERSION=$build_number" ONLY_ACTIVE_ARCH=NO)

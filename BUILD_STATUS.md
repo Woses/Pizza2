@@ -1,3 +1,18 @@
+# Verifikation für Version 1.5.1
+
+Stand: 27. Dezember 2026. Alle Targets teilen `MARKETING_VERSION 1.5.1` und `CURRENT_PROJECT_VERSION 1.5.1` (`project.yml`, `Pizza2.xcodeproj/project.pbxproj`); der Release-Workflow setzt die Buildnummer zusätzlich über `PIZZA_BUILD_NUMBER` bzw. standardmäßig gleich der Version.
+
+## Prüfungen für 1.5.1 (Linux)
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Swift-Paket | `swift test --disable-sandbox` im Container `swift:6.0`: **90 Tests, 0 Fehler** |
+| Web | `node --test web/tests/*.test.mjs`: **56 Tests, 0 Fehler** |
+| Katalog | `catalog/pizza-prices.txt`: **2.873 Einträge aus 21 Städten**, 1.400.773 Bytes (Limit 2.000.000) |
+| Apple-Builds | auf dem Mac über `xcodebuild` für Mac, iOS/iPadOS und Watch zu verifizieren |
+| Version | Alle Targets `MARKETING_VERSION 1.5.1`, `CURRENT_PROJECT_VERSION 1.5.1` |
+| Offen | Gerätetests auf dem Mac (iPhone, iPad, Watch), Web-Build, Release-Tag `v1.5.1` |
+
 # Verifikation für Version 1.5.0
 
 Stand: 27. Dezember 2026, Xcode 26.3 / macOS, Linux-Container `swift:6.0`.
