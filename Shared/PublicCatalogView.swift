@@ -38,6 +38,10 @@ struct PublicCatalogProvider: ViewModifier {
 struct PublicCatalogView: View {
     @EnvironmentObject private var model: PublicCatalogModel
     @State private var query = ""
+    @State private var sort: PublicPizzaCatalog.PublicPriceSort = .unitPrice
+    @State private var usePostalCode = false
+    @State private var postalCode = ""
+    @State private var radiusKM = 15.0
     #if os(watchOS)
     @State private var city = ""
     init() {}
@@ -48,12 +52,17 @@ struct PublicCatalogView: View {
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { _ in
-            let active = model.catalog?.visible(at: .now, matching: query) ?? []
+            let entries = model.catalog?.visible(
+                at: .now,
+                matching: query,
+                postalCode: usePostalCode && postalCode.count == 5 ? postalCode : nil,
+                radiusKM: usePostalCode ? radiusKM : 0,
+                sort: sort) ?? []
             #if os(watchOS)
-            let cities = Set(active.map { $0.pizza.city }).sorted()
-            let entries = active.filter { !cities.contains(city) || $0.pizza.city == city }
+            let cities = Set(entries.map { $0.pizza.city }).sorted()
+            let shown = entries.filter { !cities.contains(city) || $0.pizza.city == city }
             #else
-            let entries = active
+            let shown = entries
             #endif
             List {
                 Section {
@@ -72,18 +81,47 @@ struct PublicCatalogView: View {
                 }
                 #if os(watchOS)
                 if cities.count > 1 {
-                    Picker("Ort", selection: Binding(get: { cities.contains(city) ? city : "" }, set: { city = $0 })) {
+                    Picker("Ort filtern", selection: Binding(get: { cities.contains(city) ? city : "" }, set: { city = $0 })) {
                         Text("Alle Orte").tag("")
                         ForEach(cities, id: \.self) { Text($0).tag($0) }
                     }
                 }
                 #endif
                 Section {
-                    if entries.isEmpty {
-                        if model.refreshing && model.catalog == nil { ProgressView("Preise laden …") }
-                        else if model.catalog != nil { Text(query.isEmpty ? "Noch keine aktiven Preise." : "Keine passenden Preise.") }
+                    Picker("Sortierung", selection: $sort) {
+                        ForEach(PublicPizzaCatalog.PublicPriceSort.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
-                    ForEach(entries) { entry in
+                    Toggle("PLZ-Suche", isOn: $usePostalCode)
+                    if usePostalCode {
+                        TextField("Postleitzahl", text: $postalCode)
+                            .autocorrectionDisabled()
+                            #if os(iOS)
+                            .keyboardType(.numberPad)
+                            #endif
+                            .onChange(of: postalCode) { _, value in
+                                let digits = String(value.filter(\.isNumber).prefix(5))
+                                if digits != value { postalCode = digits }
+                            }
+                        Picker("Umkreis", selection: $radiusKM) {
+                            ForEach([5.0, 10.0, 15.0, 25.0, 50.0], id: \.self) { Text("\(Int($0)) km").tag($0) }
+                        }
+                        if postalCode.count != 5 {
+                            Text("5-stellige Postleitzahl eingeben.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        } else if PostalCodeIndex.bundled == nil {
+                            Text("PLZ-Umkreis nicht verfügbar; es werden nur exakte PLZ-Treffer gezeigt.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                } footer: {
+                    Text("Die freie Suche bleibt, z. B. „Berlin Funghi“. Die Umkreissuche nutzt PLZ-Daten von GeoNames (CC BY 4.0).")
+                }
+                Section {
+                    if shown.isEmpty {
+                        if model.refreshing && model.catalog == nil { ProgressView("Preise laden …") }
+                        else if model.catalog != nil { Text(query.isEmpty && !usePostalCode ? "Noch keine aktiven Preise." : "Keine passenden Preise.") }
+                    }
+                    ForEach(shown) { entry in
                         NavigationLink {
                             detail(entry)
                         } label: {

@@ -127,16 +127,90 @@ public struct PublicPizzaCatalog: Codable, Sendable {
         return feed
     }
 
-    public func visible(at date: Date = .now, matching query: String = "") -> [PublicPizzaEntry] {
+    /// Optional sort order for the public catalog. Free-text matching always still applies.
+    public enum PublicPriceSort: String, CaseIterable, Sendable {
+        case unitPrice, city, variety
+
+        public var title: String {
+            switch self {
+            case .unitPrice: return "Preis pro dm²"
+            case .city: return "Ort"
+            case .variety: return "Pizza"
+            }
+        }
+    }
+
+    public func visible(at date: Date = .now, matching query: String = "",
+                       sort: PublicPriceSort = .unitPrice) -> [PublicPizzaEntry] {
         let words = query.split(whereSeparator: { $0.isWhitespace })
         return entries.filter { entry in
             let pizza = entry.pizza
             guard pizza.expiresAt.map({ date < $0 }) ?? true else { return false }
             let text = [pizza.variety, pizza.shop, pizza.city, pizza.branch].joined(separator: " ")
             return words.allSatisfy { text.range(of: String($0), options: [.caseInsensitive, .diacriticInsensitive]) != nil }
-        }.sorted {
-            if $0.pizza.eurosPerDM2 != $1.pizza.eurosPerDM2 { return $0.pizza.eurosPerDM2 < $1.pizza.eurosPerDM2 }
-            return $0.id < $1.id
+        }.sorted(by: Self.order(sort))
+    }
+
+    /// Filters by a postal code: exact matches in the branch, plus entries within `radiusKM` of the
+    /// given code using the bundled GeoNames index. Unknown codes simply yield no proximity match.
+    public func visible(at date: Date = .now, matching query: String = "",
+                       postalCode: String? = nil, radiusKM: Double = 0,
+                       index: PostalCodeIndex? = nil,
+                       sort: PublicPriceSort = .unitPrice) -> [PublicPizzaEntry] {
+        let needle = postalCode?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let resolvedIndex = index ?? PostalCodeIndex.bundled
+        var nearbyPlaces: Set<String> = []
+        if needle.count == 5, radiusKM > 0, let resolvedIndex {
+            nearbyPlaces = resolvedIndex.normalizedPlaces(within: radiusKM, of: needle)
+        }
+        let words = query.split(whereSeparator: { $0.isWhitespace })
+        return entries.filter { entry in
+            let pizza = entry.pizza
+            guard pizza.expiresAt.map({ date < $0 }) ?? true else { return false }
+            let text = [pizza.variety, pizza.shop, pizza.city, pizza.branch].joined(separator: " ")
+            guard words.allSatisfy({ text.range(of: String($0), options: [.caseInsensitive, .diacriticInsensitive]) != nil }) else { return false }
+            guard !needle.isEmpty else { return true }
+            if Self.postalCodes(in: pizza.branch).contains(needle) { return true }
+            guard needle.count == 5, radiusKM > 0, let resolvedIndex else { return false }
+            for code in Self.postalCodes(in: pizza.branch) {
+                guard let a = resolvedIndex.entry(for: needle), let b = resolvedIndex.entry(for: code) else { continue }
+                if PostalCodeIndex.distanceKM(lat1: a.lat, lon1: a.lon, lat2: b.lat, lon2: b.lon) <= radiusKM { return true }
+            }
+            if nearbyPlaces.contains(PostalCodeIndex.normalizedPlace(pizza.city)) { return true }
+            return false
+        }.sorted(by: Self.order(sort))
+    }
+
+    private static let fiveDigitPattern = try? NSRegularExpression(pattern: #"(?<!\d)\d{5}(?!\d)"#)
+
+    private static func postalCodes(in text: String) -> [String] {
+        guard let regex = fiveDigitPattern else { return [] }
+        let range = NSRange(text.startIndex..<text.endIndex, in: text)
+        return regex.matches(in: text, range: range).compactMap { Range($0.range, in: text).map { String(text[$0]) } }
+    }
+
+    private static func order(_ sort: PublicPriceSort) -> (PublicPizzaEntry, PublicPizzaEntry) -> Bool {
+        let locale = Locale(identifier: "en_US_POSIX")
+        func key(_ value: String) -> String {
+            value.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: locale)
+        }
+        return { a, b in
+            switch sort {
+            case .city:
+                let ac = key(a.pizza.city), bc = key(b.pizza.city)
+                if ac != bc { return ac < bc }
+                let av = key(a.pizza.variety), bv = key(b.pizza.variety)
+                if av != bv { return av < bv }
+            case .variety:
+                let av = key(a.pizza.variety), bv = key(b.pizza.variety)
+                if av != bv { return av < bv }
+                let ac = key(a.pizza.city), bc = key(b.pizza.city)
+                if ac != bc { return ac < bc }
+            case .unitPrice:
+                break
+            }
+            if a.pizza.eurosPerDM2 != b.pizza.eurosPerDM2 { return a.pizza.eurosPerDM2 < b.pizza.eurosPerDM2 }
+            return a.id < b.id
         }
     }
 

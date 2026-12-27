@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Öffentliche Preise sortieren und per PLZ suchen:** Der öffentliche Katalog lässt sich nach **Preis pro dm²**, **Ort** oder **Pizza** sortieren. Die freie Suche (z. B. „Berlin Funghi“) bleibt erhalten. Optional filtert eine **PLZ-Suche** exakt oder im Umkreis (5–50 km) über einen gebündelten PLZ-Index Deutschlands (10.814 PLZ aus GeoNames DE, CC BY 4.0); PLZ über Bundeslandgrenzen werden zusammengeführt.
 - **Preis vorschlagen oben erreichbar:** Der Einstieg für einen öffentlichen Preisvorschlag sitzt jetzt sichtbar oben in der Hauptansicht (Kopfbereich, responsiv für iPhone, iPad und Mac). Der bisherige Weg über **Daten & Hilfe** bleibt erhalten.
 - **Beleger mit Info-Symbol als ein Element:** In der Aktionsleiste (unten und iPad-Rail) teilen sich „Beleger zusammenstellen“ und das Info-Symbol eine gemeinsame Fläche mit Trennlinie, sodass das Info-Symbol sichtbar zum Beleger gehört. Das Info-Symbol erklärt weiterhin, was ein Beleger ist.
 - **Favorit als Herz:** Favoriten werden in App und Web mit einem Herz (♥) statt einem Stern markiert, damit sie nicht mit der Sterne-Bewertung verwechselt werden.
