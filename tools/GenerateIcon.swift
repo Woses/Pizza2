@@ -38,7 +38,7 @@ images.append(["idiom": "universal", "platform": "ios", "size": "1024x1024", "fi
 let watchFolder = assets.appendingPathComponent("WatchAppIcon.appiconset")
 try FileManager.default.createDirectory(at: watchFolder, withIntermediateDirectories: true)
 try Data(contentsOf: folder.appendingPathComponent("AppIcon-1024.png")).write(to: watchFolder.appendingPathComponent("WatchIcon-1024.png"))
-let watchContents: [String: Any] = ["images": [["idiom": "universal", "platform": "watchos", "size": "1024x1024", "filename": "WatchIcon-1024.png"]], "info": ["author": "xcode", "version": 1]]
+let watchContents: [String: Any] = ["images": [["idiom": "universal", "platform": "ios", "size": "1024x1024", "filename": "WatchIcon-1024.png"], ["idiom": "universal", "platform": "watchos", "size": "1024x1024", "filename": "WatchIcon-1024.png"]], "info": ["author": "xcode", "version": 1]]
 try JSONSerialization.data(withJSONObject: watchContents, options: [.prettyPrinted, .sortedKeys]).write(to: watchFolder.appendingPathComponent("Contents.json"))
 for size in [16, 32, 128, 256, 512] {
     for scale in [1, 2] {

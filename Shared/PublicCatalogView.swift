@@ -42,6 +42,9 @@ struct PublicCatalogView: View {
     @State private var usePostalCode = false
     @State private var postalCode = ""
     @State private var radiusKM = 15.0
+    #if os(iOS)
+    @FocusState private var postalCodeFocused: Bool
+    #endif
     #if os(watchOS)
     @State private var city = ""
     init() {}
@@ -65,6 +68,18 @@ struct PublicCatalogView: View {
             let shown = entries
             #endif
             List {
+                #if !os(watchOS)
+                Section {
+                    NavigationLink {
+                        PublicProposalView(offers: privateOffers)
+                    } label: {
+                        Label("Preis vorschlagen", systemImage: "square.and.pencil")
+                            .font(.headline)
+                    }
+                } footer: {
+                    Text("Erstelle einen Vorschlag für GitHub. Nichts wird automatisch veröffentlicht.")
+                }
+                #endif
                 Section {
                     Text("Öffentlich gemeldete Preise. Deine eigenen Angebote bleiben getrennt.")
                         .font(.footnote).foregroundStyle(.secondary)
@@ -97,10 +112,16 @@ struct PublicCatalogView: View {
                             .autocorrectionDisabled()
                             #if os(iOS)
                             .keyboardType(.numberPad)
+                            .focused($postalCodeFocused)
                             #endif
                             .onChange(of: postalCode) { _, value in
                                 let digits = String(value.filter(\.isNumber).prefix(5))
                                 if digits != value { postalCode = digits }
+                                #if os(iOS)
+                                // Nach vollständiger 5-stelliger PLZ die Tastatur schließen;
+                                // ein erneutes Antippen des Feldes öffnet sie wieder.
+                                if digits.count == 5 && postalCodeFocused { postalCodeFocused = false }
+                                #endif
                             }
                         Picker("Umkreis", selection: $radiusKM) {
                             ForEach([5.0, 10.0, 15.0, 25.0, 50.0], id: \.self) { Text("\(Int($0)) km").tag($0) }
@@ -139,15 +160,6 @@ struct PublicCatalogView: View {
                         }
                     }
                 }
-                #if !os(watchOS)
-                Section {
-                    NavigationLink {
-                        PublicProposalView(offers: privateOffers)
-                    } label: { Label("Preis vorschlagen", systemImage: "square.and.pencil") }
-                } footer: {
-                    Text("Erstelle einen Vorschlag für GitHub. Nichts wird automatisch veröffentlicht.")
-                }
-                #endif
             }
         }
         .navigationTitle("Öffentliche Preise")
