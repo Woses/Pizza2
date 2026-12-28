@@ -122,7 +122,6 @@ struct ComparisonView: View {
     @State private var budget = ""
     @State private var showData = false
     @State private var showPublicPrices = false
-    @State private var showProposal = false
     @State private var showDirect = false
     @State private var selectedIDs: [UUID] = []
     @State private var sort: OfferSort = .unitPrice
@@ -173,9 +172,6 @@ struct ComparisonView: View {
                     .navigationDestination(isPresented: $showDirect) { directDestination }
                     .navigationDestination(isPresented: $showPublicPrices) {
                         PublicCatalogView(privateOffers: store.offers)
-                    }
-                    .navigationDestination(isPresented: $showProposal) {
-                        PublicProposalView(offers: store.offers)
                     }
                     .alert("Das hat nicht geklappt", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
                         Button("OK") { store.errorMessage = nil }
@@ -346,7 +342,6 @@ struct ComparisonView: View {
         let button = Button { editorRequest = OfferEditorRequest(initialVariety: "Beleger") } label: {
             actionLabel(action, vertical: vertical, fillsWidth: fillsWidth)
                 .padding(.horizontal, vertical ? 0 : 10)
-                .padding(.vertical, vertical ? 0 : 4)
                 .contentShape(Rectangle())
         }
         .buttonStyle(BuilderSegmentButtonStyle())
@@ -377,8 +372,7 @@ struct ComparisonView: View {
                     button
                     Rectangle()
                         .fill(PizzaTheme.border)
-                        .frame(width: 1)
-                        .padding(.vertical, 6)
+                        .frame(width: 1, height: 24)
                     builderInfoButton
                 }
             }
@@ -545,35 +539,12 @@ struct ComparisonView: View {
                 Image("PizzaLogo").resizable().scaledToFit().frame(width: 84, height: 84).accessibilityHidden(true)
                 headerTitle.fixedSize(horizontal: true, vertical: false)
                 Spacer(minLength: 8)
-                proposalAction(fillsWidth: false)
             }
             VStack(alignment: .leading, spacing: 14) {
                 Image("PizzaLogo").resizable().scaledToFit().frame(width: 60, height: 60).accessibilityHidden(true)
                 headerTitle
-                proposalAction(fillsWidth: true)
             }
         }
-    }
-
-    /// Ständig sichtbarer Einstieg oben in der Hauptansicht. Der bisherige
-    /// Einstieg in „Daten & Hilfe“ bleibt zusätzlich erhalten.
-    private func proposalAction(fillsWidth: Bool) -> some View {
-        Button { showProposal = true } label: {
-            Label("Preis vorschlagen", systemImage: "square.and.pencil")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(PizzaTheme.ink)
-                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
-                .minimumScaleFactor(0.85)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: fillsWidth ? .infinity : nil,
-                       minHeight: PizzaLayoutRules.minimumTouchTarget)
-                .padding(.horizontal, 12)
-                .contentShape(Rectangle())
-        }
-        .modifier(PizzaActionButtonModifier(role: .secondary, usesNativeGlass: usesLiquidGlass))
-        .accessibilityLabel("Preis vorschlagen")
-        .accessibilityHint("Öffnet ein Formular, um einen öffentlichen Preis als Vorschlag auf GitHub einzureichen.")
-        .accessibilityIdentifier("publicPriceProposal")
     }
 
     private var emptyState: some View {
