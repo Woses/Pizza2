@@ -72,4 +72,30 @@ final class PizzaUISourceTests: XCTestCase {
         XCTAssertNil(publicCatalog.range(of: "disabled(postalCode.count == 5)"))
         XCTAssertNil(publicCatalog.range(of: "allowsHitTesting(postalCode.count == 5)"))
     }
+
+    /// 5) Das echte WatchAppIcon-Set liefert Inhalt für watchOS und für den
+    /// iOS-SDK-Build des eingebetteten Watch-Targets (Simulator/Device).
+    func testWatchAppIconProvidesRealContentForWatchAndEmbeddedIOSBuilds() throws {
+        let assetFolder = root.appendingPathComponent("Assets.xcassets/WatchAppIcon.appiconset")
+        let data = try Data(contentsOf: assetFolder.appendingPathComponent("Contents.json"))
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let images = try XCTUnwrap(json["images"] as? [[String: Any]])
+        for platform in ["watchos", "ios"] {
+            let entries = images.filter { ($0["platform"] as? String) == platform }
+            XCTAssertFalse(entries.isEmpty, "WatchAppIcon braucht einen \(platform)-Eintrag")
+            for entry in entries {
+                XCTAssertEqual(entry["idiom"] as? String, "universal")
+                XCTAssertEqual(entry["size"] as? String, "1024x1024")
+                let filename = try XCTUnwrap(entry["filename"] as? String)
+                let file = assetFolder.appendingPathComponent(filename)
+                XCTAssertTrue(FileManager.default.fileExists(atPath: file.path), "\(filename) muss vorhanden sein")
+                let png = try Data(contentsOf: file)
+                XCTAssertEqual(Array(png.prefix(8)), [137, 80, 78, 71, 13, 10, 26, 10], "WatchIcon muss ein echtes PNG sein")
+            }
+        }
+        // Kein Abschalten der Einbettung oder Entfernen des Icons als Abkürzung.
+        let project = try source("project.yml")
+        XCTAssertNotNil(project.range(of: "ASSETCATALOG_COMPILER_APPICON_NAME: WatchAppIcon"))
+        XCTAssertNotNil(project.range(of: "target: Pizza2-Watch\n        embed: true"))
+    }
 }
